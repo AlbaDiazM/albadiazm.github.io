@@ -861,6 +861,16 @@ body.boom::after{content:'';position:fixed;inset:0;background:radial-gradient(ci
 #gbot .bub{left:0;transform:translate(0,6px) scale(.6);transform-origin:10% 100%}#gbot .bub.on{transform:translate(0,-2px) scale(1)}#gbot .bub::after{left:22px}
 @media (orientation:landscape) and (min-width:700px) and (min-height:400px){#gbot{top:-96px;left:10px;width:64px;height:96px}}
 .wbot{width:60px;height:86px;margin:-6px auto -4px}
+@media (orientation:landscape) and (max-height:620px){
+ .modal.mwin{width:min(880px,100%);display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:center;padding:16px 22px 22px}
+ .mwin .wbot{width:44px;height:62px;margin:-4px auto -2px}
+ .mwin h2{font-size:22px;margin:2px 0}
+ .mwin .wstars{margin:6px 0 2px}.mwin .wstars img{width:64px}
+ .mwin .critlist{margin:6px 0 0}
+ .mwin .wr .wgrid{margin-top:0}
+ .mwin .mbtns{margin-top:10px}
+}
+@media (orientation:landscape) and (max-height:400px){.mwin .wbot{display:none}.mwin .wstars img{width:52px}.mwin .critlist div{font-size:12.5px}}
 .citygo{width:100%;margin:8px 0 2px;background:linear-gradient(180deg,#55229a,#2a1050);color:#fff;border-color:#03120b}
 .hcity{display:flex;align-items:flex-end;gap:6px;width:min(680px,100%);position:relative;z-index:1;margin-top:-4px}
 .hcity .bot{flex:0 0 66px;height:96px}
@@ -1126,7 +1136,7 @@ es:{
  sheetT:'Chuleta de puertas',sheetBtn:'TABLAS',newPieceT:'Pieza nueva: ¡{0}!',newPieceS:'¿Quieres una lección de 1 minuto en la Academia antes de jugar?',playNow:'JUGAR YA',learn1m:'APRENDERLA',
  lx_BUF:'La salida es siempre igual que la entrada. Parece inútil, pero rellena un hueco sin cambiar la señal.',lx_NOT:'La salida es siempre la contraria: el 0 pasa a 1 y el 1 pasa a 0.',lx_AND:'Solo da 1 cuando A Y B son 1 a la vez. Cualquier 0 da 0.',lx_OR:'Da 1 cuando A O B (o las dos) son 1. Solo 0 y 0 da 0.',
  lx_NAND:'Es una AND seguida de una NOT: solo da 0 cuando las dos entradas son 1.',lx_NOR:'Es una OR seguida de una NOT: solo da 1 cuando las dos entradas son 0.',lx_XOR:'Da 1 cuando las entradas son distintas y 0 cuando son iguales.',lx_XNOR:'Lo contrario de la XOR: da 1 cuando las entradas son iguales.',
- iapFail:'La tienda no está disponible ahora. Prueba más tarde.',iapRestored:'Compras restauradas.',restoreBuys:'RESTAURAR COMPRAS',privacyAds:'Privacidad de los anuncios',adNone:'Ahora no hay anuncios. Prueba en un minuto.',adEarly:'Mira el anuncio entero para conseguir el premio.',
+ iapFail:'La tienda no está disponible ahora. Prueba más tarde.',iapRestored:'Compras restauradas.',restoreBuys:'RESTAURAR COMPRAS',privacyAds:'Privacidad de los anuncios',privPol:'Política de privacidad',adNone:'Ahora no hay anuncios. Prueba en un minuto.',adEarly:'Mira el anuncio entero para conseguir el premio.',
  nickBad:'Ese nombre no está permitido. Prueba con otro.',blockedP:'Jugador bloqueado',pmD:'Denuncia un nombre ofensivo u oculta a este jugador en tus rankings y duelos.',pmReport:'DENUNCIAR NOMBRE',pmBlock:'BLOQUEAR JUGADOR',cancel2:'CANCELAR',pmReported:'Gracias. Hemos recibido la denuncia y ya no verás a este jugador.',pmBlocked:'Jugador bloqueado.',pmBlockedInv:'Este duelo viene de un jugador que has bloqueado.',lvCodeLbl:'Código del nivel',
  rankNoNet:'No hay conexión con el servidor del ranking. Revisa internet y vuelve a probar.',nickT:'TU NOMBRE',nickD:'Así te verán los demás en rankings y duelos.',nickEdit:'Cambiar',youAre:'Eres',rankT:'RANKING',rankS:'Reto diario · tiempo y movimientos',rankLoading:'Cargando ranking…',
  rankOffline:'El ranking necesita la versión online: abre Circuitrix en claude.ai con tu sesión iniciada.',rankPos:'#{0} de {1} hoy',rankViewOnly:'Tienes acceso solo de lectura, así que tu resultado no se puede publicar.',rankLate:'Tu resultado aún no aparece.',
@@ -1264,7 +1274,7 @@ en:{
  sheetT:'Gate cheat sheet',sheetBtn:'TABLES',newPieceT:'New piece: {0}!',newPieceS:'Want a 1-minute lesson in the Academy before playing?',playNow:'PLAY NOW',learn1m:'LEARN IT',
  lx_BUF:'The output is always the same as the input. It looks useless, but it fills a slot without changing the signal.',lx_NOT:'The output is always the opposite: 0 becomes 1 and 1 becomes 0.',lx_AND:'It only gives 1 when A AND B are both 1. Any 0 gives 0.',lx_OR:'It gives 1 when A OR B (or both) are 1. Only 0 and 0 gives 0.',
  lx_NAND:'It is an AND followed by a NOT: it only gives 0 when both inputs are 1.',lx_NOR:'It is an OR followed by a NOT: it only gives 1 when both inputs are 0.',lx_XOR:'It gives 1 when the inputs are different, and 0 when they are equal.',lx_XNOR:'The opposite of XOR: it gives 1 when the inputs are equal.',
- iapFail:'The store is not available right now. Try again later.',iapRestored:'Purchases restored.',restoreBuys:'RESTORE PURCHASES',privacyAds:'Ad privacy options',adNone:'No ad available right now. Try again in a minute.',adEarly:'Watch the whole ad to get the reward.',
+ iapFail:'The store is not available right now. Try again later.',iapRestored:'Purchases restored.',restoreBuys:'RESTORE PURCHASES',privacyAds:'Ad privacy options',privPol:'Privacy policy',adNone:'No ad available right now. Try again in a minute.',adEarly:'Watch the whole ad to get the reward.',
  nickBad:'That name is not allowed. Try another one.',blockedP:'Blocked player',pmD:'Report an offensive name or hide this player from your rankings and duels.',pmReport:'REPORT NAME',pmBlock:'BLOCK PLAYER',cancel2:'CANCEL',pmReported:'Thanks. The name was reported and the player is hidden for you.',pmBlocked:'Player blocked.',pmBlockedInv:'This duel comes from a player you blocked.',lvCodeLbl:'Level code',
  rankNoNet:'No connection to the ranking server. Check your internet and try again.',nickT:'YOUR NAME',nickD:'This is how other players see you in rankings and duels.',nickEdit:'Change',youAre:'You are',rankT:'RANKING',rankS:'Daily challenge · time and moves',rankLoading:'Loading ranking…',
  rankOffline:'The ranking needs the online version: open Circuitrix on claude.ai while signed in.',rankPos:'#{0} of {1} today',rankViewOnly:'You have view-only access, so your result cannot be posted.',rankLate:'Your result is not on the board yet.',
@@ -1299,7 +1309,7 @@ if(!P.v5){P.set.preview=1;P.v5=1;}
 if(!P.v6){P.set.preview=0;P.v6=1;}
 if(!P.dev)P.set.preview=0;
 if(!P.v3){P.v3=1;}
-function saveP(){try{localStorage.setItem(STORE,JSON.stringify(P));}catch(e){}}
+function saveP(){try{const j=JSON.stringify(P);localStorage.setItem(STORE,j);if(window.__CGD)window.__CGD.setItem(STORE,j);}catch(e){}}
 
 /* ---------- RNG ---------- */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -1876,13 +1886,13 @@ function showWin(){
   const L=G.L,secs=G.elapsed/1000;
   const fmt=s=>s<60?s.toFixed(1)+' s':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
   const nx=G.mode==='world'?nextAfter(G.key):G.mode==='event'?evNext(G.key):null;
-  const html=`<div class="wbot">${botSVG(G.combo>=3?'wow':'cheer')}</div><h2 style="color:var(--ok)">${t('winTitle')}</h2><p style="margin:0">${t('winSub')}</p>
+  const html=`<div class="wl"><div class="wbot">${botSVG(G.combo>=3?'wow':'cheer')}</div><h2 style="color:var(--ok)">${t('winTitle')}</h2><p style="margin:0">${t('winSub')}</p>
   <div class="wstars">${[0,1,2].map(()=>`<img src="${AS('star')}" alt="">`).join('')}</div>
   <div class="critlist">
    <div class="y">${starSVG(1,16)} ${t('crit1')}</div>
    <div class="${G.eff<=L.par?'y':''}">${starSVG(G.eff<=L.par,16)} ${t(isW()?'crit2w':'crit2',L.par)} <span class="small">(${G.eff})</span></div>
    <div class="${G.hints===0?'y':''}">${starSVG(G.hints===0,16)} ${t('crit3')} <span class="small">(${G.hints})</span></div>
-  </div>
+  </div></div><div class="wr">
   <div class="wgrid"><div><b>${fmt(secs)}</b><span>${t('time')}</span></div><div><b>${G.moves}</b><span>${t('moves')}</span></div><div><b>${G.hints}</b><span>${t('hintsUsed')}</span></div></div>
   ${G.newBest?`<div class="reward" style="color:var(--acc);border-color:#1f5f6e;background:rgba(56,225,255,.08)">${t('newBest')}</div>`:''}
   ${G.mode==='world'&&BOSS[G.key]?`<div class="rfact rbossw"><b>👑 ${t('bossWin')}</b><span>${BOSS[G.key].n[P.set.lang==='en'?1:0]}</span></div>`:''}
@@ -1899,8 +1909,8 @@ function showWin(){
     ${G.mode==='random'?`<button class="btn pri" data-a="another">${t('another')}</button>`:''}
     ${G.mode==='daily'&&!G.noSave?`<button class="btn" data-a="rank">🏆</button>`:''}
     ${(G.mode==='daily'||G.mode==='custom')&&!G.noSave?`<button class="btn pri" data-a="share">⤴ ${t('share')}</button>`:''}
-  </div>`;
-  const m=modal(html);
+  </div></div>`;
+  const m=modal(html);m.classList.add('mwin');
   const svs=$$('.wstars img',m);
   svs.forEach((s,i)=>setTimeout(()=>{if(i<G.stars){s.classList.add('on');sfx('star');}},300+i*280));
   m.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;
@@ -4196,7 +4206,8 @@ function rModes(){
   </div>`;
 }
 const _rShop=rShop;rShop=function(s){_rShop(s);const rb=$('#restorebuys',s);if(rb)rb.onclick=()=>{sfx('click');nativeRestore();};};
-const _rSettings=rSettings;rSettings=function(s){_rSettings(s);if(IS_APP&&NAT.privacyForm&&NAT.admob){const w=$('.wrap',s)||s;const b=document.createElement('button');b.className='btn small';b.style.cssText='display:block;margin:12px auto';b.textContent=t('privacyAds');b.onclick=()=>{NAT.admob.showPrivacyOptionsForm().catch(()=>{});};w.appendChild(b);}};
+const _rSettings=rSettings;rSettings=function(s){_rSettings(s);if(IS_APP&&NAT.privacyForm&&NAT.admob){const w=$('.wrap',s)||s;const b=document.createElement('button');b.className='btn small';b.style.cssText='display:block;margin:12px auto';b.textContent=t('privacyAds');b.onclick=()=>{NAT.admob.showPrivacyOptionsForm().catch(()=>{});};w.appendChild(b);}
+  {const w=$('.wrap',s)||s;const a=document.createElement('a');a.href='https://albadiazmartin.com/circuitrix/privacy/';a.target='_blank';a.rel='noopener';a.textContent=t('privPol');a.style.cssText='display:block;text-align:center;margin:14px auto 6px;color:#8fd9ff;font-size:13px;text-decoration:underline';w.appendChild(a);}};
 const _renderGame=renderGame;renderGame=function(){_renderGame();modeChrome();try{applyZoom();zoomBind();}catch(e){}};
 function devSolve(){
   if(!G||G.solved)return;const L=G.L;
@@ -4246,7 +4257,7 @@ ecoBoot();
 go('home');
 if(CG){P.ageBand=P.ageBand||'adult';saveP();}
 ageGate(()=>{nativeInit();netInit();});
-if(CG){(async()=>{try{if(CGS()){await CGS().init();}}catch(e){}cgEv('loadingStop');if(!Object.keys(P.lv||{}).length&&!location.hash)setTimeout(()=>{try{startLevel('0-0','world');}catch(e){}},300);})();}openHashLevel();addEventListener('hashchange',openHashLevel);openHashDuel();addEventListener('hashchange',openHashDuel);
+if(CG){(async()=>{try{if(CGS()){await CGS().init();const D=CGS().data;if(D&&D.getItem){window.__CGD=D;const r=D.getItem(STORE);if(r){const np=merge(defP(),JSON.parse(r));if(np&&np.set){P=np;localStorage.setItem(STORE,r);applySettings();if(SCR&&SCR.name!=='game')go(SCR.name==='home'?'home':'home');}}else saveP();}}}catch(e){}cgEv('loadingStop');if(!Object.keys(P.lv||{}).length&&!location.hash)setTimeout(()=>{try{startLevel('0-0','world');}catch(e){}},300);})();}openHashLevel();addEventListener('hashchange',openHashLevel);openHashDuel();addEventListener('hashchange',openHashDuel);
 setTimeout(()=>{if(SCR.name==='home'&&!loginState().claimedToday&&E().sessions>1)loginModal();},700);
 window.CHISPA={RC,nickModal,myNick,KID,doHint,zoomAt,ZM,COACH,gateSheet,learnLevel,nickBad,playerMenu,openAnyCode,NET,netInit,openDuelCode,duels,newDuel,duelCode,botSay,BOT,rCity,getLevel,solve,evalCase,outputsOk,G:()=>G,P:()=>P,startLevel,doPlace,go,TABLE,levelCfg,startRun,R:()=>RUSH,evInfo,startEvent,wConnect,evNext};
 </script>
