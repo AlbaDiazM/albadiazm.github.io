@@ -153,7 +153,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .piece.hl{animation:hintPulse 1s ease-in-out 3}
 @keyframes hintPulse{50%{box-shadow:0 0 0 4px rgba(255,207,63,.6),0 0 24px rgba(255,207,63,.6)}}
 .ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;width:90px;height:70px;margin:-80px 0 0 -45px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(56,225,255,.5))}
-@media (min-width:900px) and (min-height:560px){
+@media (orientation:landscape) and (min-width:700px) and (min-height:400px){
   .game{display:grid;grid-template-columns:1fr 300px;grid-template-rows:auto auto auto 1fr auto;}
   .ghead{grid-column:1/3}.crit{grid-column:1/3}.status{grid-column:1/2}
   .boardwrap{grid-column:1/2;grid-row:4/6;margin:8px 0 10px 10px}
@@ -859,7 +859,7 @@ body.boom::after{content:'';position:fixed;inset:0;background:radial-gradient(ci
 .gfoot{position:relative}
 #gbot{position:absolute;left:6px;top:-8px;width:56px;height:86px;z-index:12}
 #gbot .bub{left:0;transform:translate(0,6px) scale(.6);transform-origin:10% 100%}#gbot .bub.on{transform:translate(0,-2px) scale(1)}#gbot .bub::after{left:22px}
-@media (min-width:900px) and (min-height:560px){#gbot{top:-96px;left:10px;width:64px;height:96px}}
+@media (orientation:landscape) and (min-width:700px) and (min-height:400px){#gbot{top:-96px;left:10px;width:64px;height:96px}}
 .wbot{width:60px;height:86px;margin:-6px auto -4px}
 .citygo{width:100%;margin:8px 0 2px;background:linear-gradient(180deg,#55229a,#2a1050);color:#fff;border-color:#03120b}
 .hcity{display:flex;align-items:flex-end;gap:6px;width:min(680px,100%);position:relative;z-index:1;margin-top:-4px}
@@ -1737,7 +1737,7 @@ function gateIcon(ty,w=56,h=38){return`<img src="${AS('g_'+ty)}" alt="${ty}" sty
 
 /* ---------- game state ---------- */
 let G=null;
-function startLevel(key,mode){
+function startLevel(key,mode){cgEv('gameplayStart');
   try{track('level_start',{k:String(key).slice(0,40),mode:mode||''})}catch(e){}
   const L=getLevel(key);
   G={key,mode,L,place:new Array(L.gates.length).fill(null),caseIdx:0,moves:0,hints:0,removed:false,undo:[],redo:[],
@@ -1821,7 +1821,7 @@ function afterChange(){
   renderGame();
 }
 /* ---------- win ---------- */
-function onWin(){
+function onWin(){cgEv('gameplayStop');
   if(!G||SCR.name!=='game')return;G.solved=true;if(G.tStart!=null){G.elapsed=now();G.tStart=null;}G.anim=null;
   if(G.mode==='rush'||G.mode==='bomb'){if(RUSH&&RUSH.on)modeWin();return;}
   if(G.mode==='duel'){if(G.duel)duelWin();return;}
@@ -1998,7 +1998,7 @@ function checkAch(){let d=600;for(const a of ACH){if(!P.ach[a.id]&&a.ok()){P.ach
 
 /* ---------- navigation ---------- */
 let SCR={name:'home'},timerInt=null;
-function go(name,params={}){
+function go(name,params={}){if(name!=='game'&&typeof cgEv==='function')cgEv('gameplayStop');
   if(name!=='game'&&G&&!G.solved&&G.tStart!=null){G.elapsed=now();G.tStart=null;}
   if(name!=='game'){endRunSilently();coachStop();}
   SCR={name,...params};clearInterval(timerInt);closeModal();musicTrack(name==='game'?'game':'menu');
@@ -2912,8 +2912,14 @@ function coinBox(){return`<button class="coinbox" data-nav="shop" aria-label="Ci
 /* ---- simulated ads ---- */
 function adCap(){const e=E(),d=todayStr();if(e.adDay!==d){e.adDay=d;e.adN=0;e.coinAdN=0;}return e;}
 function rewardedLeft(){return RC.rewarded_daily_cap-adCap().adN;}
+/* ---- CrazyGames build (window.__CG set by tools/build-crazy.py) ---- */
+const CG=!!window.__CG;const CGS=()=>(window.CrazyGames&&CrazyGames.SDK)||null;
+function cgEv(fn){try{const s=CGS();if(CG&&s&&s.game&&s.game[fn])s.game[fn]();}catch(e){}}
+function cgAd(kind,done){const s=CGS();if(!s){if(kind!=='rewarded')done&&done(true);else toast(t('adNone'));return;}
+  let ok=false;s.ad.requestAd(kind==='rewarded'?'rewarded':'midgame',{adStarted:()=>{setMusicGain(0);},adFinished:()=>{setMusicGain(1);if(kind==='rewarded'){adCap().adN++;saveP();toast('✓');}done&&done(true);},adError:()=>{setMusicGain(1);if(kind==='rewarded')toast(t('adNone'));else done&&done(true);}});}
 function showAd(kind,done){
   const e=adCap();if(kind==='rewarded'&&e.adN>=RC.rewarded_daily_cap){toast(t('adCap'));return;}
+  if(CG){cgAd(kind,done);return;}
   if(WEBPUB()){if(kind==='rewarded')appOnly();else done&&done(true);return;}
   if(IS_APP){if(!nativeAd(kind,done)){if(kind==='rewarded')toast(t('adNone'));else done&&done(true);}return;}
   const secs=kind==='rewarded'?5:4;let left=secs;
@@ -2946,6 +2952,7 @@ const IAP={
   pass:{price:'€4.99',sub:1,name:'iapPass',give:()=>{E().passSub={active:1,at:Date.now()};passState().premium=1;}},
 };
 function buyIAP(id,after){const it=IAP[id];
+  if(CG)return;
   if(WEBPUB()){appOnly();return;}
   if(IS_APP){if(!nativeBuy(id,after))toast(t('iapFail'));return;}
   const m=modal(`<h2>${t(it.name)}</h2><p>${t('iapSim')}</p><div class="iapprice">${it.price}</div><div class="mbtns"><button class="btn" data-a="no">${t('cancel')}</button><button class="btn pri" data-a="yes">${t('buy')}</button></div>`);
@@ -3019,7 +3026,7 @@ function applySkin(){const sk=SKINS.find(x=>x.id===E().skins.cur)||SKINS[0];let 
   st.textContent=`.boardwrap .w.v1{stroke:${sk.v1}!important}.boardwrap .w.v0{stroke:${sk.v0}!important}`;}
 /* ---- starter pack timing ---- */
 function starterLive(){const s=E().starter;if(s.bought||!s.at)return 0;const left=s.at+48*3600e3-Date.now();return left>0?left:0;}
-function maybeStarter(){const s=E().starter;if(s.bought||s.at||P.set.preview)return false;if(totalSolved()>=RC.starter_after_levels){s.at=Date.now();saveP();track('starter_shown');setTimeout(starterModal,300);return true;}return false;}
+function maybeStarter(){if(CG)return false;const s=E().starter;if(s.bought||s.at||P.set.preview)return false;if(totalSolved()>=RC.starter_after_levels){s.at=Date.now();saveP();track('starter_shown');setTimeout(starterModal,300);return true;}return false;}
 function starterModal(){if(!starterLive())return;const h=Math.floor(starterLive()/3600e3);
   const m=modal(`<div class="offtag">${t('limited')} · ${h}h</div><h2>${t('iapStarter')}</h2><div class="stpack"><div>${COIN}<b>600</b></div><div>${IC.bulb}<b>5</b></div><div>🎨<b>${t('skin_neon')}</b></div></div><p>${t('starterD')}</p>
    <div class="mbtns"><button class="btn" data-a="no">${t('later')}</button><button class="btn pri" data-a="buy">€0.99</button></div>`);
@@ -3036,13 +3043,13 @@ function rShop(s){track('shop_open');const e=E();const sl=starterLive();
   const citem=(act,ic,title,sub,cost,dis)=>`<button class="sitem" data-coin="${act}" ${dis?'disabled':''}><div class="si">${ic}</div><div class="st"><b>${title}</b><span>${sub}</span></div><div class="sp c">${cost===0?t('free'):COIN+cost}</div></button>`;
   s.innerHTML=`<div class="shop">
    <div class="lstop">${coinBox()}<h1 class="hwtitle"><span>SHOP</span></h1><div class="lsr"><div class="pill hintn" style="color:var(--gold)">${P.hints}</div><button class="ibtn img" data-nav="home" aria-label="back">${imgL('back')}</button></div></div>
-   ${IS_APP?`<button class="btn small" id="restorebuys" style="display:block;margin:0 auto 8px">${t('restoreBuys')}</button>`:`<div class="simsg">${t('simNote')}</div>`}
+   ${IS_APP?`<button class="btn small" id="restorebuys" style="display:block;margin:0 auto 8px">${t('restoreBuys')}</button>`:`<div class="simsg simnote">${t('simNote')}</div>`}
    <button class="sitem robotlink" data-nav="robot"><div class="si rsi">${botSVG('happy')}</div><div class="st"><b>${t('botT')}</b><span>${t('botShop')}</span></div><div class="sp">›</div></button>
-   ${sl?`<div class="shsec">${t('offers')}</div>${item('starter','🎁',t('iapStarter'),t('starterShort')+' · '+Math.floor(sl/3600e3)+'h',IAP.starter.price,'hot')}`:''}
+   ${sl?`<div class="shsec iaph">${t('offers')}</div>${item('starter','🎁',t('iapStarter'),t('starterShort')+' · '+Math.floor(sl/3600e3)+'h',IAP.starter.price,'hot')}`:''}
    <div class="shsec">${t('freeStuff')}</div>
    ${citem('adcoins','▶',t('adCoins'),t('adCoinsD',3-adCap().coinAdN),0,adCap().coinAdN>=3)}
-   ${e.noAds?'':`<div class="shsec">${t('noAdsSec')}</div>`+item('noads','🚫',t('iapNoAds'),t('noAdsD'),IAP.noads.price)}
-   <div class="shsec">${t('coinsSec')}</div>
+   ${e.noAds?'':`<div class="shsec iaph">${t('noAdsSec')}</div>`+item('noads','🚫',t('iapNoAds'),t('noAdsD'),IAP.noads.price)}
+   <div class="shsec iaph">${t('coinsSec')}</div>
    <div class="sgrid">${[['c1',500,IAP.c1.price,'',0],['c2',1400,IAP.c2.price,t('popular'),12],['c3',3200,IAP.c3.price,t('bestValue'),28],['c4',7000,IAP.c4.price,'',40]].map(([id,n,p,tag,x])=>`<button class="spack" data-iap="${id}">${tag?`<em>${tag}</em>`:''}${COIN}<b>${n}</b>${x?`<i class="sbonus">+${x}% ${t('extra')}</i>`:''}<span>${p}</span></button>`).join('')}</div>
    <div class="shsec">${t('hintsSec')}</div>
    ${citem('h1',IC.bulb,t('h1'),t('h1D'),RC.hint_cost)}${citem('h5',IC.bulb,t('h5'),t('h5D'),250)}${item('hints15','💡',t('iapH15'),t('h15D'),IAP.hints15.price)}
@@ -3079,7 +3086,7 @@ function rPass(s){const p=passState(),tier=passTier();const daysLeft=(()=>{const
 /* =========================================================
    SHARING + LEVEL EDITOR
    ========================================================= */
-const GAME_URL='https://albadiazmartin.com/circuitrix/jugar/';
+const GAME_URL=window.__CG?'https://www.crazygames.com/game/circuitrix':'https://albadiazmartin.com/circuitrix/jugar/';
 const PLAY_URL='https://play.google.com/store/apps/details?id=com.trendmobgames.circuitrix';
 const WEBPUB=()=>!IS_APP&&/albadiazmartin\.com$/i.test(location.hostname);
 function appOnly(){const m=modal(`<h2>${t('appOnlyT')}</h2><p>${t('appOnlyD')}</p><div class="mbtns"><button class="btn" data-a="no">${t('cancel')}</button><button class="btn pri" data-a="go">${t('getApp')}</button></div>`);
@@ -4237,7 +4244,9 @@ buildDefs();
 applySettings();
 ecoBoot();
 go('home');
-ageGate(()=>{nativeInit();netInit();});openHashLevel();addEventListener('hashchange',openHashLevel);openHashDuel();addEventListener('hashchange',openHashDuel);
+if(CG){P.ageBand=P.ageBand||'adult';saveP();}
+ageGate(()=>{nativeInit();netInit();});
+if(CG){(async()=>{try{if(CGS()){await CGS().init();}}catch(e){}cgEv('loadingStop');if(!Object.keys(P.lv||{}).length&&!location.hash)setTimeout(()=>{try{startLevel('0-0','world');}catch(e){}},300);})();}openHashLevel();addEventListener('hashchange',openHashLevel);openHashDuel();addEventListener('hashchange',openHashDuel);
 setTimeout(()=>{if(SCR.name==='home'&&!loginState().claimedToday&&E().sessions>1)loginModal();},700);
 window.CHISPA={RC,nickModal,myNick,KID,doHint,zoomAt,ZM,COACH,gateSheet,learnLevel,nickBad,playerMenu,openAnyCode,NET,netInit,openDuelCode,duels,newDuel,duelCode,botSay,BOT,rCity,getLevel,solve,evalCase,outputsOk,G:()=>G,P:()=>P,startLevel,doPlace,go,TABLE,levelCfg,startRun,R:()=>RUSH,evInfo,startEvent,wConnect,evNext};
 </script>
