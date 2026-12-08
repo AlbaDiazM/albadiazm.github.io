@@ -803,9 +803,9 @@ svg.lstitle{aspect-ratio:651/124;display:block}
 .combowin{margin:10px 0 0;padding:8px 12px;border-radius:12px;font:700 15px var(--disp);color:#fff6c0;background:linear-gradient(90deg,rgba(255,154,47,.25),rgba(255,79,184,.25));border:1.5px solid #ff9a2f}
 .combo1 .boardwrap .flow{animation-duration:.6s}
 .combo2 .boardwrap .flow{animation-duration:.45s;stroke-width:3.2!important}
-.combo2 .boardwrap .w.v1,.combo2 .boardwrap .w.v0{filter:url(#glowB)}
+.combo2 .boardwrap .w.v1,.combo2 .boardwrap .w.v0{filter:url(#glowW)}
 .combo3 .boardwrap .flow{animation-duration:.32s;stroke-width:3.8!important}
-.combo3 .boardwrap .w.v1,.combo3 .boardwrap .w.v0{filter:url(#glowB);stroke-width:7!important}
+.combo3 .boardwrap .w.v1,.combo3 .boardwrap .w.v0{filter:url(#glowW);stroke-width:7!important}
 .combo3 .boardwrap{box-shadow:inset 0 0 0 2px #ff9a2f,inset 0 0 50px rgba(255,154,47,.25)!important}
 .sock.wflash>g{animation:wflash .55s ease-out forwards}
 @keyframes wflash{0%{filter:brightness(1)}35%{filter:brightness(2.6) drop-shadow(0 0 16px #fff6c0)}100%{filter:brightness(1.25) drop-shadow(0 0 6px #ffd447)}}
@@ -1726,6 +1726,7 @@ function buildDefs(){
   <linearGradient id="starG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".45" stop-color="#ffd02a"/><stop offset="1" stop-color="#e08600"/></linearGradient>
   <filter id="glow" filterUnits="userSpaceOnUse" x="-4000" y="-4000" width="8000" height="8000"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <filter id="glowB" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glowW" filterUnits="userSpaceOnUse" x="-4000" y="-4000" width="8000" height="8000"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <filter id="glowG" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs></svg>`;
   document.body.insertAdjacentHTML('afterbegin',s);
