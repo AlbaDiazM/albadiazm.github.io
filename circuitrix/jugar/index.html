@@ -697,9 +697,16 @@ svg.lstitle{aspect-ratio:651/124;display:block}
 .hcase b.ok{background:#3df08a;color:#03120b}.hcase b.bad{background:#ff5a76;color:#fff}
 .hcl{display:flex;flex-direction:column;gap:2px}.hcl img{width:46px}
 .hnand{font:700 14px var(--disp);color:#e8fff5;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.4);border:1px solid #3d6b3f}
+.hgc{flex-direction:row;align-items:center;justify-content:center;gap:12px;text-align:center}.hgb{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:0}.hgi{flex:0 0 auto}
+.hgx{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}.hgo{font:700 13px var(--disp);color:#dfe7e4}.hgsep{width:2px;height:24px;background:#5b6a64;margin:0 6px}
+.hb{display:inline-grid;place-items:center;min-width:26px;height:28px;padding:0 5px;border-radius:7px;font:700 17px var(--disp);vertical-align:middle}.hb0{color:#7fe3ff;background:#082433;box-shadow:inset 0 0 0 2px #2aa8d8,0 0 8px rgba(56,190,255,.45)}.hb1{color:#b8f58f;background:#0f2a0c;box-shadow:inset 0 0 0 2px #59c23a,0 0 8px rgba(110,220,70,.45)}
+.ccc .hb{min-width:22px;height:23px;font-size:14px}.hg2{grid-template-columns:repeat(2,1fr)}.hgonoff{display:flex;gap:14px}.hgonoff div{display:flex;flex-direction:column;align-items:center;gap:4px}.hgonoff .hb{min-width:42px;height:44px;font-size:26px}.hgonoff small{font:700 11px var(--disp);color:#dfe7e4}
+.hgill{flex:0 0 46%;max-width:220px}@media (orientation:landscape){.cgrid:not(.hg2) .hgc{flex-direction:column;gap:4px}.hgc .hgi img{width:64px!important;height:40px!important}.hgx{flex-wrap:nowrap;gap:4px}.hgc .hb{min-width:22px;height:24px;font-size:14px}.hgsep{margin:0 2px}}.hgill .hesim{width:100%!important;max-height:none!important}
+.hsplit{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;color:#dfe7e4;font-size:13px;text-align:center;line-height:1.35}.hsplit b{display:block;font:700 12.5px var(--disp)}.hsplit .ok{color:#b8f58f}.hsplit .bad{color:#ff8fd0}
 #labwrap{width:100%}
 @media (orientation:portrait){
   .cgrid{grid-template-columns:1fr}
+  .hgill{flex-basis:40%}
   .hwtitle{order:3;flex-basis:100%;max-width:none;font-size:26px;padding:6px}
   .htab{padding:8px 12px;flex:0 0 auto}
   .hbk,.hnx{padding:8px 12px}
@@ -1149,6 +1156,12 @@ es:{
  duelInv:'¡DUELO!',duelInvS:'te reta a batir este tiempo en el mismo circuito:',duelRule:'Cuenta tu primer intento. Si empatáis, gana quien use menos movimientos.',accept:'ACEPTAR',
  duelShareMsg:'He resuelto este circuito en {0} con {1} movimientos. ¿Me ganas?',duelCodeLbl:'Código de duelo',duelReplyMsg:'He jugado tu duelo de Circuitrix: {0}. Pega este código en Duelos:',duelGotReply:'¡{0} ha respondido a tu duelo!',duelOwn:'Ese duelo es tuyo.',duelDone:'Ya jugaste este duelo.',
  previewL:'Ver todos los niveles',previewD:'Desbloquea todo y muestra cada nivel resuelto. No guarda progreso.',stPreview:'Vista previa: solución puesta. Pulsa reiniciar para jugarlo tú.',previewNote:'Modo vista previa: no se guarda el progreso',
+ h3T:'APRENDE QUÉ HACE CADA PUERTA',h3S:'Las puertas lógicas cambian la señal. Una señal puede estar APAGADA (0) o ENCENDIDA (1).',h3Tip:'Si dudas, prueba puertas distintas y mira si la salida se enciende o se apaga.',
+ hgNOT:'Invierte la señal',hgAND:'Encendida solo si las dos están encendidas',hgOR:'Encendida si al menos una está encendida',hgNAND:'Lo contrario de AND',hgNOR:'Lo contrario de OR',hgXOR:'Encendida si las entradas son distintas',hgBUF:'Deja la señal igual',hgXNOR:'Encendida si las entradas son iguales',
+ h4T:'APRENDE EL RESTO DE PUERTAS',h4S:'Unas puertas invierten la señal, otras comparan y otras la dejan igual.',h4Tip:'Cada puerta sigue una regla. ¡Apréndetelas y resolverás cualquier circuito!',h4q:'REGLA RÁPIDA',h4qd:'Una señal puede estar APAGADA (0) o ENCENDIDA (1).',hOff:'APAGADA',hOn:'ENCENDIDA',h4l:'PRUEBA Y APRENDE',h4ld:'Prueba puertas distintas y mira si Y se enciende o se apaga.',
+ h5T:'COMPRUEBA LA SALIDA',h5S:'El circuito está resuelto cuando la señal que llega a Y coincide con el resultado pedido.',h5c1:'Lee el objetivo',h5c1d:'Este es el resultado que tienes que conseguir.',h5c2:'Monta el circuito',h5c2d:'La señal final en Y será {0} o {1}.',h5c3:'Mira la bombilla',h5ok:'Correcto',h5okd:'Se enciende cuando aciertas.',h5bad:'Incorrecto',h5badd:'Se queda apagada si fallas.',h5Tip:'Si la bombilla no coincide con el valor de Y, prueba otra puerta u otro camino.',
+ h6T:'USA PISTAS SI TE ATASCAS',h6S:'Una pista te enseña el siguiente paso útil, pero resolverlo tú da más satisfacción.',h6c1:'Toca el botón de pistas',h6c1d:'Cada toque gasta una pista.',h6c2:'Recibe una ayuda',h6c2d:'El juego marca un movimiento útil para que avances.',h6c3:'Sigue resolviendo',h6c3d:'La pista se aplica, pero puedes cambiar, deshacer o reiniciar cuando quieras.',h6Tip:'Las pistas te ayudan a aprender, pero intenta resolverlo tú primero: sin pistas ganas una estrella más.',
+ h7T:'GANA MÁS ESTRELLAS',h7S:'Las estrellas muestran lo bien que has resuelto el nivel.',h7c1:'Termina el nivel',h7c1d:'Resuelve el circuito y ganas la primera estrella.',h7c2:'Usa pocos movimientos',h7c2d:'Si no te pasas de los movimientos justos, ganas la segunda.',h7c3:'No uses pistas',h7c3d:'Termina sin pistas y ganas la tercera.',h7Tip:'Repite cuando quieras los niveles resueltos para conseguir las 3 estrellas.',
  howT:'CÓMO JUGAR',hDone:'HECHO',hTip:'CONSEJO:',hPage:'página {0}',hSound:'sonido',
  hTgoal:'Objetivo',hTconnect:'Conectar',hTgates:'Puertas',hToutput:'Salida',hThints:'Pistas',hTstars:'Estrellas',hTcases:'Casos',hTwiring:'Cables',hTlab:'Laboratorio',
  hcT:'SUPERA CADA CASO',hcS:'Desde el mundo 5, el mismo circuito tiene que funcionar con varias combinaciones de entradas.',hc1:'Lee los casos',hcCase:'Caso {0}',hc1c:'Cada caso da a A y B valores distintos<br>y dice qué tiene que recibir Y.',hc2:'Toca un caso para probarlo',hc2c:'El caso amarillo es el que está en el tablero.<br>Mira cómo reacciona tu circuito.',hc3:'Supéralos todos',hc3c:'✗ significa que esa combinación falla.<br>✓ en todos los casos y el nivel está resuelto.',hcTip:'El mundo 6 enumera todas las combinaciones posibles: eso es una tabla de verdad completa.',
@@ -1287,6 +1300,12 @@ en:{
  duelInv:'DUEL!',duelInvS:'challenges you to beat this time on the same circuit:',duelRule:'Your first try counts. Ties go to fewer moves.',accept:'ACCEPT',
  duelShareMsg:'I solved this circuit in {0} with {1} moves. Can you beat me?',duelCodeLbl:'Duel code',duelReplyMsg:'I played your Circuitrix duel: {0}. Paste this code in Duels:',duelGotReply:'{0} answered your duel!',duelOwn:'That is your own duel.',duelDone:'You already played this duel.',
  previewL:'Preview all levels',previewD:'Unlocks everything and shows each level solved. Progress is not saved.',stPreview:'Preview: solution shown. Press reset to play it yourself.',previewNote:'Preview mode: progress not saved',
+ h3T:'LEARN WHAT EACH GATE DOES',h3S:'Logic gates change the signal. A signal can be OFF (0) or ON (1).',h3Tip:'If you’re unsure, try different gates and watch whether the output turns ON or OFF.',
+ hgNOT:'Flips the signal',hgAND:'ON only if both are ON',hgOR:'ON if at least one is ON',hgNAND:'Opposite of AND',hgNOR:'Opposite of OR',hgXOR:'ON when inputs are different',hgBUF:'Keeps the signal the same',hgXNOR:'ON when inputs are equal',
+ h4T:'LEARN THE REST OF THE GATES',h4S:'Some gates invert signals, some compare them, and some keep them unchanged.',h4Tip:'Every gate follows a rule. Learn the rules, and you can solve any circuit!',h4q:'QUICK RULE',h4qd:'A signal can be OFF (0) or ON (1).',hOff:'OFF',hOn:'ON',h4l:'TRY & LEARN',h4ld:'Test different gates and watch whether Y turns ON or OFF.',
+ h5T:'CHECK THE OUTPUT',h5S:'The puzzle is solved when the final signal reaching Y matches the required result.',h5c1:'Read the target',h5c1d:'This is the result you must create.',h5c2:'Build the circuit',h5c2d:'The final signal at Y becomes either {0} or {1}.',h5c3:'Check the bulb',h5ok:'Correct',h5okd:'The bulb lights up when you are right!',h5bad:'Incorrect',h5badd:'The bulb stays off when you are wrong.',h5Tip:'If the bulb does not match the target Y value, try a different gate or route.',
+ h6T:'USE HINTS WHEN YOU GET STUCK',h6S:'Hints can show you the next helpful move, but solving it yourself earns more satisfaction.',h6c1:'Tap the hint button',h6c1d:'Tap the hint button to spend one hint.',h6c2:'Get a suggestion',h6c2d:'The game highlights a helpful move to guide you forward.',h6c3:'Keep solving',h6c3d:'The hint is applied, but you can still adjust, undo, or restart anytime.',h6Tip:'Hints help you learn, but try solving the puzzle yourself first: no hints earns an extra star.',
+ h7T:'EARN MORE STARS',h7S:'Stars show how well you solved the level.',h7c1:'Finish the level',h7c1d:'Solve the puzzle to earn your first star.',h7c2:'Use few moves',h7c2d:'Stay within the target number of moves to earn the second.',h7c3:'Avoid hints',h7c3d:'Finish without hints for the third star.',h7Tip:'Replay solved levels anytime to improve your score and collect all 3 stars.',
  howT:'HOW TO PLAY',hDone:'DONE',hTip:'TIP:',hPage:'page {0}',hSound:'sound',
  hTgoal:'Goal',hTconnect:'Connect',hTgates:'Gates',hToutput:'Output',hThints:'Hints',hTstars:'Stars',hTcases:'Cases',hTwiring:'Wiring',hTlab:'Lab',
  hcT:'PASS EVERY CASE',hcS:'From World 5 on, the same circuit must work for several input combinations.',hc1:'Read the cases',hcCase:'Case {0}',hc1c:'Each case gives A and B different values<br>and says what Y must receive.',hc2:'Tap a case to test it',hc2c:'The yellow case is the one on the board.<br>Watch how your circuit reacts to it.',hc3:'Pass all of them',hc3c:'✗ means that combination fails.<br>✓ on every case and the level is solved.',hcTip:'World 6 lists every possible combination: that is a full truth table.',
@@ -2168,9 +2187,28 @@ function customSlide(c){
   return`<div class="cpan"><div class="cti" style="color:#b07bff">${t('hlT')}</div><div class="csub">${t('hlS')}</div><div id="labwrap"><div class="howgrid" id="hg">${ALL.map(x=>`<button data-g="${x}" style="color:${GC[x]}">${gateIcon(x,46,30)}${x}</button>`).join('')}</div><div id="labbox"></div></div></div>`;
 }
 // Slides of "How to play" rebuilt in HTML for Spanish: [image, width, height, px to crop at top (English caption)]
-const HES={1:{col:'#a6ec8f',c:[['hp1c0',900,236,10]]},2:{col:'#a6ec8f',grid:1,c:[['hp2c0',485,379,70],['hp2c1',434,379,70],['hp2c2',535,379,104]]}};
-function esSlide(n){const d=HES[n],k='h'+n,im=([a,w,h,cut])=>`<img class="hesim" src="${AS(a)}" alt="" style="aspect-ratio:${w}/${h-cut}">`;
-  const body=d.grid?`<div class="cgrid">${d.c.map((x,i)=>`<div class="ccard"><div class="cch" style="color:${d.col}"><i>${i+1}.</i> ${t(k+'c'+(i+1))}</div>${im(x)}</div>`).join('')}</div>`:d.c.map(im).join('');
+const HES={1:{col:'#a6ec8f',c:[['hp1c0',900,236,10]]},2:{col:'#a6ec8f',grid:1,c:[['hp2c0',485,379,70],['hp2c1',434,379,70],['hp2c2',535,379,104]]},
+  3:{col:'#a6ec8f',gates:[['NOT','01|10'],['AND','1AND1=1'],['OR','1OR0=1'],['NAND','1NAND1=0'],['NOR','0NOR0=1'],['XOR','1XOR0=1']]},
+  4:{col:'#a6ec8f',gates:[['BUF','00|11'],['XNOR','1XNOR1=1/0XNOR0=1']],extra:1},
+  5:{col:'#ff6fc4',grid:1,c:[['hp5c0',368,385,72,127],['hp5c1',569,385,70,123],['hp5c2',518,385,108,95]],split:2},
+  6:{col:'#ffc95a',grid:1,c:[['hp6c0',435,361,70,86],['hp6c1',452,361,68,73],['hp6c2',451,361,65,156]]},
+  7:{col:'#5fe0f0',grid:1,c:[['hp7c0',451,349,78,114],['hp7c1',451,349,76,99],['hp7c2',468,349,74,86]]}};
+// [image, width, height, crop top, crop bottom, crop left, crop right] -> only the drawing, without the English text
+function hesIm([a,w,h,ct=0,cb=0,cl=0,cr=0]){const py=ct+cb?ct/(ct+cb)*100:50,px=cl+cr?cl/(cl+cr)*100:50;
+  return`<img class="hesim" src="${AS(a)}" alt="" style="aspect-ratio:${w-cl-cr}/${h-ct-cb};object-position:${px}% ${py}%">`;}
+const hbit=v=>`<span class="hb hb${v}">${v}</span>`;
+// "1AND1=1" -> chips; "01|10" -> 0→1 | 1→0; "/" -> new line
+function hgEx(ex){return ex.split('/').map(r=>`<div class="hgx">${r.split('|').map(p=>{const m=p.match(/^([01])([A-Z]+)([01])=([01])$/);
+  return m?`${hbit(m[1])}<span class="hgo">${m[2]}</span>${hbit(m[3])}<span class="hgo">=</span>${hbit(m[4])}`:`${hbit(p[0])}<span class="hgo">→</span>${hbit(p[1])}`;}).join('<span class="hgsep"></span>')}</div>`).join('');}
+const hgCard=([x,ex])=>`<div class="ccard hgc"><div class="hgi">${gateIcon(x,84,56)}</div><div class="hgb"><div class="cch" style="color:${GC[x]}">${x}</div>${hgEx(ex)}<div class="ccc">${t('hg'+x)}</div></div></div>`;
+function esSlide(n){const d=HES[n],k='h'+n;let body;
+  if(d.gates){body=`<div class="cgrid ${d.extra?'hg2':''}">${d.gates.map(hgCard).join('')}${d.extra?`
+    <div class="ccard hgc"><div class="hgb"><div class="cch" style="color:#ffd27a">${t('h4q')}</div><div class="ccc">${t('h4qd')}</div></div><div class="hgonoff"><div>${hbit(0)}<small>${t('hOff')}</small></div><div>${hbit(1)}<small>${t('hOn')}</small></div></div></div>
+    <div class="ccard hgc"><div class="hgb"><div class="cch" style="color:#ff8fd0">${t('h4l')}</div><div class="ccc">${t('h4ld')}</div></div><div class="hgill">${hesIm(['hp4c3',668,153,8,8,300,28])}</div></div>`:''}</div>`;}
+  else if(d.grid)body=`<div class="cgrid">${d.c.map((x,i)=>{const ck=k+'c'+(i+1);
+    const cap=d.split===i?`<div class="hsplit"><div><b class="ok">✓ ${t(k+'ok')}</b>${t(k+'okd')}</div><div><b class="bad">✗ ${t(k+'bad')}</b>${t(k+'badd')}</div></div>`:(STR.es[ck+'d']!=null?`<div class="ccc">${t(ck+'d',hbit(0),hbit(1))}</div>`:'');
+    return`<div class="ccard"><div class="cch" style="color:${d.col}"><i>${i+1}.</i> ${t(ck)}</div>${hesIm(x)}${cap}</div>`;}).join('')}</div>`;
+  else body=d.c.map(hesIm).join('');
   return`<div class="cpan"><div class="cti" style="color:${d.col}">${t(k+'T')}</div><div class="csub">${t(k+'S')}</div>${body}<div class="ctip"><img src="${AS('ch_chip')}" alt=""><span>${n>1?`<b>${t('hTip')}</b> `:''}${t(k+'Tip')}</span></div></div>`;}
 function rHowto(s){
   let idx=Math.max(0,Math.min(HSLIDES.length-1,SCR.i||0));
