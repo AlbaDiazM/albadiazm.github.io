@@ -1105,7 +1105,7 @@ es:{
  tagline2:'Conecta la señal. Resuelve el circuito.',hLevels:'NIVELES',hLevelsS:'Explora mundos',hHowS:'Aprende lo básico',hRandS:'Puzzles infinitos',hSetS:'Opciones',hDemo:'DEMO',hDemoS:'Prueba un nivel',hAchS:'Desbloquea y gana',hRank:'RANKING',hRankS:'Tus récords',
  chStars:'CONSIGUE 30 ESTRELLAS',chFast:'RESUELVE 6 EN MENOS DE 30 s',chNoHint:'RESUELVE 6 SIN PISTAS',chDone:'Reto completado: {0} · +1 pista · +40 monedas',lockedL:'Completa uno de los dos niveles anteriores para desbloquearlo',
  notEnough:'No tienes monedas suficientes',adCap:'Has llegado al límite de anuncios de hoy. ¡Vuelve mañana!',adRewarded:'ANUNCIO CON PREMIO · SIMULADO',adInter:'ANUNCIO · SIMULADO',adBody:'En la versión de Android aquí se reproduce un vídeo publicitario real (AdMob / AppLovin MAX). En esta demo no se muestra ni se registra nada.',adClaim:'RECOGER PREMIO',adClose:'CERRAR',removeAds:'Quitar anuncios',
- iapStarter:'Pack de inicio',iapNoAds:'Sin anuncios',iapC1:'Puñado de monedas',iapC2:'Bolsa de monedas',iapC3:'Cofre de monedas',iapC4:'Cámara de monedas',iapH15:'Pack de 15 pistas',iapPass:'Circuit Pass Premium',
+ iapStarter:'Pack de inicio',iapNoAds:'Sin anuncios',iapC1:'Puñado de monedas',iapC2:'Bolsa de monedas',iapC3:'Cofre de monedas',iapC4:'Cámara de monedas',iapH15:'Pack de 15 pistas',spT:'¿Te has atascado?',spD:'Oferta solo durante 15 minutos: el pack de pistas trae <b>{0} pistas</b> en vez de 15, por el mismo precio.',spTag:'+{0} de regalo',spNo:'Ahora no',h15B:'¡Oferta! {0} pistas por el precio de 15',iapPass:'Circuit Pass Premium',
  iapSim:'Compra simulada: en Android se abre Google Play Billing. Aquí no se cobra nada.',buy:'COMPRAR',iapDone:'Compra completada (simulada)',
  outHints:'Sin pistas',outHintsD:'Consigue una más y sigue jugando:',hintAd:'Ver un anuncio corto',free:'Gratis',left:'quedan hoy',hintCoins:'Comprar 1 pista',hintShop:'Packs de pistas',hintShopD:'Lo que más rinde de la tienda',gotHint:'+1 pista',
  skipT:'¿Saltar este nivel?',skipD:'Se coloca la solución y el nivel cuenta como superado con 1 estrella. Puedes repetirlo luego para conseguir 3.',skipCoins:'Saltar con monedas',skipAd:'Ver un anuncio para saltar',skip:'Saltar',
@@ -1249,7 +1249,7 @@ en:{
  tagline2:'Connect the signal. Solve the circuit.',hLevels:'LEVELS',hLevelsS:'Explore worlds',hHowS:'Learn the basics',hRandS:'Endless puzzles',hSetS:'Game options',hDemo:'DEMO',hDemoS:'Try a sample level',hAchS:'Unlock & earn',hRank:'RANKING',hRankS:'Your stats & records',
  chStars:'GET 30 STARS',chFast:'SOLVE 6 UNDER 30s',chNoHint:'SOLVE 6 WITHOUT HINTS',chDone:'Challenge complete: {0} · +1 hint · +40 coins',lockedL:'Finish one of the two previous levels to unlock it',
  notEnough:'Not enough Circuit Coins',adCap:'Daily ad limit reached. Come back tomorrow!',adRewarded:'REWARDED AD · SIMULATED',adInter:'AD · SIMULATED',adBody:'In the Android version a real video ad plays here (AdMob / AppLovin MAX). Nothing is shown or tracked in this demo.',adClaim:'CLAIM REWARD',adClose:'CLOSE',removeAds:'Remove ads',
- iapStarter:'Starter Pack',iapNoAds:'No Ads',iapC1:'Handful of coins',iapC2:'Bag of coins',iapC3:'Chest of coins',iapC4:'Vault of coins',iapH15:'Hint bundle ×15',iapPass:'Circuit Pass Premium',
+ iapStarter:'Starter Pack',iapNoAds:'No Ads',iapC1:'Handful of coins',iapC2:'Bag of coins',iapC3:'Chest of coins',iapC4:'Vault of coins',iapH15:'Hint bundle ×15',spT:'Stuck?',spD:'Offer for the next 15 minutes only: the hint bundle comes with <b>{0} hints</b> instead of 15, same price.',spTag:'+{0} free',spNo:'Not now',h15B:'Offer! {0} hints for the price of 15',iapPass:'Circuit Pass Premium',
  iapSim:'Simulated purchase: on Android this opens Google Play Billing. No money is charged here.',buy:'BUY',iapDone:'Purchase complete (simulated)',
  outHints:'Out of hints',outHintsD:'Get one more and keep going:',hintAd:'Watch a short ad',free:'Free',left:'left today',hintCoins:'Buy 1 hint',hintShop:'Hint bundles',hintShopD:'Best value in the shop',gotHint:'+1 hint',
  skipT:'Skip this level?',skipD:'The solution is placed and the level counts as done with 1 star. You can replay it later for 3 stars.',skipCoins:'Skip with coins',skipAd:'Watch an ad to skip',skip:'Skip',
@@ -2356,7 +2356,7 @@ function rGame(s){
   $('#gbot',s).onclick=botTap;G.lastMove=now();$('#sheetb',s).onclick=e=>{e.stopPropagation();sfx('click');gateSheet();};setTimeout(offerLesson,450);setTimeout(coachStart,400);if(!isW()&&G.L.gates.length>=8&&!P.zoomTip){P.zoomTip=1;saveP();setTimeout(()=>{if(SCR.name==='game')toast(t('zoomTip'));},1600);}
   renderGame();applyCombo();
 }
-function updTimer(){const el=$('#tm');if(!el||!G)return;botTick();if(!G.solved&&!G.stuckOff&&!G.nohint&&!P.set.relax&&!P.set.preview&&P.hints<=0&&['world','daily','random','event'].includes(G.mode)&&now()>180e3&&!document.querySelector('.mback')){G.stuckOff=1;track('stuck_offer');hintOffer();}if(G.mode==='duel'&&G.duel&&G.duel.role==='b'){const c=$('#crit');if(c)c.classList.toggle('over',!G.solved&&now()>G.duel.opp.t*1000);}const sk=$('#tSkip');if(sk)sk.style.display=(G.mode==='world'&&!G.solved&&!P.set.preview&&now()>90e3)?'':'none';const s=Math.floor(now()/1000);if((G.mode==='rush'||G.mode==='bomb')&&RUSH){modeTick();el.textContent=fmtLeft(RUSH.left);el.parentElement.classList.toggle('urg',RUSH.left<10000);const bw=$('#bw');if(bw)bw.classList.toggle('danger',G.mode==='bomb'&&RUSH.on&&!G.solved&&RUSH.left<10000);return;}el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function updTimer(){const el=$('#tm');if(!el||!G)return;botTick();if(!G.solved&&!G.stuckOff&&!G.nohint&&!P.set.relax&&!P.set.preview&&P.hints<=0&&['world','daily','random','event'].includes(G.mode)&&now()>180e3&&!document.querySelector('.mback')){G.stuckOff=1;track('stuck_offer');hintOffer();}else if(stuckPackOk())stuckPack();if(G.mode==='duel'&&G.duel&&G.duel.role==='b'){const c=$('#crit');if(c)c.classList.toggle('over',!G.solved&&now()>G.duel.opp.t*1000);}const sk=$('#tSkip');if(sk)sk.style.display=(G.mode==='world'&&!G.solved&&!P.set.preview&&now()>90e3)?'':'none';const s=Math.floor(now()/1000);if((G.mode==='rush'||G.mode==='bomb')&&RUSH){modeTick();el.textContent=fmtLeft(RUSH.left);el.parentElement.classList.toggle('urg',RUSH.left<10000);const bw=$('#bw');if(bw)bw.classList.toggle('danger',G.mode==='bomb'&&RUSH.on&&!G.solved&&RUSH.left<10000);return;}el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function renderGame(){
   if(SCR.name!=='game'||!$('#board'))return;
   if(isW()){renderWireGame();return;}
@@ -3019,7 +3019,7 @@ const IAP={
   c2:{price:'€4.99',name:'iapC2',give:()=>addCoins(1400,'iap')},
   c3:{price:'€9.99',name:'iapC3',give:()=>addCoins(3200,'iap')},
   c4:{price:'€19.99',name:'iapC4',give:()=>addCoins(7000,'iap')},
-  hints15:{price:'€2.99',name:'iapH15',give:()=>{P.hints+=15;}},
+  hints15:{price:'€2.99',name:'iapH15',give:()=>{const b=h15Boost();P.hints+=b?SP_HINTS:15;if(b)E().h15b=0;}},
   pass:{price:'€4.99',sub:1,name:'iapPass',give:()=>{E().passSub={active:1,at:Date.now()};passState().premium=1;}},
 };
 function buyIAP(id,after){const it=IAP[id];
@@ -3029,6 +3029,17 @@ function buyIAP(id,after){const it=IAP[id];
   const m=modal(`<h2>${t(it.name)}</h2><p>${t('iapSim')}</p><div class="iapprice">${it.price}</div><div class="mbtns"><button class="btn" data-a="no">${t('cancel')}</button><button class="btn pri" data-a="yes">${t('buy')}</button></div>`);
   m.addEventListener('click',ev=>{const a=ev.target.closest('[data-a]');if(!a)return;closeModal();
     if(a.dataset.a==='yes'){it.give();E().iap.push({id,t:Date.now()});track('iap',{id});saveP();sfx('win');confetti();toast(t('iapDone'));refreshWallet();after&&after();if(SCR.name==='shop'||SCR.name==='pass')go(SCR.name);}});
+}
+/* ---- stuck pack offer: 3 min + 2 hints used in this level -> 15-hint pack with +5 (same price) ---- */
+const SP_HINTS=20;
+function h15Boost(){const e=E();return !!(e&&e.h15b&&e.h15b>Date.now());}
+function stuckPackOk(){return !G.solved&&!G.packOff&&!G.nohint&&!P.set.relax&&!P.set.preview&&!KID()&&!WEBPUB()&&!CG&&G.hints>=2&&['world','daily','random','event'].includes(G.mode)&&now()>180e3&&E().h15o!==todayStr()&&!document.querySelector('.mback');}
+function stuckPack(){G.packOff=1;const e=E();e.h15o=todayStr();e.h15b=Date.now()+15*60e3;saveP();track('stuck_pack_offer',{k:G.key});
+  const m=modal(`<h2>${t('spT')}</h2><p>${t('spD',SP_HINTS)}</p>
+   <div class="offer-list"><button class="offer" data-a="buy"><span class="oi">💡</span><span><b>${t('h15B',SP_HINTS)}</b><i>${t('spTag',SP_HINTS-15)} · ${IAP.hints15.price}</i></span></button></div>
+   <div class="mbtns"><button class="btn" data-a="no">${t('spNo')}</button></div>`);
+  m.addEventListener('click',ev=>{const a=ev.target.closest('[data-a]');if(!a)return;closeModal();
+    if(a.dataset.a==='buy')buyIAP('hints15',()=>{if(SCR.name==='game'){renderGame();toast(t('gotHint'));}});});
 }
 /* ---- hints: buy / ad when out ---- */
 function hintOffer(){
@@ -3123,7 +3134,7 @@ function rShop(s){track('shop_open');const e=E();const sl=starterLive();
    <div class="shsec iaph">${t('coinsSec')}</div>
    <div class="sgrid">${[['c1',500,IAP.c1.price,'',0],['c2',1400,IAP.c2.price,t('popular'),12],['c3',3200,IAP.c3.price,t('bestValue'),28],['c4',7000,IAP.c4.price,'',40]].map(([id,n,p,tag,x])=>`<button class="spack" data-iap="${id}">${tag?`<em>${tag}</em>`:''}${COIN}<b>${n}</b>${x?`<i class="sbonus">+${x}% ${t('extra')}</i>`:''}<span>${p}</span></button>`).join('')}</div>
    <div class="shsec">${t('hintsSec')}</div>
-   ${citem('h1',IC.bulb,t('h1'),t('h1D'),RC.hint_cost)}${citem('h5',IC.bulb,t('h5'),t('h5D'),250)}${item('hints15','💡',t('iapH15'),t('h15D'),IAP.hints15.price)}
+   ${citem('h1',IC.bulb,t('h1'),t('h1D'),RC.hint_cost)}${citem('h5',IC.bulb,t('h5'),t('h5D'),250)}${h15Boost()?item('hints15','💡',t('h15B',SP_HINTS),t('spTag',SP_HINTS-15),IAP.hints15.price,'hot'):item('hints15','💡',t('iapH15'),t('h15D'),IAP.hints15.price)}
    <div class="shsec">${t('streakSec')}</div>
    ${citem('freeze','🧊',t('freezeT'),t('freezeD',e.freeze),RC.freeze_cost)}
    <div class="shsec">${t('skinsSec')}</div>
