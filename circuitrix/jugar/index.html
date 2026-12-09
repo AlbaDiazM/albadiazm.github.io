@@ -1000,6 +1000,22 @@ body.boom::after{content:'';position:fixed;inset:0;background:radial-gradient(ci
 .rleg.rav{background:rgba(255,122,61,.1);border-color:rgba(255,122,61,.45);color:#ffd9c4}.rleg.rboss{background:rgba(255,59,92,.1);border-color:rgba(255,59,92,.5);color:#ffd0d8;font-weight:700}.rfact.rbossw{border-color:rgba(255,197,49,.6);background:rgba(255,197,49,.08)}.rfact.rbossw b{color:#ffc531}
 .spack .sbonus{display:block;font-style:normal;font-size:11px;font-weight:800;color:#7dff6a;margin:1px 0 2px}
 .pbenef{margin:8px 12px;padding:10px 12px;border-radius:12px;background:rgba(197,139,255,.1);border:1px solid rgba(197,139,255,.45);display:grid;gap:3px;font-size:13px;color:#eadcff}.pbenef b{color:#c58bff}
+
+/* audit fixes */
+.hud .hs{width:27%}.hud .hs b{font-size:15.5px}.hud .hs i{font-size:10px;margin-left:0}
+.modal .lgrid{grid-template-columns:repeat(4,1fr)!important;gap:8px}
+.modal.mwin .mbtns{position:sticky;bottom:-12px;z-index:2;margin:10px -4px -6px;padding:8px 4px 6px;background:linear-gradient(180deg,rgba(8,26,18,0),#081a12 35%)}
+.mwin .mbtns .btn{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:440px){.mwin .mbtns .btn{font-size:clamp(11.5px,3.3vw,14px);letter-spacing:0}}
+@media (orientation:portrait) and (max-height:760px){
+ .mwin .wbot{display:none}
+ .mwin h2{font-size:22px;margin:0 0 2px}
+ .mwin .wstars{margin:4px 0 0}.mwin .wstars img{width:62px}
+ .mwin .critlist{margin:4px 0;gap:3px}.mwin .critlist div{font-size:12.5px}
+ .mwin .wgrid{margin:6px 0;gap:6px}.mwin .wgrid div{padding:6px 4px}.mwin .wgrid b{font-size:16px}
+ .mwin .reward,.mwin .rfact,.mwin .combowin,.mwin .coinwin{margin:5px 0}
+}
+@media (orientation:landscape) and (max-height:500px){.modal .lgrid{grid-template-columns:repeat(8,1fr)!important}.modal .lgrid .lday.big{grid-column:span 2}.modal .lday div{height:26px}.modal .lday div svg{width:24px;height:24px}}
 </style>
 </head>
 <body>
@@ -1118,7 +1134,7 @@ es:{
  bombStart:'Desactívala: que todos los faros den 0',evWires:'Cables: {0}',evNoWires:'No quedan cables: quita uno primero',evSoon:'Abre el sábado · en {0} d',evAllDone:'¡Evento completado! Nuevas reglas el próximo finde',evBonus:'Evento completado · +300 monedas',evFin:'extra',evLvl:'Fase {0}/5',stBlind:'Aún no… en este evento las señales están ocultas',
  botT:'ARMARIO',botSub:'Tu colega de circuitos',botShop:'Viste a tu robot con gorros, caras y extras',botHow:'Compra ropa con monedas o desbloquéala encendiendo barrios de Voltara y batiendo récords.',equipped:'PUESTO',equip:'PONER',itLocked:'Bloqueado',
  slot_paint:'PINTURA',slot_hat:'GORROS',slot_face:'CARA',slot_neck:'EXTRAS',
- it_none:'Nada',it_teal:'Turquesa',it_sky:'Cielo',it_sunset:'Atardecer',it_berry:'Frambuesa',it_violet:'Violeta',it_stealth:'Sigilo',it_gold:'Oro',it_hard:'Casco',it_party:'Gorro de fiesta',it_headset:'Cascos',it_top:'Chistera',it_wizard:'Gorro de mago',it_prop:'Gorra hélice',it_crown:'Corona',it_mous:'Bigote',it_visor:'Visera',it_mono:'Monóculo',it_gogg:'Gafas de taller',it_shades:'Gafas de sol',it_bow:'Pajarita',it_scarf:'Bufanda',it_cape:'Capa',it_medal:'Medalla antibombas',it_bolt:'Colgante rayo',
+ it_none:'Nada',it_teal:'Turquesa',it_sky:'Cielo',it_sunset:'Atardecer',it_berry:'Frambuesa',it_violet:'Violeta',it_stealth:'Sigilo',it_gold:'Oro',it_ruby:'Rubí',it_neon:'Neón',it_hard:'Casco',it_party:'Gorro de fiesta',it_headset:'Cascos',it_top:'Chistera',it_wizard:'Gorro de mago',it_prop:'Gorra hélice',it_crown:'Corona',it_mous:'Bigote',it_visor:'Visera',it_mono:'Monóculo',it_gogg:'Gafas de taller',it_shades:'Gafas de sol',it_bow:'Pajarita',it_scarf:'Bufanda',it_cape:'Capa',it_medal:'Medalla antibombas',it_bolt:'Colgante rayo',
  bot_hello1:'¿Damos chispa?',bot_hello2:'¡Hola! Vamos a encender algo.',bot_hello3:'¡Bolt en línea!',bot_happy1:'¡Bien!',bot_happy2:'A ese faro le gusta.',bot_happy3:'¡Buen movimiento!',bot_happy4:'Caliente, caliente…',
  bot_cheer1:'¡Luces encendidas!',bot_cheer2:'¡Lo has clavado!',bot_cheer3:'¡Yujuuu!',bot_cheer4:'¡Circuito completo!',bot_oops1:'Mmm, todavía no.',bot_oops2:'¿Pruebas otra pieza?',bot_oops3:'¡Casi!',
  bot_hint:'¿Atascada? Tócame y te doy una pista',bot_wow1:'¡Combo! ¡Estás que ardes!',bot_wow2:'¡Imparable!',bot_nerv1:'¡Corre, corre!',bot_nerv2:'¡¡Que explota!!',bot_boom1:'Ay… mis circuitos.',bot_boom2:'¡Cataplum!',
@@ -1262,7 +1278,7 @@ en:{
  bombStart:'Defuse it: make every beacon read 0',evWires:'Wires left: {0}',evNoWires:'No wires left: remove one first',evSoon:'Opens on Saturday · in {0} d',evAllDone:'Event complete! New rules next weekend',evBonus:'Event complete · +300 coins',evFin:'bonus',evLvl:'Stage {0}/5',stBlind:'Not right yet… signals are hidden in this event',
  botT:'WARDROBE',botSub:'Your circuit buddy',botShop:'Dress your robot with hats, faces and extras',botHow:'Buy outfits with coins, or unlock them by powering districts of Voltara and setting records.',equipped:'WEARING',equip:'WEAR',itLocked:'Locked',
  slot_paint:'PAINT',slot_hat:'HATS',slot_face:'FACE',slot_neck:'EXTRAS',
- it_none:'None',it_teal:'Teal',it_sky:'Sky',it_sunset:'Sunset',it_berry:'Berry',it_violet:'Violet',it_stealth:'Stealth',it_gold:'Gold',it_hard:'Hard hat',it_party:'Party hat',it_headset:'Headset',it_top:'Top hat',it_wizard:'Wizard hat',it_prop:'Propeller cap',it_crown:'Crown',it_mous:'Moustache',it_visor:'Visor',it_mono:'Monocle',it_gogg:'Goggles',it_shades:'Shades',it_bow:'Bow tie',it_scarf:'Scarf',it_cape:'Cape',it_medal:'Bomb medal',it_bolt:'Bolt pendant',
+ it_none:'None',it_teal:'Teal',it_sky:'Sky',it_sunset:'Sunset',it_berry:'Berry',it_violet:'Violet',it_stealth:'Stealth',it_gold:'Gold',it_ruby:'Ruby',it_neon:'Neon',it_hard:'Hard hat',it_party:'Party hat',it_headset:'Headset',it_top:'Top hat',it_wizard:'Wizard hat',it_prop:'Propeller cap',it_crown:'Crown',it_mous:'Moustache',it_visor:'Visor',it_mono:'Monocle',it_gogg:'Goggles',it_shades:'Shades',it_bow:'Bow tie',it_scarf:'Scarf',it_cape:'Cape',it_medal:'Bomb medal',it_bolt:'Bolt pendant',
  bot_hello1:'Ready to spark?',bot_hello2:"Hi! Let's light something up.",bot_hello3:'Bolt online!',bot_happy1:'Nice!',bot_happy2:'That beacon likes it.',bot_happy3:'Good move!',bot_happy4:'Getting warmer…',
  bot_cheer1:'Lights on!',bot_cheer2:'You nailed it!',bot_cheer3:'Woo-hoo!',bot_cheer4:'Circuit complete!',bot_oops1:'Hmm, not quite.',bot_oops2:'Try another piece?',bot_oops3:'So close!',
  bot_hint:'Stuck? Tap me for a hint',bot_wow1:'Combo! You are on fire!',bot_wow2:'Unstoppable!',bot_nerv1:'Hurry, hurry!',bot_nerv2:"It's ticking!!",bot_boom1:'Ouch… my circuits.',bot_boom2:'Kaboom!',
@@ -1767,7 +1783,7 @@ function gateIcon(ty,w=56,h=38){return`<img src="${AS('g_'+ty)}" alt="${ty}" sty
 
 /* ---------- game state ---------- */
 let G=null;
-function startLevel(key,mode){cgEv('gameplayStart');
+function startLevel(key,mode){cgEv('gameplayStart');try{coachStop();}catch(e){}
   try{track('level_start',{k:String(key).slice(0,40),mode:mode||''})}catch(e){}
   const L=getLevel(key);
   G={key,mode,L,place:new Array(L.gates.length).fill(null),caseIdx:0,moves:0,hints:0,removed:false,undo:[],redo:[],
@@ -2331,7 +2347,7 @@ function rGame(s){
   $('#tVals',s).onclick=()=>{P.set.values=P.set.values?0:1;saveP();sfx('click');renderGame();};
   if(G.tStart==null&&!G.solved)G.tStart=performance.now();
   timerInt=setInterval(updTimer,250);
-  $('#gbot',s).onclick=botTap;G.lastMove=now();$('#sheetb',s).onclick=e=>{e.stopPropagation();sfx('click');gateSheet();};setTimeout(offerLesson,1100);setTimeout(coachStart,400);if(!isW()&&G.L.gates.length>=8&&!P.zoomTip){P.zoomTip=1;saveP();setTimeout(()=>{if(SCR.name==='game')toast(t('zoomTip'));},1600);}
+  $('#gbot',s).onclick=botTap;G.lastMove=now();$('#sheetb',s).onclick=e=>{e.stopPropagation();sfx('click');gateSheet();};setTimeout(offerLesson,450);setTimeout(coachStart,400);if(!isW()&&G.L.gates.length>=8&&!P.zoomTip){P.zoomTip=1;saveP();setTimeout(()=>{if(SCR.name==='game')toast(t('zoomTip'));},1600);}
   renderGame();applyCombo();
 }
 function updTimer(){const el=$('#tm');if(!el||!G)return;botTick();if(!G.solved&&!G.stuckOff&&!G.nohint&&!P.set.relax&&!P.set.preview&&P.hints<=0&&['world','daily','random','event'].includes(G.mode)&&now()>180e3&&!document.querySelector('.mback')){G.stuckOff=1;track('stuck_offer');hintOffer();}if(G.mode==='duel'&&G.duel&&G.duel.role==='b'){const c=$('#crit');if(c)c.classList.toggle('over',!G.solved&&now()>G.duel.opp.t*1000);}const sk=$('#tSkip');if(sk)sk.style.display=(G.mode==='world'&&!G.solved&&!P.set.preview&&now()>90e3)?'':'none';const s=Math.floor(now()/1000);if((G.mode==='rush'||G.mode==='bomb')&&RUSH){modeTick();el.textContent=fmtLeft(RUSH.left);el.parentElement.classList.toggle('urg',RUSH.left<10000);const bw=$('#bw');if(bw)bw.classList.toggle('danger',G.mode==='bomb'&&RUSH.on&&!G.solved&&RUSH.left<10000);return;}el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
@@ -3091,7 +3107,7 @@ function rShop(s){track('shop_open');const e=E();const sl=starterLive();
   const item=(id,ic,title,sub,price,extra='')=>`<button class="sitem ${extra}" data-iap="${id}"><div class="si">${ic}</div><div class="st"><b>${title}</b><span>${sub}</span></div><div class="sp">${price}</div></button>`;
   const citem=(act,ic,title,sub,cost,dis)=>`<button class="sitem" data-coin="${act}" ${dis?'disabled':''}><div class="si">${ic}</div><div class="st"><b>${title}</b><span>${sub}</span></div><div class="sp c">${cost===0?t('free'):COIN+cost}</div></button>`;
   s.innerHTML=`<div class="shop">
-   <div class="lstop">${coinBox()}<h1 class="hwtitle"><span>SHOP</span></h1><div class="lsr"><div class="pill hintn" style="color:var(--gold)">${P.hints}</div><button class="ibtn img" data-nav="home" aria-label="back">${imgL('back')}</button></div></div>
+   <div class="lstop">${coinBox()}<h1 class="hwtitle"><span>${t('shopT')}</span></h1><div class="lsr"><div class="pill hintn" style="color:var(--gold)">${P.hints}</div><button class="ibtn img" data-nav="home" aria-label="back">${imgL('back')}</button></div></div>
    ${IS_APP?`<button class="btn small" id="restorebuys" style="display:block;margin:0 auto 8px">${t('restoreBuys')}</button>`:`<div class="simsg simnote">${t('simNote')}</div>`}
    <button class="sitem robotlink" data-nav="robot"><div class="si rsi">${botSVG('happy')}</div><div class="st"><b>${t('botT')}</b><span>${t('botShop')}</span></div><div class="sp">›</div></button>
    ${sl?`<div class="shsec iaph">${t('offers')}</div>${item('starter','🎁',t('iapStarter'),t('starterShort')+' · '+Math.floor(sl/3600e3)+'h',IAP.starter.price,'hot')}`:''}
@@ -3865,7 +3881,7 @@ function gateSheet(only){
   m.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;closeModal();sfx('click');if(a.dataset.a==='acad')go('academy');});
 }
 function offerLesson(){
-  if(!G||G.mode!=='world'||SCR.name!=='game'||$('.mback'))return;
+  if(!G||G.mode!=='world'||SCR.name!=='game'||$('.mback')||G.moves>0||G.selected!=null||G.solved||$('.ghost')||G.place.some((p,j)=>p!=null&&G.L.gates[j].socket&&!(G.L.pre&&G.L.pre[j])))return;
   P.learnAsk=P.learnAsk||{};const g=ALL.find(x=>G.L.tray&&G.L.tray[x]&&LESSONS.includes(x)&&!LRN()[x]&&!P.learnAsk[x]);if(!g)return;
   P.learnAsk[g]=1;saveP();
   const m=modal(`<div class="wbot">${botSVG('wow')}</div><h2>${t('newPieceT',g)}</h2><div class="shh" style="justify-content:center"><img src="${AS('g_'+g)}" style="width:90px" alt=""></div><p>${t('gate_'+g)}</p><p class="small">${t('newPieceS')}</p>
