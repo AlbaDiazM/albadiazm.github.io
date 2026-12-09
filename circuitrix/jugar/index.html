@@ -1138,7 +1138,7 @@ es:{
  bot_hello1:'¿Damos chispa?',bot_hello2:'¡Hola! Vamos a encender algo.',bot_hello3:'¡Bolt en línea!',bot_happy1:'¡Bien!',bot_happy2:'A ese faro le gusta.',bot_happy3:'¡Buen movimiento!',bot_happy4:'Caliente, caliente…',
  bot_cheer1:'¡Luces encendidas!',bot_cheer2:'¡Lo has clavado!',bot_cheer3:'¡Yujuuu!',bot_cheer4:'¡Circuito completo!',bot_oops1:'Mmm, todavía no.',bot_oops2:'¿Pruebas otra pieza?',bot_oops3:'¡Casi!',
  bot_hint:'¿Atascada? Tócame y te doy una pista',bot_wow1:'¡Combo! ¡Estás que ardes!',bot_wow2:'¡Imparable!',bot_nerv1:'¡Corre, corre!',bot_nerv2:'¡¡Que explota!!',bot_boom1:'Ay… mis circuitos.',bot_boom2:'¡Cataplum!',
- bot_poke1:'¡Bip bup!',bot_poke2:'Jiji, cosquillas.',bot_poke3:'Truco: mira el cartel GOAL.',bot_poke4:'Truco: con NAND se construye todo.',bot_dress:'¡Qué elegante!',bot_new:'¡Look nuevo!',bot_next:'Próxima parada: {0}',
+ goalPl:'OBJ',bot_poke1:'¡Bip bup!',bot_poke2:'Jiji, cosquillas.',bot_poke3:'Truco: mira el cartel GOAL.',bot_poke4:'Truco: con NAND se construye todo.',bot_dress:'¡Qué elegante!',bot_new:'¡Look nuevo!',bot_next:'Próxima parada: {0}',
  cityT:'VOLTARA',cityIntro:'Una tormenta tumbó la red eléctrica. Resuelve circuitos para devolver la luz a cada barrio.',cityProg:'{0}/{1} barrios con luz',powered:'CON LUZ',lights:'{0}% de luces encendidas',reward:'Premio',replay:'REPETIR',
  cityLit:'¡{0} vuelve a tener luz!',cityAll:'¡Todas las luces de Voltara encendidas!',seeCity:'VER LA CIUDAD',rewardCity:'🏙️ {0} con luz · ropa nueva desbloqueada',
  cd0:'Puerto Viejo',cd1:'Calle del Mercado',cd2:'Barrio del Reloj',cd3:'Cinturón Fabril',cd4:'Avenida Neón',cd5:'Torres del Cielo',cd6:'El Núcleo',
@@ -1282,7 +1282,7 @@ en:{
  bot_hello1:'Ready to spark?',bot_hello2:"Hi! Let's light something up.",bot_hello3:'Bolt online!',bot_happy1:'Nice!',bot_happy2:'That beacon likes it.',bot_happy3:'Good move!',bot_happy4:'Getting warmer…',
  bot_cheer1:'Lights on!',bot_cheer2:'You nailed it!',bot_cheer3:'Woo-hoo!',bot_cheer4:'Circuit complete!',bot_oops1:'Hmm, not quite.',bot_oops2:'Try another piece?',bot_oops3:'So close!',
  bot_hint:'Stuck? Tap me for a hint',bot_wow1:'Combo! You are on fire!',bot_wow2:'Unstoppable!',bot_nerv1:'Hurry, hurry!',bot_nerv2:"It's ticking!!",bot_boom1:'Ouch… my circuits.',bot_boom2:'Kaboom!',
- bot_poke1:'Beep boop!',bot_poke2:'Hehe, that tickles.',bot_poke3:'Tip: check the GOAL plate.',bot_poke4:'Tip: NAND can build anything.',bot_dress:'Looking sharp!',bot_new:'New look!',bot_next:'Next stop: {0}!',
+ goalPl:'GOAL',bot_poke1:'Beep boop!',bot_poke2:'Hehe, that tickles.',bot_poke3:'Tip: check the GOAL plate.',bot_poke4:'Tip: NAND can build anything.',bot_dress:'Looking sharp!',bot_new:'New look!',bot_next:'Next stop: {0}!',
  cityT:'VOLTARA',cityIntro:'A storm knocked out the power grid. Solve circuits to bring every district back online.',cityProg:'{0}/{1} districts powered',powered:'POWERED',lights:'{0}% of lights on',reward:'Reward',replay:'REPLAY',
  cityLit:'{0} is back on the grid!',cityAll:'Every light in Voltara is on!',seeCity:'SEE THE CITY',rewardCity:'🏙️ {0} powered · new outfit unlocked',
  cd0:'Old Harbor',cd1:'Market Row',cd2:'Clock Quarter',cd3:'Factory Belt',cd4:'Neon Strip',cd5:'Sky Towers',cd6:'The Core',
@@ -2189,6 +2189,11 @@ function rRandom(s){
   $$('.world',s).forEach(b=>b.onclick=()=>{sfx('click');ac();startLevel('r-'+b.dataset.k+'-'+Math.floor(Math.random()*1e9),'random');});
 }
 const HOWPARTS={"1": ["hp1h", "hp1c0", "hp1t"], "2": ["hp2h", "hp2c0", "hp2c1", "hp2c2", "hp2t"], "3": ["hp3h", "hp3c0", "hp3c1", "hp3c2", "hp3c3", "hp3c4", "hp3c5", "hp3t"], "4": ["hp4h", "hp4c0", "hp4c1", "hp4c2", "hp4c3", "hp4t"], "5": ["hp5h", "hp5c0", "hp5c1", "hp5c2", "hp5t"], "6": ["hp6h", "hp6c0", "hp6c1", "hp6c2", "hp6t"], "7": ["hp7h", "hp7c0", "hp7c1", "hp7c2", "hp7t"]};
+// goal plate under each beacon: small bulb (lit = wants 1, dark = wants 0) + text; turns green when the beacon already matches
+function goalPlate(bo,tg,match){const ok=match===true,bad=match===false;
+  return `<g class="gplate${ok?' ok':''}" transform="translate(${bo==='D'?'0,72':bo==='L'?'-92,6':'92,6'}) scale(1.45)"><rect x="-38" y="-13" width="76" height="26" rx="13" fill="${ok?'#17834a':'#0b1714'}" stroke="#03120b" stroke-width="3.5"/><rect x="-35" y="-10" width="70" height="20" rx="10" fill="none" stroke="${ok?'#3df08a':bad?'#ff5a76':'#4c6a5e'}" stroke-width="1.6"/>
+  <g transform="translate(-24,-1)">${tg?'<circle r="8" fill="#ffd447" opacity=".45"/>':''}<circle r="5.2" fill="${tg?'#ffd447':'#2c3b36'}" stroke="${tg?'#fff3b0':'#9fb8ae'}" stroke-width="1.3"/><rect x="-2.8" y="4.6" width="5.6" height="3.6" rx="1" fill="${tg?'#c9a227':'#55665f'}"/></g>
+  <text class="tgtlab" x="7" text-anchor="middle" y="5" fill="${ok?'#eafff2':tg?'#ffd447':'#86e8f5'}">${t('goalPl')} ${tg}</text></g>`;}
 const HTABS=[{id:'goal',col:'#38e1ff'},{id:'connect',col:'#3f8cff'},{id:'gates',col:'#6bd630'},{id:'output',col:'#ff4fb8'},{id:'hints',col:'#ffb13b'},{id:'stars',col:'#3f8cff',star:1},{id:'wiring',col:'#ff5aa0'},{id:'lab',col:'#b07bff'}];
 const HSLIDES=[{t:'goal',n:1},{t:'connect',n:2},{t:'gates',n:3},{t:'gates',n:4},{t:'output',n:5},{t:'hints',n:6},{t:'stars',n:7},{t:'wiring',c:'wire'},{t:'lab',c:'lab'}];
 const tabIcon=(col,star)=>star?`<svg viewBox="0 0 24 24" width="22" height="22"><path fill="${col}" stroke="#061a3a" stroke-width="1.2" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`:`<svg viewBox="0 0 24 24" width="22" height="22" style="filter:drop-shadow(0 0 4px ${col})"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="${col}" opacity=".85"/><g stroke="${col}" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g><g fill="${col}"><circle cx="12" cy="2.6" r="1.4"/><circle cx="12" cy="21.4" r="1.4"/><circle cx="2.6" cy="12" r="1.4"/><circle cx="21.4" cy="12" r="1.4"/></g></svg>`;
@@ -2668,7 +2673,7 @@ function renderBoard(){
       </g></g>
       <g transform="translate(-32,-38) scale(1.4)"><circle r="13" fill="#0b1714" stroke="#03120b" stroke-width="3.5"/><text class="inlab" text-anchor="middle" y="5" fill="#e8fff5">${o.label}</text></g>
       ${BOMB?`<text class="bombi" x="${bo==='D'?54:0}" y="${bo==='D'?16:66}" text-anchor="middle">${val===1?'💥':'💣'}</text>`:''}${val!=null&&!BO?`<g transform="translate(28,-34)"><circle r="11" fill="${match?'#3df08a':'#ff5a76'}" stroke="#03120b" stroke-width="3.5"/><path d="${match?'M-4.5,0l3,3.2 6-6.5':'M-4,-4l8,8M4,-4l-8,8'}" fill="none" stroke="#03120b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>`:''}
-      <g transform="translate(${bo==='D'?'0,72':bo==='L'?'-88,6':'88,6'}) scale(1.45)"><rect x="-33" y="-13" width="66" height="26" rx="13" fill="#0b1714" stroke="#03120b" stroke-width="3.5"/><rect x="-30" y="-10" width="60" height="20" rx="10" fill="none" stroke="${match?'#3df08a':'#4c6a5e'}" stroke-width="1.6"/><text class="tgtlab" text-anchor="middle" y="5" fill="${tg?'#ffd447':'#86e8f5'}">${P.set.lang==='en'?'GOAL':'OBJ'} ${tg}</text></g></g>`;return h;};
+      ${goalPlate(bo,tg,BO||val==null?null:match)}</g>`;return h;};
     N+=pend?drawB(AN.prev[o.src],false,false)+drawB(v[o.src],true,true):drawB(v[o.src],false,false);});
   svg.innerHTML=`<g>${W}</g><g>${N}</g><g>${B}</g>`;
   G.litNew=null;
@@ -2912,7 +2917,7 @@ function renderWireBoard(){
       ${on?`<circle r="30" fill="#ffd447" opacity=".55" filter="url(#glowB)"/><image class="rays" href="${AS('bulb_on')}" x="-57" y="-52.5" width="108" height="103"/>`:`<image href="${AS('bulb_off')}" x="-40" y="-33" width="71" height="83"/>`}</g></g>
       <g transform="translate(-32,-38) scale(1.4)"><circle r="13" fill="#0b1714" stroke="#03120b" stroke-width="3.5"/><text class="inlab" text-anchor="middle" y="5" fill="#e8fff5">${o.label}</text></g>
       ${vv!=null?`<g transform="translate(28,-34)"><circle r="11" fill="${match?'#3df08a':'#ff5a76'}" stroke="#03120b" stroke-width="3.5"/><path d="${match?'M-4.5,0l3,3.2 6-6.5':'M-4,-4l8,8M4,-4l-8,8'}" fill="none" stroke="#03120b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>`:''}
-      <g transform="translate(${bo==='D'?'0,72':bo==='L'?'-88,6':'88,6'}) scale(1.45)"><rect x="-33" y="-13" width="66" height="26" rx="13" fill="#0b1714" stroke="#03120b" stroke-width="3.5"/><text class="tgtlab" text-anchor="middle" y="5" fill="${tg?'#ffd447':'#86e8f5'}">GOAL ${tg}</text></g></g>`;};
+      ${goalPlate(bo,tg,vv==null?null:match)}</g>`;};
     N+=pend?drawB(pv,false)+drawB(val,true):drawB(val,false);});
   // ports
   const selCol=G.wsel!=null?colOfNode(L,G.wsel):null;
