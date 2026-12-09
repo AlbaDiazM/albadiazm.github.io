@@ -824,7 +824,7 @@ svg.lstitle{aspect-ratio:651/124;display:block}
 .mode:active{transform:translateY(2px);box-shadow:0 2px 0 #03120b}
 .mode .mi{font-size:30px;flex:0 0 54px;height:54px;display:grid;place-items:center;border-radius:14px;background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.12)}
 .mode .mt{display:flex;flex-direction:column;gap:3px;min-width:0}.mode b{font:700 17px var(--disp);letter-spacing:.6px}.mode span{font-size:12.5px;opacity:.85;line-height:1.25}.mode em{font-style:normal;font-size:12px;color:#ffd447;display:flex;align-items:center;gap:6px}
-.m-rush{background:linear-gradient(135deg,#0f5a80,#082a40)}.m-bomb{background:linear-gradient(135deg,#7a1030,#3a0716)}.m-ev{background:linear-gradient(135deg,#55229a,#1f0f3d)}
+.m-rush{background:linear-gradient(135deg,#0f5a80,#082a40)}.m-lab{background:linear-gradient(135deg,#127a5e,#06291f)}.mode.locked{filter:saturate(.25) brightness(.75)}.m-bomb{background:linear-gradient(135deg,#7a1030,#3a0716)}.m-ev{background:linear-gradient(135deg,#55229a,#1f0f3d)}
 .mode.locked{filter:saturate(.45) brightness(.8)}
 .evdots{display:inline-flex;gap:3px}.evdots i{width:9px;height:9px;border-radius:50%;background:#2a3b35;border:1.5px solid #03120b}.evdots i.on{background:#3df08a}
 .gstat .cd em{color:#ffd447;font-weight:700}.gstat .cd.urg em{color:#ff5a76;animation:cdp .5s infinite alternate}
@@ -1127,7 +1127,7 @@ es:{
  edNoSlot:'Marca al menos una puerta como HUECO',edUnusedIn:'La entrada {0} no está conectada',edUnusedG:'La salida de G{0} no va a ningún sitio',edTest:'PROBAR',edSave:'GUARDAR',edShare:'COMPARTIR',edSaved:'Guardado en Mis niveles',
  customT:'Nivel personalizado',friendLevel:'Nivel de un amigo',
  comboN:'Combo de chispas ×{0}',comboMult:'monedas ×{0}',comboLost:'Combo perdido: has usado una pista',
- rushT:'CONTRARRELOJ',rushS:'Circuitos cada vez más difíciles hasta que el reloj llegue a cero',rushRule:'Cada acierto suma tiempo',rushScore:'Puntos {0}',rushN:'Circuito {0}',
+ labT:'LABORATORIO',labS:'Plantas sin fin, cada una más grande que la anterior',labN:'Planta {0}',labRec:'Récord: planta {0}',labLock:'Resuelve 70 niveles para entrar ({0}/70)',labRule:'Circuitos cada vez más grandes',labDark:'Planta oscura: señales ocultas',labRecNew:'¡Nuevo récord: planta {0}!',labHint:'Planta {0} superada: +1 pista',rushT:'CONTRARRELOJ',rushS:'Circuitos cada vez más difíciles hasta que el reloj llegue a cero',rushRule:'Cada acierto suma tiempo',rushScore:'Puntos {0}',rushN:'Circuito {0}',
  bombT:'ANTIBOMBAS',bombS:'Apaga todos los faros antes de que acabe la cuenta atrás',bombRule:'Ningún faro puede encenderse',bombN:'Bomba #{0}',defused:'DESACTIVADA',
  boomT:'¡BUM!',boomS:'Un faro seguía armado cuando el reloj llegó a cero.',timeUpT:'¡TIEMPO!',timeUpS:'Se acabó el reloj.',bombsDef:'bombas desactivadas',circuitsDone:'circuitos resueltos',newRecord:'¡NUEVO RÉCORD!',bestRec:'Récord: {0}',playAgain:'OTRA VEZ',
  evT:'EVENTO FINDE',ev_xor:'SOLO XOR',ev_blackout:'APAGÓN',ev_budget:'CABLES LIMITADOS',evd_xor:'Solo piezas XOR, XNOR, NOT y BUF',evd_blackout:'Las señales no se ven hasta resolverlo',evd_budget:'Cableado NAND con cables justos',
@@ -1271,7 +1271,7 @@ en:{
  edNoSlot:'Mark at least one gate as SLOT',edUnusedIn:'Input {0} is not connected',edUnusedG:'G{0} output goes nowhere',edTest:'TEST',edSave:'SAVE',edShare:'SHARE',edSaved:'Saved in My levels',
  customT:'Custom level',friendLevel:'Level from a friend',
  comboN:'Spark combo ×{0}',comboMult:'coins ×{0}',comboLost:'Combo lost: a hint was used',
- rushT:'TIME ATTACK',rushS:'Harder and harder circuits until the clock hits zero',rushRule:'Every solve adds time',rushScore:'Score {0}',rushN:'Circuit {0}',
+ labT:'LAB',labS:'Endless floors, each one bigger than the last',labN:'Floor {0}',labRec:'Best: floor {0}',labLock:'Solve 70 levels to get in ({0}/70)',labRule:'Bigger and bigger circuits',labDark:'Dark floor: hidden signals',labRecNew:'New record: floor {0}!',labHint:'Floor {0} cleared: +1 hint',rushT:'TIME ATTACK',rushS:'Harder and harder circuits until the clock hits zero',rushRule:'Every solve adds time',rushScore:'Score {0}',rushN:'Circuit {0}',
  bombT:'BOMB SQUAD',bombS:'Keep every beacon OFF before the countdown ends',bombRule:'Every beacon must stay OFF',bombN:'Bomb #{0}',defused:'DEFUSED',
  boomT:'BOOM!',boomS:'A beacon was still armed when the timer hit zero.',timeUpT:"TIME'S UP",timeUpS:'The clock ran out.',bombsDef:'bombs defused',circuitsDone:'circuits solved',newRecord:'NEW RECORD!',bestRec:'Best: {0}',playAgain:'PLAY AGAIN',
  evT:'WEEKEND EVENT',ev_xor:'XOR ONLY',ev_blackout:'BLACKOUT',ev_budget:'LIMITED WIRES',evd_xor:'Only XOR, XNOR, NOT and BUF pieces',evd_blackout:'Signals stay hidden until you solve it',evd_budget:'NAND wiring with a tight cable budget',
@@ -1788,7 +1788,7 @@ function startLevel(key,mode){cgEv('gameplayStart');try{coachStop();}catch(e){}
   try{track('level_start',{k:String(key).slice(0,40),mode:mode||''})}catch(e){}
   const L=getLevel(key);
   G={key,mode,L,place:new Array(L.gates.length).fill(null),caseIdx:0,moves:0,hints:0,removed:false,undo:[],redo:[],
-     selected:null,solved:false,conn:{},wsel:null,geo:null,elapsed:0,tStart:performance.now(),lit:new Set(),hintSock:-1,rule:mode==='event'?key.split('-')[1]:(mode==='world'&&bossHas(key,'bo')?'blackout':null),nohint:mode==='world'&&bossHas(key,'nh'),mlimit:mode==='world'&&bossHas(key,'mv')?L.sockets.length+2:0,budget:L.budget||0,duel:mode==='duel'?G_DUEL:null};
+     selected:null,solved:false,conn:{},wsel:null,geo:null,elapsed:0,tStart:performance.now(),lit:new Set(),hintSock:-1,rule:mode==='event'?key.split('-')[1]:((mode==='world'&&bossHas(key,'bo'))||(mode==='lab'&&labDarkN(+key.split('-')[2]))?'blackout':null),nohint:mode==='world'&&bossHas(key,'nh'),mlimit:mode==='world'&&bossHas(key,'mv')?L.sockets.length+2:0,budget:L.budget||0,duel:mode==='duel'?G_DUEL:null};
   if(L.pre)G.place=L.pre.slice();
   go('game');
   if(P.set.preview&&mode==='world'){
@@ -1900,6 +1900,7 @@ function onWin(){cgEv('gameplayStop');
   const st=P.stats;st.wins++;st.time+=secs;if(G.hints===0)st.noHint++;if(secs<20)st.fast++;if(!G.removed&&G.hints===0)st.clean++;
   if(G.mode==='random'){st.random++;const rd=E();if(rd.rndDay!==todayStr()){rd.rndDay=todayStr();rd.rndN=0;}rd.rndN++;if(rd.rndN<=10)G.coinsWon+=15;else if(rd.rndN===11)rewards.push(t('rndCap'));G.xpWon+=5;}
   if(G.mode==='event')eventWin(rewards);
+  if(G.mode==='lab')labWin(rewards);
   if(!G.skipped&&G.hints===0&&!P.set.preview){P.combo=combo()+1;}else if(!G.skipped&&G.hints>0)P.combo=0;
   setTimeout(()=>cloudSave(false),1500);
   if(IS_APP&&!KID()&&!P.notifAsked&&Object.keys(P.lv||{}).length>=3)setTimeout(()=>schedNotifs(true),2500);
@@ -1923,7 +1924,7 @@ function showWin(){
   if(!G||!G.solved)return;
   const L=G.L,secs=G.elapsed/1000;
   const fmt=s=>s<60?s.toFixed(1)+' s':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-  const nx=G.mode==='world'?nextAfter(G.key):G.mode==='event'?evNext(G.key):null;
+  const nx=G.mode==='world'?nextAfter(G.key):G.mode==='event'?evNext(G.key):G.mode==='lab'?'lab':null;
   const html=`<div class="wl"><div class="wbot">${botSVG(G.combo>=3?'wow':'cheer')}</div><h2 style="color:var(--ok)">${t('winTitle')}</h2><p style="margin:0">${t('winSub')}</p>
   <div class="wstars">${[0,1,2].map(()=>`<img src="${AS('star')}" alt="">`).join('')}</div>
   <div class="critlist">
@@ -1957,12 +1958,12 @@ function showWin(){
     closeModal();sfx('click');
     const k=a.dataset.a;
     const nav=()=>{if(k==='retry')startLevel(G.key,G.mode);
-    else if(k==='next')startLevel(nx,G.mode==='event'?'event':'world');
+    else if(k==='next'){if(G.mode==='lab')startLab();else startLevel(nx,G.mode==='event'?'event':'world');}
     else if(k==='levels')go('levels',{w:+G.key.split('-')[0]});
     else if(k==='city')go('city',{from:'levels'});
     else if(k==='rank')go('rank',{from:'random',day:G.key.slice(2)});
     else if(k==='another')startLevel('r-'+G.L.tier+'-'+Math.floor(Math.random()*1e9),'random');
-    else go(G.mode==='custom'?G_FROM:G.mode==='event'?'random':'home');};
+    else go(G.mode==='custom'?G_FROM:(G.mode==='event'||G.mode==='lab')?'random':'home');};
     if(G.finale){G.finale=0;finaleModal();return;}
     if(maybeStarter()){nav();return;}
     if(k==='retry'){nav();return;}
@@ -2324,8 +2325,9 @@ function rGame(s){
   else if(G.mode==='learn'){sub='🎓 '+t('acadT');title=t('lessonT')+' · '+G.key.split('-')[1];}
   else if(G.mode==='duel'){sub='⚔️ '+t('duelT');title=G.duel&&G.duel.role==='b'?t('vs')+' '+G.duel.opp.n:t('duelSetT');}
   else if(G.mode==='event'){sub=t('ev_'+G.rule);title=t('evLvl',evIdx(G.key)+1);}
+  else if(G.mode==='lab'){sub='🧪 '+t('labT');title=t('labN',+G.key.split('-')[2]+1);}
   else{sub=t('random');title=t('diff_'+L.tier);}
-  const back=G.mode==='world'?'levels:'+G.key.split('-')[0]:(G.mode==='learn'?'academy':G.mode==='duel'?'duels':['random','rush','bomb','event'].includes(G.mode)?'random':G.mode==='custom'?G_FROM:'home');
+  const back=G.mode==='world'?'levels:'+G.key.split('-')[0]:(G.mode==='learn'?'academy':G.mode==='duel'?'duels':['random','rush','bomb','event','lab'].includes(G.mode)?'random':G.mode==='custom'?G_FROM:'home');
   s.innerHTML=`<div class="game">
    <div class="ghead"><button class="ibtn img" data-nav="${back}" aria-label="back">${imgL('back')}</button>
      <div class="gtitle"><small>${sub}</small><b>${title}</b></div>
@@ -2357,7 +2359,7 @@ function rGame(s){
   $('#gbot',s).onclick=botTap;G.lastMove=now();$('#sheetb',s).onclick=e=>{e.stopPropagation();sfx('click');gateSheet();};setTimeout(offerLesson,450);setTimeout(coachStart,400);if(!isW()&&G.L.gates.length>=8&&!P.zoomTip){P.zoomTip=1;saveP();setTimeout(()=>{if(SCR.name==='game')toast(t('zoomTip'));},1600);}
   renderGame();applyCombo();
 }
-function updTimer(){const el=$('#tm');if(!el||!G)return;botTick();if(!G.solved&&!G.stuckOff&&!G.nohint&&!P.set.relax&&!P.set.preview&&P.hints<=0&&['world','daily','random','event'].includes(G.mode)&&now()>180e3&&!document.querySelector('.mback')){G.stuckOff=1;track('stuck_offer');hintOffer();}else if(stuckPackOk())stuckPack();if(G.mode==='duel'&&G.duel&&G.duel.role==='b'){const c=$('#crit');if(c)c.classList.toggle('over',!G.solved&&now()>G.duel.opp.t*1000);}const sk=$('#tSkip');if(sk)sk.style.display=(G.mode==='world'&&!G.solved&&!P.set.preview&&now()>90e3)?'':'none';const s=Math.floor(now()/1000);if((G.mode==='rush'||G.mode==='bomb')&&RUSH){modeTick();el.textContent=fmtLeft(RUSH.left);el.parentElement.classList.toggle('urg',RUSH.left<10000);const bw=$('#bw');if(bw)bw.classList.toggle('danger',G.mode==='bomb'&&RUSH.on&&!G.solved&&RUSH.left<10000);return;}el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function updTimer(){const el=$('#tm');if(!el||!G)return;botTick();if(!G.solved&&!G.stuckOff&&!G.nohint&&!P.set.relax&&!P.set.preview&&P.hints<=0&&['world','daily','random','event','lab'].includes(G.mode)&&now()>180e3&&!document.querySelector('.mback')){G.stuckOff=1;track('stuck_offer');hintOffer();}else if(stuckPackOk())stuckPack();if(G.mode==='duel'&&G.duel&&G.duel.role==='b'){const c=$('#crit');if(c)c.classList.toggle('over',!G.solved&&now()>G.duel.opp.t*1000);}const sk=$('#tSkip');if(sk)sk.style.display=(G.mode==='world'&&!G.solved&&!P.set.preview&&now()>90e3)?'':'none';const s=Math.floor(now()/1000);if((G.mode==='rush'||G.mode==='bomb')&&RUSH){modeTick();el.textContent=fmtLeft(RUSH.left);el.parentElement.classList.toggle('urg',RUSH.left<10000);const bw=$('#bw');if(bw)bw.classList.toggle('danger',G.mode==='bomb'&&RUSH.on&&!G.solved&&RUSH.left<10000);return;}el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function renderGame(){
   if(SCR.name!=='game'||!$('#board'))return;
   if(isW()){renderWireGame();return;}
@@ -3034,7 +3036,7 @@ function buyIAP(id,after){const it=IAP[id];
 /* ---- stuck pack offer: 3 min + 2 hints used in this level -> 15-hint pack with +5 (same price) ---- */
 const SP_HINTS=20;
 function h15Boost(){const e=E();return !!(e&&e.h15b&&e.h15b>Date.now());}
-function stuckPackOk(){return !G.solved&&!G.packOff&&!G.nohint&&!P.set.relax&&!P.set.preview&&!KID()&&!WEBPUB()&&!CG&&G.hints>=2&&['world','daily','random','event'].includes(G.mode)&&now()>180e3&&E().h15o!==todayStr()&&!document.querySelector('.mback');}
+function stuckPackOk(){return !G.solved&&!G.packOff&&!G.nohint&&!P.set.relax&&!P.set.preview&&!KID()&&!WEBPUB()&&!CG&&G.hints>=2&&['world','daily','random','event','lab'].includes(G.mode)&&now()>180e3&&E().h15o!==todayStr()&&!document.querySelector('.mback');}
 function stuckPack(){G.packOff=1;const e=E();e.h15o=todayStr();e.h15b=Date.now()+15*60e3;saveP();track('stuck_pack_offer',{k:G.key});
   const m=modal(`<h2>${t('spT')}</h2><p>${t('spD',SP_HINTS)}</p>
    <div class="offer-list"><button class="offer" data-a="buy"><span class="oi">💡</span><span><b>${t('h15B',SP_HINTS)}</b><i>${t('spTag',SP_HINTS-15)} · ${IAP.hints15.price}</i></span></button></div>
@@ -4145,9 +4147,21 @@ function modeLevel(key){
   const p=key.split('-');
   if(p[1]==='rush'){const L=generate(rushCfg(+p[2]),+p[3],key);L.tier='rush';return L;}
   if(p[1]==='bomb'){const L=generate(bombCfg(+p[2]),+p[3],key);L.tier='bomb';return L;}
+  if(p[1]==='lab'){const L=generate(labCfg(+p[2]),+p[3],key);L.tier='lab';return L;}
   return null;
 }
 function rec(){P.rec=P.rec||{rush:0,bomb:0};return P.rec;}
+/* Lab: endless floors, each bigger than the last; one case per level; every 5th floor from 10 is dark (hidden signals) */
+function labCfg(n){return{inputs:n<4?3:4,sockets:Math.min(6,3+Math.floor(n/3)),fixed:Math.min(2,1+Math.floor(n/5)),decoys:Math.min(4,2+Math.floor(n/4)),outputs:n<2?1:n<8?2:3,
+  cases:1,maxSols:1,varied:true,types:NB,decoyTypes:ALL,target:Math.min(200,Math.round(10*Math.pow(1.25,n)))};}
+function lab(){P.lab=P.lab||{n:0,best:0,seed:0};return P.lab;}
+function labOpen(){return P.set.preview||P.dev||totalSolved()>=70;}
+const labDarkN=n=>n>=9&&(n+1)%5===0;
+function startLab(){const lb=lab();if(!lb.seed){lb.seed=1+Math.floor(Math.random()*1e9);saveP();}track('lab_start',{n:lb.n});startLevel('x-lab-'+lb.n+'-'+lb.seed,'lab');}
+function labWin(rewards){const n=+G.key.split('-')[2];const lb=lab();if(n<lb.n)return;
+  lb.n=n+1;lb.seed=0;G.coinsWon+=12+Math.min(n,20);G.xpWon+=8+Math.min(n,12);P.stats.lab=(P.stats.lab||0)+1;
+  if(lb.n>lb.best){lb.best=lb.n;if(lb.best>1)rewards.push(t('labRecNew',lb.best));}
+  if(lb.n%10===0){P.hints++;rewards.push(t('labHint',lb.n));}track('lab_floor',{n:lb.n});}
 function startRun(kind){
   RUSH={kind,n:0,score:0,left:kind==='rush'?60000:0,on:true,last:0,best:rec()[kind]||0,ticked:-1};
   track(kind+'_start',{});nextRun();
@@ -4257,6 +4271,7 @@ function modeChrome(){
   if(G.mode==='rush')h=`<b>⏱ ${t('rushRule')}</b><span>${t('rushScore',R?R.score:0)}</span><span>🏆 ${t('bestRec',(R&&R.best)||0)}</span>`;
   else if(G.mode==='bomb')h=`<b>💣 ${t('bombRule')}</b><span>🏆 ${t('bestRec',(R&&R.best)||0)}</span>`;
   else if(G.mode==='event')h=`<b>${{xor:'⚡',blackout:'🌑',budget:'🔌'}[G.rule]} ${t('evT')}</b><span>${G.rule==='budget'?`<i class="${wiresLeft()<=1&&!G.solved?'low':''}">${t('evWires',wiresLeft())}</i>`:t('evd_'+G.rule)}</span>`;
+  else if(G.mode==='lab')h=`<b>🧪 ${G.rule==='blackout'?'🌑 '+t('labDark'):t('labRule')}</b>${lab().best?`<span>🏆 ${t('labRec',lab().best)}</span>`:''}`;
   else if(G.mode==='duel'&&G.duel)h=G.duel.role==='b'?`<b>⚔️ ${t('beat',esc(G.duel.opp.n))}</b><span><i>${fmtS(G.duel.opp.t)}</i> · ${G.duel.opp.m} ${t('mv')}</span>`:`<b>⚔️ ${t('duelSetT')}</b><span>${t('duelNoHints')}</span>`;
   if(h&&mb){mb.className='crit mcrit mbar mb-'+G.mode+(G.mode==='duel'&&G.duel&&G.duel.role==='b'&&!G.solved&&now()>G.duel.opp.t*1000?' over':'');mb.innerHTML=h;}
   if(G.mode==='duel'){const hb=$('#tHint');if(hb)hb.style.display='none';}
@@ -4272,6 +4287,7 @@ function modeChrome(){
 function rModes(){
   const ev=evInfo();const pr=evProg(ev.wk);let done=0;for(let k=0;k<EV_N;k++)if(pr.done[k])done++;const r=rec();
   return`<div class="modes">
+   <button class="mode m-lab ${labOpen()?'':'locked'}" id="mLab"><div class="mi">🧪</div><div class="mt"><b>${t('labT')}</b><span>${t('labS')}</span><em>${labOpen()?`${t('labN',lab().n+1)}${lab().best?` · 🏆 ${t('labRec',lab().best)}`:''}`:'🔒 '+t('labLock',Math.min(70,totalSolved()))}</em></div></button>
    <button class="mode m-rush" id="mRush"><div class="mi">⏱</div><div class="mt"><b>${t('rushT')}</b><span>${t('rushS')}</span><em>🏆 ${t('bestRec',r.rush||0)}</em></div></button>
    <button class="mode m-bomb" id="mBomb"><div class="mi">💣</div><div class="mt"><b>${t('bombT')}</b><span>${t('bombS')}</span><em>🏆 ${t('bestRec',r.bomb||0)}</em></div></button>
    <button class="mode m-duel" id="mDuel"><div class="mi">⚔️</div><div class="mt"><b>${t('duelsT')}</b><span>${t('duelsS')}</span><em>🏆 ${t('duelStats',P.stats.duelWins||0,P.stats.duels||0)}</em></div></button>
@@ -4303,6 +4319,7 @@ const _goDev=go;go=function(){document.querySelectorAll('#devsol').forEach(x=>x.
 const _renderGame2=renderGame;renderGame=function(){_renderGame2();try{devSolBtn();}catch(e){}};
 
 function bindModes(s){
+  $('#mLab',s).onclick=()=>{sfx('click');if(!labOpen()){toast(t('labLock',Math.min(70,totalSolved())));return;}ac();startLab();};
   $('#mRush',s).onclick=()=>{sfx('click');ac();startRun('rush');};
   $('#mBomb',s).onclick=()=>{sfx('click');ac();startRun('bomb');};
   $('#mEv',s).onclick=()=>{sfx('click');ac();startEvent();};
