@@ -1470,7 +1470,7 @@ function build(cfg,rng){
   // tray
   const arities=new Set(L.sockets.map(j=>gates[j].src.length));
   for(const j of L.sockets)L.tray[gates[j].hid]=(L.tray[gates[j].hid]||0)+1;
-  const dec=types.filter(x=>arities.has(GATES[x].n));
+  const dec=(cfg.decoyTypes||types).filter(x=>arities.has(GATES[x].n));
   for(let i=0;i<cfg.decoys&&dec.length;i++){const x=pick(dec);L.tray[x]=(L.tray[x]||0)+1;}
   return L;
 }
@@ -1527,11 +1527,12 @@ const TABLE=[
  {inputs:[2,3,3,3,3,3,3,3,3,3],sockets:[3,3,3,4,4,4,5,5,5,6],fixed:[1,1,1,1,2,2,2,2,2,2],decoys:[2,2,2,2,3,3,3,3,3,3],outputs:[1,1,1,1,1,2,1,2,2,2],cases:F(1),maxSols:1},
  {inputs:[2,2,2,3,3,3,3,3,3,3],sockets:[2,3,3,3,4,4,4,5,5,6],fixed:[1,1,1,1,1,2,2,2,2,2],decoys:[1,2,2,2,2,3,3,3,3,3],outputs:[1,1,1,1,1,1,2,1,2,2],cases:F(1),maxSols:1},
 ];
+const NB=ALL.filter(x=>x!=='BUF');
 const TIERS={
- easy:{inputs:3,sockets:3,fixed:1,decoys:2,outputs:1,cases:1,maxSols:1,types:ALL,target:8},
- medium:{inputs:3,sockets:4,fixed:2,decoys:3,outputs:2,cases:1,maxSols:1,types:ALL,target:25},
- hard:{inputs:4,sockets:5,fixed:2,decoys:3,outputs:2,cases:1,maxSols:1,types:ALL,target:60},
- expert:{inputs:4,sockets:6,fixed:2,decoys:4,outputs:3,cases:1,maxSols:1,types:ALL,target:140},
+ easy:{inputs:3,sockets:3,fixed:1,decoys:2,outputs:1,cases:1,maxSols:1,types:NB,decoyTypes:ALL,target:8},
+ medium:{inputs:3,sockets:4,fixed:2,decoys:3,outputs:2,cases:1,maxSols:1,types:NB,decoyTypes:ALL,target:25},
+ hard:{inputs:4,sockets:5,fixed:2,decoys:3,outputs:2,cases:1,maxSols:1,types:NB,decoyTypes:ALL,target:60},
+ expert:{inputs:4,sockets:6,fixed:2,decoys:4,outputs:3,cases:1,maxSols:1,types:NB,decoyTypes:ALL,target:140},
 };
 const HAND={
  '0-0':{nIn:2,inLabels:['A','B'],cases:[[1,0]],gates:[{src:[0,1],socket:true,hid:'OR'}],outputs:[{src:2}],tray:{AND:1,OR:1}},
@@ -4117,9 +4118,9 @@ const _onWin=onWin;onWin=function(){const g=G;_onWin.apply(this,arguments);if(G=
 /* ---------- modes: time attack · bomb squad · weekend events ---------- */
 let RUSH=null;
 function rushCfg(n){return{inputs:n<3?2:3,sockets:Math.min(6,1+Math.floor(n/2)),fixed:n<2?0:(n>6?2:1),decoys:Math.min(3,1+Math.floor(n/3)),outputs:n>8?2:1,
-  cases:1,maxSols:1,varied:true,types:n<2?['BUF','NOT','AND','OR']:n<4?['BUF','NOT','AND','OR','NAND','NOR']:ALL};}
+  cases:1,maxSols:1,varied:true,types:n<2?['NOT','AND','OR']:n<4?['NOT','AND','OR','NAND','NOR']:NB,decoyTypes:n<2?['BUF','NOT','AND','OR']:n<4?['BUF','NOT','AND','OR','NAND','NOR']:ALL};}
 function bombCfg(n){return{inputs:n<2?2:3,sockets:Math.min(5,1+Math.floor((n+1)/2)),fixed:n<1?0:1,decoys:Math.min(3,1+Math.floor(n/3)),outputs:n>6?2:1,
-  cases:1,maxSols:3,zero:true,varied:true,types:n<2?['BUF','NOT','AND','OR']:ALL};}
+  cases:1,maxSols:3,zero:true,varied:true,types:n<2?['NOT','AND','OR']:NB,decoyTypes:n<2?['BUF','NOT','AND','OR']:ALL};}
 const bombTime=(L,n)=>Math.max(20,30+6*L.sockets.length-n)*1000;
 function modeLevel(key){
   const p=key.split('-');
