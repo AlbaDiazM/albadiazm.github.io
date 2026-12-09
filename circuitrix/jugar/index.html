@@ -1114,7 +1114,7 @@ es:{
  iapSim:'Compra simulada: en Android se abre Google Play Billing. Aquí no se cobra nada.',buy:'COMPRAR',iapDone:'Compra completada (simulada)',
  outHints:'Sin pistas',outHintsD:'Consigue una más y sigue jugando:',hintAd:'Ver un anuncio corto',free:'Gratis',left:'quedan hoy',hintCoins:'Comprar 1 pista',hintShop:'Packs de pistas',hintShopD:'Lo que más rinde de la tienda',gotHint:'+1 pista',
  skipT:'¿Saltar este nivel?',skipD:'Se coloca la solución y el nivel cuenta como superado con 1 estrella. Puedes repetirlo luego para conseguir 3.',skipCoins:'Saltar con monedas',skipAd:'Ver un anuncio para saltar',skip:'Saltar',
- dailyReward:'PREMIO DIARIO',dailyRewardD:'Entra cada día. El día 7 hay un cofre grande. Si fallas un día, el calendario vuelve a empezar.',dayN:'Día {0}',claim:'RECOGER',claimX2:'×2 CON ANUNCIO',comeBack:'VUELVE MAÑANA',loginGot:'Premio diario: {0}',
+ backT:'¡Has vuelto!',backD:'Voltara te echaba de menos. Aquí tienes un regalo para volver con fuerza:',dailyReward:'PREMIO DIARIO',dailyRewardD:'Entra cada día. El día 7 hay un cofre grande. Si fallas un día, el calendario vuelve a empezar.',dayN:'Día {0}',claim:'RECOGER',claimX2:'×2 CON ANUNCIO',comeBack:'VUELVE MAÑANA',loginGot:'Premio diario: {0}',
  chestT:'COFRE DE ESTRELLAS',chestS:'Cofre de estrellas',chestReady:'¡ÁBRELO!',passUp:'⭐ ¡Nivel {0} del Circuit Pass conseguido!',
  season:'Temporada',daysLeft:'Quedan {0} días',tierN:'Nivel {0}/{1}',unlockPrem:'DESBLOQUEAR PREMIUM',freeTrack:'GRATIS',premTrack:'PREMIUM',passHow:'Gana XP: +10 por nivel, +5 por estrella y +30 por el reto diario. Cada 100 XP desbloquean un nivel del pase.',passNeed:'Llega antes a este nivel del pase',
  skin_classic:'Clásico',skin_neon:'Neon',skin_ice:'Hielo',skin_gold:'Oro',skin_plasma:'Plasma',skin_aurora:'Aurora',skin_circuit:'Circuito',equipped:'EQUIPPED',equip:'EQUIP',passOnly:'PASE',passOnlyD:'Desbloquéalo en el Circuit Pass',
@@ -1258,7 +1258,7 @@ en:{
  iapSim:'Simulated purchase: on Android this opens Google Play Billing. No money is charged here.',buy:'BUY',iapDone:'Purchase complete (simulated)',
  outHints:'Out of hints',outHintsD:'Get one more and keep going:',hintAd:'Watch a short ad',free:'Free',left:'left today',hintCoins:'Buy 1 hint',hintShop:'Hint bundles',hintShopD:'Best value in the shop',gotHint:'+1 hint',
  skipT:'Skip this level?',skipD:'The solution is placed and the level counts as done with 1 star. You can replay it later for 3 stars.',skipCoins:'Skip with coins',skipAd:'Watch an ad to skip',skip:'Skip',
- dailyReward:'DAILY REWARD',dailyRewardD:'Log in every day. Day 7 is a big chest. Miss a day and the calendar restarts.',dayN:'Day {0}',claim:'CLAIM',claimX2:'×2 WITH AD',comeBack:'COME BACK TOMORROW',loginGot:'Daily reward: {0}',
+ backT:'Welcome back!',backD:'Voltara missed you. Here is a gift to get you going again:',dailyReward:'DAILY REWARD',dailyRewardD:'Log in every day. Day 7 is a big chest. Miss a day and the calendar restarts.',dayN:'Day {0}',claim:'CLAIM',claimX2:'×2 WITH AD',comeBack:'COME BACK TOMORROW',loginGot:'Daily reward: {0}',
  chestT:'STAR CHEST',chestS:'Star chest',chestReady:'OPEN!',passUp:'⭐ Circuit Pass tier {0} reached!',
  season:'Season',daysLeft:'{0} days left',tierN:'Tier {0}/{1}',unlockPrem:'UNLOCK PREMIUM',freeTrack:'FREE',premTrack:'PREMIUM',passHow:'Earn XP: +10 per level, +5 per star, +30 for the daily challenge. Every 100 XP unlocks a tier.',passNeed:'Reach this tier first',
  skin_classic:'Classic',skin_neon:'Neon',skin_ice:'Ice',skin_gold:'Gold',skin_plasma:'Plasma',skin_aurora:'Aurora',skin_circuit:'Circuit',equipped:'EQUIPPED',equip:'EQUIP',passOnly:'PASS',passOnlyD:'Unlock it in the Circuit Pass',
@@ -3138,8 +3138,13 @@ function starterModal(){if(!starterLive())return;const h=Math.floor(starterLive(
 function applyFreeze(){const e=E(),d=P.daily;if(!d.last||e.freeze<=0)return;const t0=new Date(d.last+'T12:00:00'),now0=new Date(todayStr()+'T12:00:00');const gap=Math.round((now0-t0)/864e5);
   if(gap===2){e.freeze--;const y=new Date(now0);y.setDate(y.getDate()-1);d.last=todayStr0(y);track('freeze_used');saveP();setTimeout(()=>toast(t('freezeUsed'),'ach'),800);}}
 /* ---- sessions ---- */
-function ecoBoot(){setTimeout(()=>{try{passDaily();}catch(x){}},1500);const e=E();if(Date.now()-e.lastSeen>30*60e3){e.sessions++;track('session_start');}e.lastSeen=Date.now();saveP();applyFreeze();applySkin();
+function ecoBoot(){setTimeout(()=>{try{passDaily();}catch(x){}},1500);const e=E();if(e.lastSeen&&Date.now()-e.lastSeen>=3*864e5&&totalSolved()>=3){e.backGift=1;track('welcome_back_shown',{days:Math.floor((Date.now()-e.lastSeen)/864e5)});}if(Date.now()-e.lastSeen>30*60e3){e.sessions++;track('session_start');}e.lastSeen=Date.now();saveP();applyFreeze();applySkin();
   setInterval(()=>{E().lastSeen=Date.now();saveP();},60e3);}
+/* ---- welcome back gift: after 3+ days away (100 coins + 2 hints, once per absence) ---- */
+function backModal(next){const e=E();if(!e.backGift){if(next)next();return;}
+  const m=modal(`<div class="robotwrap" style="width:86px;margin:0 auto">${botSVG('happy')}</div><h2>${t('backT')}</h2><p>${t('backD')}</p><div class="stpack"><div>${COIN}<b>+100</b></div><div>${IC.bulb}<b>+2</b></div></div>
+   <div class="mbtns"><button class="btn pri" data-a="ok">${t('claim')}</button></div>`);
+  m.addEventListener('click',ev=>{const a=ev.target.closest('[data-a]');if(!a)return;closeModal();if(!E().backGift)return;E().backGift=0;P.hints+=2;addCoins(100,'welcome_back');track('welcome_back_claim');sfx('win');confetti();toast(t('loginGot',t('nCoins',100)+' · '+t('nHints',2)));if(SCR.name==='home')go('home');if(next)setTimeout(next,400);});}
 /* ---- screens ---- */
 function rShop(s){track('shop_open');const e=E();const sl=starterLive();
   const item=(id,ic,title,sub,price,extra='')=>`<button class="sitem ${extra}" data-iap="${id}"><div class="si">${ic}</div><div class="st"><b>${title}</b><span>${sub}</span></div><div class="sp">${price}</div></button>`;
@@ -4368,7 +4373,7 @@ go('home');
 if(CG){P.ageBand=P.ageBand||'adult';saveP();}
 ageGate(()=>{nativeInit();netInit();});
 if(CG){(async()=>{try{if(CGS()){await CGS().init();const D=CGS().data;if(D&&D.getItem){window.__CGD=D;const r=D.getItem(STORE);if(r){const np=merge(defP(),JSON.parse(r));if(np&&np.set){P=np;localStorage.setItem(STORE,r);applySettings();if(SCR&&SCR.name!=='game')go(SCR.name==='home'?'home':'home');}}else saveP();}}}catch(e){}cgEv('loadingStop');if(!Object.keys(P.lv||{}).length&&!location.hash)setTimeout(()=>{try{startLevel('0-0','world');}catch(e){}},300);})();}openHashLevel();addEventListener('hashchange',openHashLevel);openHashDuel();addEventListener('hashchange',openHashDuel);
-setTimeout(()=>{if(SCR.name==='home'&&!loginState().claimedToday&&E().sessions>1)loginModal();},700);
+setTimeout(()=>{if(SCR.name!=='home')return;const lg=()=>{if(!loginState().claimedToday&&E().sessions>1)loginModal();};if(E().backGift)backModal(lg);else lg();},700);
 window.CHISPA={RC,nickModal,myNick,KID,doHint,zoomAt,ZM,COACH,gateSheet,learnLevel,nickBad,playerMenu,openAnyCode,NET,netInit,openDuelCode,duels,newDuel,duelCode,botSay,BOT,rCity,getLevel,solve,evalCase,outputsOk,G:()=>G,P:()=>P,startLevel,doPlace,go,TABLE,levelCfg,startRun,R:()=>RUSH,evInfo,startEvent,wConnect,evNext};
 </script>
 </body>
