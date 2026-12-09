@@ -1058,7 +1058,7 @@ es:{
  w4:'Gran escala',w4d:'Hasta 5 entradas y 3 faros a la vez. Circuitos más largos.',
  w5:'Maestría',w5d:'Circuitos enormes y muchas piezas trampa.',
  lockedW:'Completa 7 niveles del mundo anterior',
- crit1:'Resolver',crit2:'≤ {0} movimientos',crit3:'Sin pistas',
+ crit1:'Resolver',crit2:'≤ {0} movimientos',crit3:'Sin pistas',crit3t:'En menos de {0} s',
  moves:'mov.',time:'tiempo',hintsUsed:'pistas',
  stFill:'Quedan {0} huecos por llenar',stFill1:'Queda 1 hueco por llenar',stWrong:'{0} recibe {1}, necesita {2}',stCaseFail:'Falla en el caso {0}',stOk:'¡Circuito correcto!',
  stStart:'Arrastra piezas de la bandeja a los huecos (o toca pieza y luego hueco)',
@@ -1202,7 +1202,7 @@ en:{
  w4:'Big circuits',w4d:'Up to 5 inputs and 3 beacons at once. Longer circuits.',
  w5:'Mastery',w5d:'Huge circuits and lots of trap pieces.',
  lockedW:'Complete 7 levels of the previous world',
- crit1:'Solve',crit2:'≤ {0} moves',crit3:'No hints',
+ crit1:'Solve',crit2:'≤ {0} moves',crit3:'No hints',crit3t:'Under {0} s',
  moves:'moves',time:'time',hintsUsed:'hints',
  stFill:'{0} empty slots left',stFill1:'1 empty slot left',stWrong:'{0} gets {1}, needs {2}',stCaseFail:'Fails in case {0}',stOk:'Circuit correct!',
  stStart:'Drag pieces from the tray into slots (or tap a piece, then a slot)',
@@ -1569,8 +1569,11 @@ function bossOutModal(){const gk=G;const restart=()=>{if(G!==gk||G.solved)return
     const more=()=>{if(G!==gk)return;G.mlimit+=3;renderGame();toast(t('bossMoreOk'));};
     if(k==='ad')showAd('rewarded',more);else if(k==='coins'){if(spend(80,'boss_moves'))more();else restart();}else restart();});}
 const TWIST={'3-4':['bo'],'3-9':['mv'],'4-4':['bo'],'4-9':['mv'],'5-4':['bo'],'5-9':['mv'],'7-5':['bo'],'7-6':['bo'],'7-7':['bo'],'7-8':['bo'],'7-9':['bo']};
+function bossTlim(k,L){return 10*L.sockets.length+10+(bossHas(k,'bo')?20:0);}
+function c3ok(){return G.tlim?(G.solved?G.elapsed/1000<=G.tlim:!G.tlLost):G.hints===0;}
+function c3txt(){return G.tlim?t('crit3t',G.tlim):t('crit3');}
 function bossHas(k,r){return!!((BOSS[k]&&BOSS[k].r.includes(r))||(TWIST[k]&&TWIST[k].includes(r)));}
-function bossBanner(k){const b=BOSS[k]||{r:TWIST[k]};return(BOSS[k]?'':t('twistLbl')+' ')+b.r.map(r=>t('bossR_'+r,G&&G.mlimit?Math.max(0,G.mlimit-G.moves):'')).join(' · ');}
+function bossBanner(k){const b=BOSS[k]||{r:TWIST[k]};return(BOSS[k]?'':t('twistLbl')+' ')+b.r.map(r=>t('bossR_'+r,G&&G.mlimit?Math.max(0,G.mlimit-G.moves):'')).join(' · ')+(G&&G.tlim&&G.key===k?' · ⭐ '+t('crit3t',G.tlim):'');}
 const CACHE={};
 const TGT=[[3,12],[4,20],[6,30],[8,45],[10,70],[12,110]];
 function levelTarget(w,i){const [lo,hi]=TGT[w];return lo*Math.pow(hi/lo,i/9);}
@@ -1793,7 +1796,7 @@ function startLevel(key,mode){cgEv('gameplayStart');try{coachStop();}catch(e){}
   try{track('level_start',{k:String(key).slice(0,40),mode:mode||''})}catch(e){}
   const L=getLevel(key);
   G={key,mode,L,place:new Array(L.gates.length).fill(null),caseIdx:0,moves:0,hints:0,removed:false,undo:[],redo:[],
-     selected:null,solved:false,conn:{},wsel:null,geo:null,elapsed:0,tStart:performance.now(),lit:new Set(),hintSock:-1,rule:mode==='event'?key.split('-')[1]:((mode==='world'&&bossHas(key,'bo'))||(mode==='lab'&&labDarkN(+key.split('-')[2]))?'blackout':null),nohint:mode==='world'&&bossHas(key,'nh'),mlimit:mode==='world'&&bossHas(key,'mv')?L.sockets.length+2:0,budget:L.budget||0,duel:mode==='duel'?G_DUEL:null};
+     selected:null,solved:false,conn:{},wsel:null,geo:null,elapsed:0,tStart:performance.now(),lit:new Set(),hintSock:-1,rule:mode==='event'?key.split('-')[1]:((mode==='world'&&bossHas(key,'bo'))||(mode==='lab'&&labDarkN(+key.split('-')[2]))?'blackout':null),nohint:mode==='world'&&bossHas(key,'nh'),tlim:mode==='world'&&bossHas(key,'nh')?bossTlim(key,L):0,mlimit:mode==='world'&&bossHas(key,'mv')?L.sockets.length+2:0,budget:L.budget||0,duel:mode==='duel'?G_DUEL:null};
   if(L.pre)G.place=L.pre.slice();
   go('game');
   if(P.set.preview&&mode==='world'){
@@ -1879,7 +1882,7 @@ function onWin(){cgEv('gameplayStop');
   if(G.mode==='duel'){if(G.duel)duelWin();return;}
   if(G.mode==='learn'){learnWin();return;}
   const L=G.L,secs=G.elapsed/1000;
-  G.eff=isW()?usedGates():G.moves;const s=G.skipped?1:1+(G.eff<=L.par?1:0)+(G.hints===0?1:0);G.stars=s;G.coinsWon=0;G.xpWon=0;
+  G.eff=isW()?usedGates():G.moves;const s=G.skipped?1:1+(G.eff<=L.par?1:0)+(c3ok()?1:0);G.stars=s;G.coinsWon=0;G.xpWon=0;
   const rewards=[];G.noSave=!!P.set.preview;
   if(G.noSave){G.rewards=[t('previewNote')];sfx('win');vib([20,40,20]);renderGame();confetti();const gk0=G;setTimeout(()=>{if(G===gk0)showWin();},850);return;}
   if(G.mode==='world'||G.mode==='daily'){
@@ -1935,7 +1938,7 @@ function showWin(){
   <div class="critlist">
    <div class="y">${starSVG(1,16)} ${t('crit1')}</div>
    <div class="${G.eff<=L.par?'y':''}">${starSVG(G.eff<=L.par,16)} ${t(isW()?'crit2w':'crit2',L.par)} <span class="small">(${G.eff})</span></div>
-   <div class="${G.hints===0?'y':''}">${starSVG(G.hints===0,16)} ${t('crit3')} <span class="small">(${G.hints})</span></div>
+   <div class="${c3ok()?'y':''}">${starSVG(c3ok(),16)} ${c3txt()} <span class="small">(${G.tlim?fmt(secs):G.hints})</span></div>
   </div></div><div class="wr">
   <div class="wgrid"><div><b>${fmt(secs)}</b><span>${t('time')}</span></div><div><b>${G.moves}</b><span>${t('moves')}</span></div><div><b>${G.hints}</b><span>${t('hintsUsed')}</span></div></div>
   ${G.newBest?`<div class="reward" style="color:var(--acc);border-color:#1f5f6e;background:rgba(56,225,255,.08)">${t('newBest')}</div>`:''}
@@ -2364,16 +2367,16 @@ function rGame(s){
   $('#gbot',s).onclick=botTap;G.lastMove=now();$('#sheetb',s).onclick=e=>{e.stopPropagation();sfx('click');gateSheet();};setTimeout(offerLesson,450);setTimeout(coachStart,400);if(!isW()&&G.L.gates.length>=8&&!P.zoomTip){P.zoomTip=1;saveP();setTimeout(()=>{if(SCR.name==='game')toast(t('zoomTip'));},1600);}
   renderGame();applyCombo();
 }
-function updTimer(){const el=$('#tm');if(!el||!G)return;botTick();if(!G.solved&&!G.stuckOff&&!G.nohint&&!P.set.relax&&!P.set.preview&&P.hints<=0&&['world','daily','random','event','lab'].includes(G.mode)&&now()>180e3&&!document.querySelector('.mback')){G.stuckOff=1;track('stuck_offer');hintOffer();}else if(stuckPackOk())stuckPack();if(G.mode==='duel'&&G.duel&&G.duel.role==='b'){const c=$('#crit');if(c)c.classList.toggle('over',!G.solved&&now()>G.duel.opp.t*1000);}const sk=$('#tSkip');if(sk)sk.style.display=(G.mode==='world'&&!G.solved&&!P.set.preview&&now()>90e3)?'':'none';const s=Math.floor(now()/1000);if((G.mode==='rush'||G.mode==='bomb')&&RUSH){modeTick();el.textContent=fmtLeft(RUSH.left);el.parentElement.classList.toggle('urg',RUSH.left<10000);const bw=$('#bw');if(bw)bw.classList.toggle('danger',G.mode==='bomb'&&RUSH.on&&!G.solved&&RUSH.left<10000);return;}el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function updTimer(){const el=$('#tm');if(!el||!G)return;botTick();if(G.tlim&&!G.solved&&!G.tlLost&&now()>G.tlim*1000){G.tlLost=1;renderGame();return;}if(!G.solved&&!G.stuckOff&&!G.nohint&&!P.set.relax&&!P.set.preview&&P.hints<=0&&['world','daily','random','event','lab'].includes(G.mode)&&now()>180e3&&!document.querySelector('.mback')){G.stuckOff=1;track('stuck_offer');hintOffer();}else if(stuckPackOk())stuckPack();if(G.mode==='duel'&&G.duel&&G.duel.role==='b'){const c=$('#crit');if(c)c.classList.toggle('over',!G.solved&&now()>G.duel.opp.t*1000);}const sk=$('#tSkip');if(sk)sk.style.display=(G.mode==='world'&&!G.solved&&!P.set.preview&&now()>90e3)?'':'none';const s=Math.floor(now()/1000);if((G.mode==='rush'||G.mode==='bomb')&&RUSH){modeTick();el.textContent=fmtLeft(RUSH.left);el.parentElement.classList.toggle('urg',RUSH.left<10000);const bw=$('#bw');if(bw)bw.classList.toggle('danger',G.mode==='bomb'&&RUSH.on&&!G.solved&&RUSH.left<10000);return;}el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function renderGame(){
   if(SCR.name!=='game'||!$('#board'))return;
   if(isW()){renderWireGame();return;}
   const L=G.L;
   $('#mv').textContent=G.moves;updTimer();if(G.mlimit&&$('#bossb'))$('#bossb').textContent=bossBanner(G.key);
   // criteria
-  const mvOk=G.moves<=L.par,hOk=G.hints===0;
+  const mvOk=G.moves<=L.par,hOk=c3ok();
   $('#gmini').innerHTML=[1,mvOk,hOk].map(x=>starSVG(x,15)).join('');
-  $('#crit').innerHTML=`<div class="chip good">${IC.star}${t('crit1')}</div><div class="chip ${mvOk?'good':'lost'}">${IC.star}${t('crit2',L.par)}</div><div class="chip ${hOk?'good':'lost'}">${IC.star}${t('crit3')}</div>`;
+  $('#crit').innerHTML=`<div class="chip good">${IC.star}${t('crit1')}</div><div class="chip ${mvOk?'good':'lost'}">${IC.star}${t('crit2',L.par)}</div><div class="chip ${hOk?'good':'lost'}">${IC.star}${c3txt()}</div>`;
   // tools
   $('#tUndo').disabled=!G.undo.length||G.solved;$('#tRedo').disabled=!G.redo.length||G.solved;
   $('#tReset').disabled=(G.solved&&!G.preview)||(!G.preview&&(G.L.pre?G.place.every((p,j)=>p===G.L.pre[j]):G.place.every(p=>p==null)));
@@ -2858,9 +2861,9 @@ function wireHint(){
 function renderWireGame(){
   const L=G.L;const tl=$('.trayl');if(tl)tl.style.display='none';
   $('#mv').textContent=G.moves;updTimer();if(G.mlimit&&$('#bossb'))$('#bossb').textContent=bossBanner(G.key);
-  const ug=usedGates(),gOk=ug<=L.par,hOk=G.hints===0;
+  const ug=usedGates(),gOk=ug<=L.par,hOk=c3ok();
   $('#gmini').innerHTML=[1,gOk,hOk].map(x=>starSVG(x,15)).join('');
-  $('#crit').innerHTML=`<div class="chip good" style="color:var(--acc)">🎯 ${L.goal}</div><div class="chip good">${IC.star}${t('crit1')}</div><div class="chip ${gOk?'good':'lost'}">${IC.star}${t('crit2w',L.par)}</div><div class="chip ${hOk?'good':'lost'}">${IC.star}${t('crit3')}</div>`;
+  $('#crit').innerHTML=`<div class="chip good" style="color:var(--acc)">🎯 ${L.goal}</div><div class="chip good">${IC.star}${t('crit1')}</div><div class="chip ${gOk?'good':'lost'}">${IC.star}${t('crit2w',L.par)}</div><div class="chip ${hOk?'good':'lost'}">${IC.star}${c3txt()}</div>`;
   $('#tUndo').disabled=!G.undo.length||G.solved;$('#tRedo').disabled=!G.redo.length||G.solved;
   $('#tReset').disabled=(G.solved&&!G.preview)||(!G.preview&&!Object.keys(G.conn).length);
   $('#tVals').classList.toggle('on',!!P.set.values);$('#tHint').disabled=G.solved||!!G.nohint;$('#hc').textContent=P.set.relax?'∞':P.hints;
@@ -4045,14 +4048,14 @@ function botAfterMove(){
   let match=0;
   if(isW()){const v=wEval(G.L,G.conn,G.caseIdx);G.L.outputs.forEach((o,k)=>{if(wOut(G.L,G.conn,v,k)===o.target[G.caseIdx])match++;});}
   else{const v=evalCur();G.L.outputs.forEach(o=>{if(v[o.src]===o.target[G.caseIdx])match++;});}
-  if(bad&&!blackout()){G.botWrong=(G.botWrong||0)+1;if(G.botWrong>=3&&G.mode!=='rush'&&G.mode!=='bomb'){G.botStuck=true;botSay('think',t('bot_hint'),5000);}else botSay('oops',null,1800);}
+  if(bad&&!blackout()){G.botWrong=(G.botWrong||0)+1;if(G.botWrong>=3&&!G.nohint&&G.mode!=='rush'&&G.mode!=='bomb'){G.botStuck=true;botSay('think',t('bot_hint'),5000);}else botSay('oops',null,1800);}
   else if(match>(G.botMatch||0)&&!blackout())botSay('happy',Math.random()<.5?false:null,1400);
   G.botMatch=match;
 }
 function botTick(){
   if(!G||G.solved||SCR.name!=='game'||G.preview)return;
   if(G.mode==='bomb'&&RUSH&&RUSH.on&&RUSH.left<10000){if(!G.botNerv){G.botNerv=1;botSay('nervous',null,9000);}return;}
-  if(!G.botStuck&&G.mode!=='rush'&&G.mode!=='bomb'&&now()-(G.lastMove||0)>40000){G.botStuck=true;botSay('think',t('bot_hint'),6000);}
+  if(!G.botStuck&&!G.nohint&&G.mode!=='rush'&&G.mode!=='bomb'&&now()-(G.lastMove||0)>40000){G.botStuck=true;botSay('think',t('bot_hint'),6000);}
 }
 function botTap(){
   sfx('pick');
