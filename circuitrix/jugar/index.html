@@ -820,6 +820,11 @@ svg.lstitle{aspect-ratio:651/124;display:block}
 @keyframes shake{20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
 
 .modes{display:grid;gap:10px;margin:0 auto 14px;max-width:560px}
+.misbox{max-width:560px;margin:0 auto 14px;padding:12px 14px;border-radius:16px;border:3px solid #03120b;background:linear-gradient(180deg,#1d3a2c,#12261d);box-shadow:0 4px 0 #03120b,inset 0 1px 0 rgba(255,255,255,.12);display:flex;flex-direction:column;gap:8px}
+.mish{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.mish b{font:700 16px var(--disp);letter-spacing:.6px;color:#fff}.mish span{font-size:12px;color:#ffd447}
+.misrow{display:grid;grid-template-columns:1fr 70px 34px;align-items:center;gap:8px;font-size:13px;color:#e8fff2}.misrow.ok .mlab{color:#7dff9e}
+.msbar{display:block;height:8px;border-radius:5px;background:rgba(0,0,0,.4);overflow:hidden}.msbar i{display:block;height:100%;background:linear-gradient(90deg,#46d96b,#9dff6b);border-radius:5px}
+.mnum{text-align:right;font-variant-numeric:tabular-nums;opacity:.85;font-size:12px}
 .mode{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:3px solid #03120b;color:#fff;text-align:left;cursor:pointer;box-shadow:0 4px 0 #03120b,inset 0 1px 0 rgba(255,255,255,.15);font:inherit;width:100%}
 .mode:active{transform:translateY(2px);box-shadow:0 2px 0 #03120b}
 .mode .mi{font-size:30px;flex:0 0 54px;height:54px;display:grid;place-items:center;border-radius:14px;background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.12)}
@@ -1116,7 +1121,7 @@ es:{
  limited:'OFERTA LIMITADA',starterD:'Oferta única: unas 5 veces lo que vale un pack de monedas.',starterShort:'600 monedas + 5 pistas + cables Neon',later:'MÁS TARDE',
  freezeUsed:'🧊 ¡Un congelador de racha ha salvado tu racha!',appOnlyT:'Solo en la app',appOnlyD:'Las compras y los anuncios con premio están en la app de Android. Descárgala gratis en Google Play y sigue jugando allí.',getApp:'Ir a Google Play',simNote:'Tienda de prueba: las compras y los anuncios son simulados. No se cobra nada.',offers:'OFERTA ESPECIAL',freeStuff:'GRATIS',adCoins:'+25 monedas',adCoinsD:'Ver un anuncio · quedan {0} hoy',noAdsSec:'SIN ANUNCIOS',noAdsD:'Quita para siempre los anuncios obligatorios · +300 monedas. Los anuncios con premio siguen siendo opcionales.',
  popular:'POPULAR',bestValue:'EL MEJOR PRECIO',hintsSec:'PISTAS',h1:'1 pista',h1D:'Muestra la siguiente pieza correcta',h5:'5 pistas',h5D:'Ahorra un 17 %',h15D:'El mejor precio por pista',streakSec:'RACHA',freezeT:'Congelador de racha',freezeD:'Protege la racha diaria si fallas un día · tienes {0}',skinsSec:'ESTILOS DE CABLE',
- coinsWon:'+{0} monedas',x2ad:'×2 CON ANUNCIO',xpWon:'+{0} XP',shopT:'TIENDA',shopS:'Monedas y potenciadores',passT:'CIRCUIT PASS',passS:'Premios de temporada',challT:'RETOS',challS:'Diario e infinitos',chalWorld:'RETOS DEL MUNDO',nCoins:'+{0} monedas',nHints:'+{0} pistas',coinsSec:'MONEDAS',coinsUnit:'{0} monedas',randCoins:'+15 monedas',
+ coinsWon:'+{0} monedas',x2ad:'×2 CON ANUNCIO',xpWon:'+{0} XP',shopT:'TIENDA',shopS:'Monedas y potenciadores',passT:'CIRCUIT PASS',passS:'Premios de temporada',challT:'RETOS',challS:'Diario e infinitos',misT:'Misiones de hoy',misBonus:'Las 3: +1 💡 y +40 monedas',misAll:'¡Misiones completas! Vuelve mañana',misHome:'Misiones {0}/3',misDone:'✓ Misión cumplida · +30 monedas',misAllDone:'🎯 ¡Las 3 misiones! +1 pista y +40 monedas',mis_win3:'Resuelve 3 circuitos',mis_star3:'Consigue 3 estrellas en 2 circuitos',mis_nohint:'Resuelve 3 circuitos sin pistas',mis_daily:'Completa el reto diario',mis_random:'Gana 2 circuitos aleatorios',mis_world2:'Resuelve 2 niveles de los mundos',mis_win5:'Resuelve 5 circuitos',chalWorld:'RETOS DEL MUNDO',nCoins:'+{0} monedas',nHints:'+{0} pistas',coinsSec:'MONEDAS',coinsUnit:'{0} monedas',randCoins:'+15 monedas',
  labT:'Laboratorio de monetización (pruebas)',labD:'Herramientas para probar la economía. No forman parte del juego real.',labCoins:'+500 monedas',labDay:'Simular el día siguiente',labReset:'Reiniciar economía',labEvents:'Eventos registrados',achCoins:'+30 monedas',chalCoins:'+40 monedas',
  shareT:'Compartir',shareManual:'Copia este texto y pégalo donde quieras:',copiedShare:'¡Copiado! Pégalo en WhatsApp, Instagram…',share:'COMPARTIR',
  createT:'CREAR',createS:'Construye y comparte',createH:'Construye tu propio circuito',createD:'Diseña un puzle, comprueba que tiene una sola solución y envía el enlace a un amigo.',newLevel:'NUEVO NIVEL',
@@ -1260,7 +1265,7 @@ en:{
  limited:'LIMITED OFFER',starterD:'One-time offer, about 5× the value of a coin pack.',starterShort:'600 coins + 5 hints + Neon wires',later:'LATER',
  freezeUsed:'🧊 A streak freeze saved your streak!',appOnlyT:'App only',appOnlyD:'Purchases and rewarded ads are in the Android app. Get it free on Google Play and keep playing there.',getApp:'Open Google Play',simNote:'Demo shop: purchases and ads are simulated. Nothing is charged.',offers:'SPECIAL OFFER',freeStuff:'FREE',adCoins:'+25 coins',adCoinsD:'Watch an ad · {0} left today',noAdsSec:'NO ADS',noAdsD:'Removes forced ads forever · +300 coins. Rewarded ads stay optional.',
  popular:'POPULAR',bestValue:'BEST VALUE',hintsSec:'HINTS',h1:'1 hint',h1D:'Reveal the next correct piece',h5:'5 hints',h5D:'Save 17%',h15D:'Best price per hint',streakSec:'STREAK',freezeT:'Streak freeze',freezeD:'Protects the daily streak if you miss one day · you have {0}',skinsSec:'WIRE SKINS',
- coinsWon:'+{0} Circuit Coins',x2ad:'×2 WITH AD',xpWon:'+{0} XP',shopT:'SHOP',shopS:'Coins & power-ups',passT:'CIRCUIT PASS',passS:'Season rewards',challT:'CHALLENGES',challS:'Daily & endless',chalWorld:'WORLD CHALLENGES',nCoins:'+{0} coins',nHints:'+{0} hints',coinsSec:'Circuit Coins',coinsUnit:'{0} Circuit Coins',randCoins:'+15 coins',
+ coinsWon:'+{0} Circuit Coins',x2ad:'×2 WITH AD',xpWon:'+{0} XP',shopT:'SHOP',shopS:'Coins & power-ups',passT:'CIRCUIT PASS',passS:'Season rewards',challT:'CHALLENGES',challS:'Daily & endless',misT:'Today’s missions',misBonus:'All 3: +1 💡 and +40 coins',misAll:'Missions complete! Come back tomorrow',misHome:'Missions {0}/3',misDone:'✓ Mission complete · +30 coins',misAllDone:'🎯 All 3 missions! +1 hint and +40 coins',mis_win3:'Solve 3 circuits',mis_star3:'Get 3 stars on 2 circuits',mis_nohint:'Solve 3 circuits without hints',mis_daily:'Complete the daily challenge',mis_random:'Win 2 random circuits',mis_world2:'Solve 2 world levels',mis_win5:'Solve 5 circuits',chalWorld:'WORLD CHALLENGES',nCoins:'+{0} coins',nHints:'+{0} hints',coinsSec:'Circuit Coins',coinsUnit:'{0} Circuit Coins',randCoins:'+15 coins',
  labT:'Monetization lab (testing)',labD:'Tools to test the economy. Not part of the real game.',labCoins:'+500 coins',labDay:'Simulate next day',labReset:'Reset economy',labEvents:'Tracked events',achCoins:'+30 coins',chalCoins:'+40 coins',
  shareT:'Share',shareManual:'Copy this text and paste it wherever you like:',copiedShare:'Copied! Paste it in WhatsApp, Instagram…',share:'SHARE',
  createT:'CREATE',createS:'Build & share',createH:'Build your own circuit',createD:'Design a puzzle, check it has one solution, and send the link to a friend.',newLevel:'NEW LEVEL',
@@ -1905,7 +1910,7 @@ function onWin(){cgEv('gameplayStop');
   setTimeout(()=>cloudSave(false),1500);
   if(IS_APP&&!KID()&&!P.notifAsked&&Object.keys(P.lv||{}).length>=3)setTimeout(()=>schedNotifs(true),2500);
   G.combo=combo();G.mult=comboMult();if(G.coinsWon&&G.mult>1)G.coinsWon=Math.round(G.coinsWon*G.mult);applyCombo();if(passPrem()&&G.coinsWon){G.coinsWon=Math.round(G.coinsWon*1.5);rewards.push(t('premCoins'));}
-  if(G.coinsWon)addCoins(G.coinsWon,'level');if(G.xpWon)addXP(G.xpWon);track('level_complete',{k:G.key,s,hints:G.hints,secs:Math.round(secs),skipped:!!G.skipped});
+  if(G.coinsWon)addCoins(G.coinsWon,'level');if(G.xpWon)addXP(G.xpWon);track('level_complete',{k:G.key,mode:G.mode,s,hints:G.hints,secs:Math.round(secs),skipped:!!G.skipped});
   for(const p of G.place)if(p)st.gates[p]=1;if(isW())st.gates.NAND=1;
   saveP();
   G.rewards=rewards;
@@ -2090,7 +2095,7 @@ function rHome(s){
    <div class="hcont">${nx?t('continueAt',nx[0]+1,nx[0]*10+nx[1]+1):t('allDone')}</div>
    <div class="hgrid">
      ${slab('levels:'+(nx?nx[0]:0),'pin',t('hLevels'),t('hLevelsS'),'#8cff5a')}
-     ${slab('random','dice',t('challT'),t('challS'),'#5db8ff')}
+     ${slab('random','dice',t('challT'),misDoneN()<3?t('misHome',misDoneN()):t('challS'),'#5db8ff')}
      ${slab('shop','cart',t('shopT'),t('shopS'),'#ffb13b')}
      ${slab('create','pencil',t('createT'),t('createS'),'#3fe882')}
      ${slab('academy','book',t('acadT'),t('acadS'),'#c58bff')}
@@ -2183,7 +2188,7 @@ function drawLvWires(w){
 }
 function rRandom(s){
   const today=todayStr(),dd=P.daily.done[today];
-  s.innerHTML=topbar(t('challT'),'home',coinBox())+`<div class="scroll"><div class="wrap"><button class="hdaily" id="daily" style="margin:0 auto 14px">${HI.cal||IC.cal}<div class="t"><b>${t('daily').toUpperCase()}</b><span>${t('dailySub',P.daily.last===today||isYesterday(P.daily.last)?P.daily.streak:0).toUpperCase()} · ${t('nCoins',60+10*Math.min(P.daily.streak+1,7)).toUpperCase()} · 🧊${E().freeze}</span></div><div class="hclaim ${dd?'done':''}">${dd?t('dailyDone'):t('dailyGo')}</div></button>${rModes()}<p class="small" style="text-align:center">${t('randomPick')} · ${t('randCoins')}</p>
+  s.innerHTML=topbar(t('challT'),'home',coinBox())+`<div class="scroll"><div class="wrap"><button class="hdaily" id="daily" style="margin:0 auto 14px">${HI.cal||IC.cal}<div class="t"><b>${t('daily').toUpperCase()}</b><span>${t('dailySub',P.daily.last===today||isYesterday(P.daily.last)?P.daily.streak:0).toUpperCase()} · ${t('nCoins',60+10*Math.min(P.daily.streak+1,7)).toUpperCase()} · 🧊${E().freeze}</span></div><div class="hclaim ${dd?'done':''}">${dd?t('dailyDone'):t('dailyGo')}</div></button>${misHTML()}${rModes()}<p class="small" style="text-align:center">${t('randomPick')} · ${t('randCoins')}</p>
    <div class="worlds">${['easy','medium','hard','expert'].map((k,i)=>{const T=TIERS[k];const col=['#46d96b','#38e1ff','#ffb13b','#ff5aa0'][i];
     return`<button class="world" style="--wc:${col};min-height:110px" data-k="${k}">${badge(['b_basic','b_circuits','b_adv','b_exp'][i],t('diff_'+k).toUpperCase(),'randimg')}<h3>${t('diff_'+k)}</h3>
       <p>${T.inputs} ${P.set.lang==='en'?'inputs':'entradas'} · ${T.sockets} ${P.set.lang==='en'?'slots':'huecos'} · ${T.outputs} ${T.outputs>1?(P.set.lang==='en'?'beacons':'faros'):(P.set.lang==='en'?'beacon':'faro')}</p></button>`;}).join('')}</div></div></div>`;
@@ -2978,7 +2983,7 @@ function ecoDef(){return{coins:200,noAds:0,pass:{season:'',xp:0,premium:0,free:{
 function E(){if(!P.eco)P.eco=ecoDef();return P.eco;}
 /* Values that Firebase Remote Config can change without publishing a new version. */
 const RC={hint_cost:60,skip_cost:150,freeze_cost:120,interstitial_every:3,interstitial_min_sessions:3,interstitial_min_levels:12,starter_after_levels:8,x2_multiplier:2,rewarded_daily_cap:15};
-function track(ev,data){try{fbLog(ev,data);}catch(_){}const e=E();e.ev[ev]=(e.ev[ev]||0)+1;e.log.unshift({t:Date.now(),ev,d:data||null});if(e.log.length>200)e.log.length=200;}
+function track(ev,data){try{fbLog(ev,data);}catch(_){}try{if(ev==='level_complete')misEv(data||{});}catch(_){}const e=E();e.ev[ev]=(e.ev[ev]||0)+1;e.log.unshift({t:Date.now(),ev,d:data||null});if(e.log.length>200)e.log.length=200;}
 function addCoins(n,why){if(!n)return;E().coins+=n;track('coins_'+(n>0?'earn':'spend'),{n,why});saveP();refreshWallet();}
 function spend(n,why){if(E().coins<n){toast(t('notEnough'));sfx('err');return false;}addCoins(-n,why);sfx('place');return true;}
 function refreshWallet(){$$('.coinbox b').forEach(b=>b.textContent=fmtN(E().coins));$$('.hintn').forEach(b=>b.textContent=P.set.relax?'∞':P.hints);}
@@ -3098,6 +3103,19 @@ function passPrem(){const e=E();return!!((e.passSub&&e.passSub.active)||(e.pass&
 function passDaily(){if(!passPrem())return;const e=E(),d=todayStr();if(e.passDay===d)return;e.passDay=d;P.hints+=2;saveP();setTimeout(()=>toast(t('passDailyT')),1200);}
 function setPassSub(on){const e=E();const was=!!(e.passSub&&e.passSub.active);e.passSub=Object.assign(e.passSub||{},{active:on?1:0,chk:Date.now()});passState().premium=on?1:0;if(was!==!!on){saveP();if(SCR.name==='pass')go('pass');}}
 function passTier(){return Math.min(PASS_T,Math.floor(passState().xp/PASS_XP));}
+/* ---- daily missions: 3 per day, +30 coins +15 XP each, all 3 -> +1 hint +40 coins ---- */
+const MIS={win3:{n:3,ok:d=>1},win5:{n:5,ok:d=>1},star3:{n:2,ok:d=>d.s===3},nohint:{n:3,ok:d=>!d.hints},daily:{n:1,ok:d=>d.mode==='daily'},random:{n:2,ok:d=>d.mode==='random'},world2:{n:2,ok:d=>d.mode==='world'}};
+function mis(){const d=todayStr();let m=P.mis;if(!m||m.d!==d){let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))>>>0;
+  const first=['win3','win5'][h%2],rest=['star3','nohint','daily','random','world2'];const a=rest[(h>>3)%5];let b=rest[(h>>7)%5];if(b===a)b=rest[((h>>7)+1)%5];
+  m=P.mis={d,ids:[first,a,b],n:{},got:{},all:0};}return m;}
+function misDoneN(){const m=mis();return m.ids.filter(id=>m.got[id]).length;}
+function misEv(d){if(P.set.preview||d.skipped)return;const m=mis();let any=0;
+  for(const id of m.ids){if(m.got[id]||!MIS[id].ok(d))continue;m.n[id]=(m.n[id]||0)+1;if(m.n[id]>=MIS[id].n){m.got[id]=1;any=1;addCoins(30,'mission');addXP(15);setTimeout(()=>toast(t('misDone'),'ach'),1600);}}
+  if(any&&!m.all&&misDoneN()===3){m.all=1;P.hints+=1;addCoins(40,'missions');setTimeout(()=>toast(t('misAllDone'),'ach'),3400);}
+  saveP();}
+function misHTML(){const m=mis();const all=misDoneN()===3;
+  return`<div class="misbox"><div class="mish"><b>🎯 ${t('misT')}</b><span>${all?t('misAll'):t('misBonus')}</span></div>${m.ids.map(id=>{const n=Math.min(m.n[id]||0,MIS[id].n),g=!!m.got[id];
+   return`<div class="misrow ${g?'ok':''}"><span class="mlab">${g?'✓ ':''}${t('mis_'+id)}</span><span class="msbar"><i style="width:${n/MIS[id].n*100}%"></i></span><span class="mnum">${n}/${MIS[id].n}</span></div>`;}).join('')}</div>`;}
 function addXP(n){if(P.set.preview)return;const p=passState();const before=passTier();p.xp+=n;saveP();if(passTier()>before)setTimeout(()=>toast(t('passUp',passTier()),'ach'),1200);}
 const passReward=(i,prem)=>{const n=i+1;if(prem){if(n%10===0)return{skin:['plasma','aurora','circuit'][n/10-1]};if(n%5===0)return{h:3};return{c:60+n*4};}
   if(n%5===0)return{h:1};return{c:20+n*2};};
