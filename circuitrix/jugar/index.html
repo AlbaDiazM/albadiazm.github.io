@@ -1913,6 +1913,7 @@ function onWin(){cgEv('gameplayStop');
   setTimeout(confetti,cT);
   checkAch();
   const gk=G;setTimeout(()=>{if(G===gk)showWin();},cT+850);
+  if(G.mode==='world'&&s===3&&!G.skipped&&!G.finale&&!P.reviewAsked&&IS_APP&&!KID()&&totalSolved()>=15){P.reviewAsked=Date.now();saveP();setTimeout(()=>{if(G===gk)askReview();},cT+2600);}
 }
 function finaleModal(){const st=totalStars(),sol=totalSolved(),max=WORLDS.length*30;
   const m=modal(`<div class="wbot">${botSVG('wow')}</div><h2 style="color:var(--gold)">${t('finT')}</h2><p>${t('finD')}</p><div class="wgrid"><div><b>${sol}</b><span>${t('stSolved')}</span></div><div><b style="color:var(--gold)">${st}/${max}</b><span>${t('stStars')}</span></div></div><p class="small">${t('finMore')}</p><div class="mbtns"><button class="btn" data-a="share">${t('finShare')}</button><button class="btn pri" data-a="ok">${t('ok')}</button></div>`);
@@ -3373,6 +3374,8 @@ async function cloudSave(force){try{if(KID()&&!force)return false;await netInit(
 async function cloudLoad(code){code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<10)return 'bad';
   try{await netInit();if(!NET.ready||NET.backend!=='firebase')return 'off';const d=await withTO(NET.db.doc('saves/'+code).get());if(!d.exists)return 'none';
   const x=d.data();const np=JSON.parse(x.p);if(!np||!np.set)return 'bad';np.cloud={code,last:0};localStorage.setItem(STORE,JSON.stringify(np));return 'ok';}catch(e){return 'off';}}
+/* ---- Google Play in-app review: once, after the first 3-star win from level 15 on (no reward: Play policy forbids incentivised ratings) ---- */
+async function askReview(){try{const R=((window.Capacitor&&Capacitor.Plugins)||{}).InAppReview;if(!R)return;await R.requestReview();track('review_prompt');}catch(e){}}
 /* ---- local notifications (daily challenge + streak) ---- */
 async function schedNotifs(ask){try{
   if(!IS_APP)return;const LN=((window.Capacitor&&Capacitor.Plugins)||{}).LocalNotifications;if(!LN)return;
