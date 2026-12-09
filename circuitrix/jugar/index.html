@@ -931,6 +931,8 @@ body.boom::after{content:'';position:fixed;inset:0;background:radial-gradient(ci
 .ritem{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;border-radius:14px;border:2.5px solid #03120b;background:linear-gradient(180deg,#17231f,#0a110f);color:#e8fff5;cursor:pointer;box-shadow:0 3px 0 #03120b;font:inherit}
 .ritem .ri{width:56px;height:80px;display:grid;place-items:center}.ritem .ri svg{width:100%;height:100%}
 .ritem b{font-size:12px}.ritem span{font-size:11px;color:#ffd447;display:flex;align-items:center;gap:3px}.ritem span .coin,.ritem span img{width:13px;height:13px}
+.ritem.can{border-color:#ffd447;box-shadow:0 0 0 2px rgba(255,212,71,.5),0 3px 0 #03120b}.ritem.poor span{color:#9aa6a1}.rtab.can::after{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffd447;margin-left:5px;vertical-align:middle;box-shadow:0 0 6px #ffd447}
+.hbuy{position:absolute;top:2px;right:-2px;width:24px;height:24px;border-radius:50%;background:#ffd447;border:2.5px solid #03120b;display:grid;place-items:center;animation:hbuyp 1.4s ease-in-out infinite;pointer-events:none}.hbuy svg,.hbuy img{width:15px;height:15px}@keyframes hbuyp{50%{transform:scale(1.15)}}
 .ritem.cur{border-color:#3df08a;box-shadow:0 0 0 2px #3df08a,0 3px 0 #03120b}.ritem.cur span{color:#3df08a}.ritem.own span{color:#9fe8ff}.ritem.lk{opacity:.55}.ritem.lk span{color:#ccc;white-space:normal;text-align:center}
 .rnone{font-size:30px;opacity:.4}.paintdot{width:36px;height:36px;border-radius:50%;border:3px solid #03120b;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25)}
 .robotlink .rsi{width:44px;height:56px}.robotlink .rsi svg{width:100%;height:100%}
@@ -1146,7 +1148,7 @@ es:{
  bot_hello1:'¿Damos chispa?',bot_hello2:'¡Hola! Vamos a encender algo.',bot_hello3:'¡Bolt en línea!',bot_happy1:'¡Bien!',bot_happy2:'A ese faro le gusta.',bot_happy3:'¡Buen movimiento!',bot_happy4:'Caliente, caliente…',
  bot_cheer1:'¡Luces encendidas!',bot_cheer2:'¡Lo has clavado!',bot_cheer3:'¡Yujuuu!',bot_cheer4:'¡Circuito completo!',bot_oops1:'Mmm, todavía no.',bot_oops2:'¿Pruebas otra pieza?',bot_oops3:'¡Casi!',
  bot_hint:'¿Atascada? Tócame y te doy una pista',bot_wow1:'¡Combo! ¡Estás que ardes!',bot_wow2:'¡Imparable!',bot_nerv1:'¡Corre, corre!',bot_nerv2:'¡¡Que explota!!',bot_boom1:'Ay… mis circuitos.',bot_boom2:'¡Cataplum!',
- goalPl:'OBJ',bot_poke1:'¡Bip bup!',bot_poke2:'Jiji, cosquillas.',bot_poke3:'Truco: mira el cartel GOAL.',bot_poke4:'Truco: con NAND se construye todo.',bot_dress:'¡Qué elegante!',bot_new:'¡Look nuevo!',bot_next:'Próxima parada: {0}',
+ goalPl:'OBJ',bot_poke1:'¡Bip bup!',bot_poke2:'Jiji, cosquillas.',bot_poke3:'Truco: mira el cartel GOAL.',bot_poke4:'Truco: con NAND se construye todo.',bot_dress:'¡Qué elegante!',bot_new:'¡Look nuevo!',botAfford:'¡Ya puedes comprar {0}!',bot_next:'Próxima parada: {0}',
  cityT:'VOLTARA',cityIntro:'Una tormenta tumbó la red eléctrica. Resuelve circuitos para devolver la luz a cada barrio.',cityProg:'{0}/{1} barrios con luz',powered:'CON LUZ',lights:'{0}% de luces encendidas',reward:'Premio',replay:'REPETIR',
  cityLit:'¡{0} vuelve a tener luz!',cityAll:'¡Todas las luces de Voltara encendidas!',seeCity:'VER LA CIUDAD',rewardCity:'🏙️ {0} con luz · ropa nueva desbloqueada',
  cd0:'Puerto Viejo',cd1:'Calle del Mercado',cd2:'Barrio del Reloj',cd3:'Cinturón Fabril',cd4:'Avenida Neón',cd5:'Torres del Cielo',cd6:'El Núcleo',
@@ -1290,7 +1292,7 @@ en:{
  bot_hello1:'Ready to spark?',bot_hello2:"Hi! Let's light something up.",bot_hello3:'Bolt online!',bot_happy1:'Nice!',bot_happy2:'That beacon likes it.',bot_happy3:'Good move!',bot_happy4:'Getting warmer…',
  bot_cheer1:'Lights on!',bot_cheer2:'You nailed it!',bot_cheer3:'Woo-hoo!',bot_cheer4:'Circuit complete!',bot_oops1:'Hmm, not quite.',bot_oops2:'Try another piece?',bot_oops3:'So close!',
  bot_hint:'Stuck? Tap me for a hint',bot_wow1:'Combo! You are on fire!',bot_wow2:'Unstoppable!',bot_nerv1:'Hurry, hurry!',bot_nerv2:"It's ticking!!",bot_boom1:'Ouch… my circuits.',bot_boom2:'Kaboom!',
- goalPl:'GOAL',bot_poke1:'Beep boop!',bot_poke2:'Hehe, that tickles.',bot_poke3:'Tip: check the GOAL plate.',bot_poke4:'Tip: NAND can build anything.',bot_dress:'Looking sharp!',bot_new:'New look!',bot_next:'Next stop: {0}!',
+ goalPl:'GOAL',bot_poke1:'Beep boop!',bot_poke2:'Hehe, that tickles.',bot_poke3:'Tip: check the GOAL plate.',bot_poke4:'Tip: NAND can build anything.',bot_dress:'Looking sharp!',bot_new:'New look!',botAfford:'You can buy the {0} now!',bot_next:'Next stop: {0}!',
  cityT:'VOLTARA',cityIntro:'A storm knocked out the power grid. Solve circuits to bring every district back online.',cityProg:'{0}/{1} districts powered',powered:'POWERED',lights:'{0}% of lights on',reward:'Reward',replay:'REPLAY',
  cityLit:'{0} is back on the grid!',cityAll:'Every light in Voltara is on!',seeCity:'SEE THE CITY',rewardCity:'🏙️ {0} powered · new outfit unlocked',
  cd0:'Old Harbor',cd1:'Market Row',cd2:'Clock Quarter',cd3:'Factory Belt',cd4:'Neon Strip',cd5:'Sky Towers',cd6:'The Core',
@@ -2117,8 +2119,8 @@ function rHome(s){
   $('#play',s).onclick=()=>{sfx('click');ac();if(nx)startLevel(wKey(nx[0],nx[1]),'world');else go('levels',{w:0});};
   {let n=0,tm=0;$('.hlogo .logo',s).onclick=()=>{clearTimeout(tm);tm=setTimeout(()=>n=0,2500);if(++n>=7){n=0;P.dev=P.dev?0:1;if(!P.dev)P.set.preview=0;saveP();sfx('win');toast(P.dev?'Developer mode ON · see Settings':'Developer mode off','ach');}};}
   $('#dreward',s).onclick=()=>{sfx('click');ac();loginModal();};
-  $('#hcity',s).onclick=()=>{sfx('click');ac();go('city');};$('#hbot',s).onclick=()=>{sfx('click');go('robot');};
-  setTimeout(()=>{if(SCR.name==='home')botSay('hello',false,2600);},500);
+  $('#hcity',s).onclick=()=>{sfx('click');ac();go('city');};$('#hbot',s).onclick=()=>{sfx('click');const an=affordNudge();go('robot',an?{slot:an.slot}:{});};
+  setTimeout(()=>{if(SCR.name!=='home')return;const an=affordNudge();if(an)botSay('wow',t('botAfford',t('it_'+an.it.id)),4200);else botSay('hello',false,2600);},500);
   $('#hsnd',s).onclick=()=>{const on=!(P.set.sound||P.set.music);P.set.sound=on?1:0;P.set.music=on?1:0;saveP();applySettings();ac();setMusic(P.set.music);if(on)sfx('click');go('home');};
 }
 function hudHTML(){const wDone=WORLDS.filter((_,w)=>worldSolved(w)===10).length;
@@ -3963,6 +3965,8 @@ const BOT_ITEMS={
 };
 function BOT(){if(!P.bot)P.bot={paint:'teal',hat:'none',face:'none',neck:'none',own:{}};return P.bot;}
 function itemReqOk(it){const r=it.req;if(!r)return true;if(r.city!=null)return worldSolved(r.city)===10;if(r.bomb)return((P.rec&&P.rec.bomb)||0)>=r.bomb;if(r.rush)return((P.rec&&P.rec.rush)||0)>=r.rush;if(r.learn)return!!(P.learn&&P.learn.__grad);return true;}
+function affordItems(){const c=E().coins,r=[];for(const sl of SLOTS)for(const it of BOT_ITEMS[sl])if(it.price>0&&!itemOwned(sl,it)&&it.price<=c)r.push({slot:sl,it});return r.sort((a,b)=>b.it.price-a.it.price);}
+function affordNudge(){const a=affordItems()[0];if(!a||BOT().nudged===a.slot+':'+a.it.id)return null;return a;}
 function itemOwned(slot,it){return it.price===0?itemReqOk(it):!!BOT().own[slot+':'+it.id];}
 function shade(hex,f){const n=parseInt(hex.slice(1),16);const c=[n>>16,(n>>8)&255,n&255].map(x=>Math.max(0,Math.min(255,Math.round(x*f))));return'#'+c.map(x=>x.toString(16).padStart(2,'0')).join('');}
 const BOT_OL='#03120b';
@@ -4088,14 +4092,14 @@ function itemIcon(slot,it){
   return botSVG('idle',look);
 }
 function rRobot(s){
-  const b=BOT();let slot=SCR.slot||'hat';
+  const b=BOT();{const an=affordNudge();if(an){b.nudged=an.slot+':'+an.it.id;saveP();if(!SCR.slot)SCR.slot=an.slot;}}let slot=SCR.slot||'hat';const canSl={};for(const a of affordItems())canSl[a.slot]=1;
   const reqTxt=it=>{const r=it.req;if(r.city!=null)return'🏙️ '+t('cd'+r.city);if(r.bomb)return'💣 '+t('bestRec',r.bomb);if(r.rush)return'⏱ '+t('bestRec',r.rush);if(r.learn)return'🎓 '+t('acadT');return'';};
   s.innerHTML=topbar(t('botT'),SCR.from||'home',coinBox())+`<div class="scroll"><div class="wrap robot">
    <div class="rstage"><div class="bot m-idle big" id="hbot"><div class="bub"></div><div class="bsv">${botSVG('idle')}</div></div>
      <div class="rname"><b>BOLT</b><span>${t('botSub')}</span></div></div>
-   <div class="rtabs">${SLOTS.map(k=>`<button class="rtab ${k===slot?'on':''}" data-slot="${k}">${t('slot_'+k)}</button>`).join('')}</div>
+   <div class="rtabs">${SLOTS.map(k=>`<button class="rtab ${k===slot?'on':''} ${canSl[k]?'can':''}" data-slot="${k}">${t('slot_'+k)}</button>`).join('')}</div>
    <div class="rgrid">${BOT_ITEMS[slot].map(it=>{const own=itemOwned(slot,it),cur=b[slot]===it.id,lock=!own&&it.req;
-     return`<button class="ritem ${cur?'cur':''} ${own?'own':''} ${lock?'lk':''}" data-id="${it.id}"><div class="ri">${it.id==='none'?'<span class="rnone">∅</span>':itemIcon(slot,it)}</div><b>${t('it_'+it.id)}</b>
+     return`<button class="ritem ${cur?'cur':''} ${own?'own':''} ${lock?'lk':''} ${!own&&!lock?(it.price<=E().coins?'can':'poor'):''}" data-id="${it.id}"><div class="ri">${it.id==='none'?'<span class="rnone">∅</span>':itemIcon(slot,it)}</div><b>${t('it_'+it.id)}</b>
        <span>${cur?t('equipped'):own?t('equip'):lock?reqTxt(it):`${COIN}${it.price}`}</span></button>`;}).join('')}</div>
    <p class="small" style="text-align:center">${t('botHow')}</p>
   </div></div>`;
@@ -4171,7 +4175,8 @@ function rCity(s){
   else setTimeout(()=>{const nx=nextLevel();botSay('hello',nx?t('bot_next',t('cd'+nx[0])):t('cityAll'),2600);},300);
 }
 function homeCity(){const n=citySummary();const nx=nextLevel();
-  return`<div class="hcity"><div class="bot m-idle" id="hbot"><div class="bub"></div><div class="bsv">${botSVG('idle')}</div></div>
+  const an=affordNudge();
+  return`<div class="hcity"><div class="bot m-idle" id="hbot"><div class="bub"></div><div class="bsv">${botSVG('idle')}</div>${an?`<span class="hbuy" aria-label="${t('botAfford',t('it_'+an.it.id))}">${COIN}</span>`:''}</div>
    <button class="hcitybtn" id="hcity">${cityPanorama(null)}<div class="hct"><b>VOLTARA</b><span>⚡ ${t('cityProg',n,WORLDS.length)}${nx?' · '+t('cd'+nx[0]):''}</span></div></button></div>`;}
 
 const _afterChange=afterChange;afterChange=function(){_afterChange.apply(this,arguments);botAfterMove();coachAfterMove();};
