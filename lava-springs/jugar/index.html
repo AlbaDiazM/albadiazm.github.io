@@ -3674,7 +3674,7 @@ function useBooster(id){
   if((S.boost[id]||0)>0) return go();
   if(S.coins>=b.price){ sfxCoins(); S.coins-=b.price; S.boost[id]=(S.boost[id]||0)+1; save(); toast(`${b.name}: −${b.price} coins`); return go(true); }
   // sin saldo: oferta contextual
-  const canAd = id==='hint' && S.daily.hintAd!==today();
+  const canAd = !window.NO_REWARDED && id==='hint' && S.daily.hintAd!==today();
   modal(`<h3>Not enough coins</h3><p>${b.name} costs ${b.price} coins and you have ${fmt(S.coins)}.</p>`,[
     canAd&&{label:'Watch an ad: free hint',cls:'ad',fn:()=>showAd('rew',()=>{S.daily.hintAd=today();S.boost.hint++;save();go();})},
     {label:'Go to the shop',cls:'gold',fn:()=>{exitGame();show('shop');}},
@@ -5086,10 +5086,10 @@ function bossDefeat(){ if(!BS) return; clearTimeout(BS.pend); bossPose('dead'); 
     const t=document.createElement('canvas'); t.width=48; t.height=Math.round(48*bg.height/bg.width); t.getContext('2d').drawImage(bg,0,0,t.width,t.height);
     x.imageSmoothingQuality='high'; const s=Math.max(W/t.width,H/t.height); x.drawImage(t,(W-t.width*s)/2,(H-t.height*s)/2,t.width*s,t.height*s);
     x.fillStyle='rgba(0,0,0,.25)'; x.fillRect(0,0,W,H);
-    const aw=Math.min(W,H*941/1672), side=(W-aw)/2, shadow=()=>{ x.shadowColor='rgba(0,0,0,.5)'; x.shadowBlur=18; x.shadowOffsetY=10; };
+    const aw=Math.min(W,Math.max(H*.5625,Math.min(560,H*.82))), side=(W-aw)/2, shadow=()=>{ x.shadowColor='rgba(0,0,0,.5)'; x.shadowBlur=18; x.shadowOffsetY=10; };
     if(sal){ const w=Math.min(side*.7,H*.42), h=w*sal.height/sal.width; shadow(); x.drawImage(sal,side/2-w/2,H*.56-h/2,w,h); x.shadowColor='transparent';
-      if(W>900){ const fs=Math.min(W*.042,H*.06); x.font=`400 ${fs}px 'Lilita One','Fredoka',system-ui,sans-serif`; x.textAlign='center'; x.lineJoin='round';
-        const lines=es?['Mueve las piedras,','guía la lava']:['Move the stones,','guide the lava'];
+      if(W>900){ const fs=Math.min(W*.042,H*.06,side*.105); x.font=`400 ${fs}px 'Lilita One','Fredoka',system-ui,sans-serif`; x.textAlign='center'; x.lineJoin='round';
+        let isEs=es; try{ isEs=(lang==='es'); }catch(e){} const lines=isEs?['Mueve las piedras,','guía la lava']:['Move the stones,','guide the lava'];
         lines.forEach((l,i)=>{ const y=H*.56-h/2-fs*(lines.length-i)*1.15; x.lineWidth=fs*.16; x.strokeStyle='#5a2a12'; x.fillStyle='#3a1a0a'; x.fillText(l,side/2,y+fs*.1); x.strokeText(l,side/2,y); x.fillStyle='#ffe6b8'; x.fillText(l,side/2,y); }); } }
     const cw2=Math.min(side*.28,H*.17); [[cR,0],[cY,-H*.08],[cB,0]].forEach(([im,dy],i)=>{ if(!im) return; const h=cw2*im.height/im.width; shadow(); x.drawImage(im,W-side+side/2+(i-1)*cw2-cw2/2,H/2-h/2+dy,cw2,h); });
     document.body.style.backgroundImage=`url(${c.toDataURL('image/jpeg',.85)})`;
