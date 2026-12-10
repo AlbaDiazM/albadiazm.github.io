@@ -356,7 +356,7 @@ body:not(.onhome):not(.onmap) #screens{margin-bottom:calc(var(--navh,0px) + env(
 .nh .nhn{position:absolute;top:50%;transform:translate(-50%,-52%);font-family:'Lilita One','Fredoka',system-ui,sans-serif;font-size:min(5vw,22px);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45);white-space:nowrap}
 .nh .nhplaque{position:absolute;z-index:1;container-type:size}
 .nh .nhplaque b{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:400 15.5cqw/1 'Lilita One','Fredoka',system-ui,sans-serif;font-size:min(13cqw,46cqh);color:#ffe2b0;-webkit-text-stroke:2.5px #5a2410;paint-order:stroke fill;text-shadow:0 4px 0 #3a1408,0 0 22px rgba(255,150,50,.55);white-space:nowrap}
-.nh .nhplaque small{position:absolute;left:52.7%;top:81.5%;transform:translate(-50%,-50%);font:400 5.2cqw/1 'Lilita One','Fredoka',system-ui,sans-serif;font-size:min(5.2cqw,13cqh);color:#5a2a12;white-space:nowrap}
+.nh .nhplaque small{position:absolute;left:54.3%;top:83.5%;transform:translate(-50%,-50%);font:400 5.2cqw/1 'Lilita One','Fredoka',system-ui,sans-serif;font-size:min(5.2cqw,13cqh);color:#5a2a12;white-space:nowrap}
 .nh .nhpanel{position:absolute;container-type:size;z-index:1}
 .nh .nhpanel .hlv{font-size:4.0cqw}.nh .nhpanel .htit{font-size:4.5cqw}.nh .nhpanel .hdesc{font-size:2.95cqw}.nh .nhpanel .hpill{font-size:4.1cqw}
 .nh .nhbadge{position:absolute;width:6.2%;transform:translate(-50%,-50%);pointer-events:none}
@@ -3965,7 +3965,7 @@ function homeLayLand(w,W,H){ w.classList.add('hland');
   const ch=76*s, top=20*s; w.querySelectorAll('.nhn').forEach(e=>e.style.fontSize=(ch*.42)+'px');
   set(q('nhCoins'),18*s,top,ch*NHR.coin,ch); set(q('nhStars'),18*s+ch*NHR.coin+12*s,top,ch*NHR.star,ch); const gh=ch*1.1; set(q('hSet'),W-18*s-gh*NHR.gear,top-(gh-ch)/2,gh*NHR.gear,gh);
   const bottom=H-navH-10*s, y0=top+ch+10*s;
-  const k=Math.min((bottom-y0)/1294,(W*.46)/1122), PW=1122*k, PH=1402*k, pl=Math.min(W-PW-W*.03,W*.75-PW/2), pt=bottom-1294*k;
+  const k=Math.min((bottom-y0)*.94/1294,(W*.46)/1122), PW=1122*k, PH=1402*k, pl=Math.min(W-PW-W*.03,W*.75-PW/2), pt=Math.max(y0-40*s,(y0+bottom)/2-1294*k/2-(bottom-y0)*.04);
   set(w.querySelector('.nhpanel'),pl,pt,PW,PH);
   /* ilustración: columna a la izquierda con la salamandra sobre su roca */
   const colW=Math.min(pl-W*.02,W*.55), kb=Math.max(colW/820,(bottom)/1918*1.0,H*.62/(795-120)), cx=pl/2;
@@ -4505,10 +4505,10 @@ body.land #app:has(#scr-home.on){width:100vw!important}
 body.land .homewrap.hland{background:radial-gradient(ellipse at 30% 40%,#7a3a2a,#2a1416 75%)}
 body.land .homewrap.hland .nhbg{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
 body.land .homewrap.hland .nhpanel .hdesc{font-size:3.6cqw!important}
-body.land .homewrap.hland .nhpanel .hlv{font-size:4.4cqw!important}
+body.land .homewrap.hland .nhpanel .hlv{font-size:3.5cqw!important}
 body.land .homewrap.hland .nhpanel .htit{font-size:5cqw!important}
 body.land .homewrap.hland .nhpanel .hpill{font-size:4.4cqw!important}
-body.land #app:has(#scr-home.on) #nav{left:50%!important;right:auto!important;width:min(100vw,760px);transform:translateX(-50%);border-radius:14px 14px 0 0}
+body.land #app:has(#scr-home.on) #nav{left:50%!important;right:auto!important;width:min(100vw,600px,72vh);transform:translateX(-50%);border-radius:14px 14px 0 0}
 
 body.land #scr-map small{font-size:12px!important}
 body.land .phead small{font-size:12px!important}
