@@ -1026,6 +1026,37 @@ body.boom::after{content:'';position:fixed;inset:0;background:radial-gradient(ci
  .mwin .reward,.mwin .rfact,.mwin .combowin,.mwin .coinwin{margin:5px 0}
 }
 @media (orientation:landscape) and (max-height:500px){.modal .lgrid{grid-template-columns:repeat(8,1fr)!important}.modal .lgrid .lday.big{grid-column:span 2}.modal .lday div{height:26px}.modal .lday div svg{width:24px;height:24px}}
+
+/* home: two columns in landscape so it fits without scrolling */
+@media (orientation:landscape) and (min-width:700px){
+ .hwrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-areas:"top top" "logo grid" "play grid" "cont daily" "city daily" "city bot";
+   grid-template-rows:auto auto auto auto auto auto;column-gap:clamp(14px,2.5vw,40px);row-gap:8px;align-content:center;justify-items:center;padding:6px 18px 10px}
+ .hwrap>.htop{grid-area:top}.hwrap>.hlogo{grid-area:logo;align-self:end}.hwrap>.hplay{grid-area:play}.hwrap>.hcont{grid-area:cont;margin-top:0}
+ .hwrap>.hgrid{grid-area:grid;grid-template-columns:repeat(3,1fr);width:100%;align-self:center}
+ .hwrap>.hcity{grid-area:city;width:100%;margin-top:0;align-self:start}.hwrap>.hdaily{grid-area:daily;width:100%;align-self:end}.hwrap>.hbot{grid-area:bot;width:100%;align-self:start}
+ .hwrap .logo{font-size:clamp(40px,6.2vw,92px)}
+ .hwrap>.hgrid .hslab{min-width:0;overflow:hidden}.hwrap>*{min-width:0;max-width:100%}
+ .hwrap .hplay{transform:scale(.86);transform-origin:center top;margin-bottom:-14px}
+}
+.pcols.cg,.plist.cg .prow{grid-template-columns:34px 1fr!important}
+
+/* landscape: use the width instead of scrolling */
+@media (orientation:landscape) and (min-width:700px){
+ .rwrap{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start;max-width:1100px}
+ .rwrap>#daily{grid-column:1;width:100%;margin:0 0 10px!important}.rwrap>.misbox{grid-column:1}.rwrap>.modes{grid-column:2;grid-row:1/span 3;margin-top:0}
+ .rwrap>p.small,.rwrap>.worlds{grid-column:1/-1}
+ .swrap{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start;max-width:1100px}.swrap>*{margin-top:0}
+ .wrap.lesson{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:22px;align-items:center;max-width:1100px}
+ .wrap.lesson>*{grid-column:2}.wrap.lesson>.lbub{grid-column:1/-1}.wrap.lesson>.lgw{grid-column:1;grid-row:2/span 6;margin:0}
+ .wrap.lesson>.lnext,.wrap.lesson>#lgo{margin-top:6px}
+}
+@media (orientation:landscape) and (min-width:700px) and (max-height:620px){
+ .wrap.lesson .lgsvg{max-height:36vh;width:auto}.wrap.lesson .lbub{margin-bottom:4px}.wrap.lesson .lbub .bot{transform:scale(.8)}
+ .wrap.lesson .ltt td,.wrap.lesson .ltt th{padding:2px 10px;font-size:15px}.wrap.lesson .ltap{margin:2px 0;font-size:13px}.wrap.lesson p.small{margin:2px 0}
+}
+@media (orientation:landscape) and (min-width:700px){.wrap.lesson.ldone{display:block}}
+@media (orientation:landscape) and (max-height:620px){.wrap.lesson.ldone .bot.big{transform:scale(.7);margin:0 auto -20px!important}.wrap.lesson.ldone h2{margin:4px 0}}
+.shop .lstop>.lsr{order:-1}.shop .lstop>.lsr .ibtn[data-nav]{order:-1}
 </style>
 </head>
 <body>
@@ -2090,6 +2121,13 @@ const HI={
  mute:'<svg viewBox="0 0 64 64"><path d="M10 24h10l14-12v40L20 40H10z" fill="#8a9893" stroke="#06183a" stroke-width="3" stroke-linejoin="round"/><path d="M42 24l14 16M56 24L42 40" stroke="#ff7a8a" stroke-width="4.5" stroke-linecap="round"/></svg>',
 };
 const PULSE='<svg viewBox="0 0 120 30" class="pulse"><path d="M0 15H40l6-10 8 22 6-18 4 6H120" fill="none" stroke="#7dff6a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+function fitPanel(sel){const w=$(sel);if(!w)return;const inner=w.firstElementChild;if(!inner)return;inner.style.zoom='';let z=1;for(let i=0;i<6&&w.scrollHeight>w.clientHeight+2&&z>.55;i++){z=Math.max(.55,z*Math.min(.97,w.clientHeight/w.scrollHeight));inner.style.zoom=z.toFixed(3);}}
+function fitHome(){const w=$('.hwrap');if(!w)return;w.style.zoom='';const land=innerWidth>innerHeight&&innerWidth>=700;
+  // measure the content's natural height (grid rows) rather than the stretched box
+  const kids=[...w.children].filter(e=>!e.classList.contains('hdeco'));const top=w.getBoundingClientRect().top;let bot=0;for(const k of kids)bot=Math.max(bot,k.getBoundingClientRect().bottom);const need=Math.max(w.scrollHeight>w.clientHeight+2?w.scrollHeight:0,bot-top+10),have=w.clientHeight;
+  let z=have/need;z=land?Math.min(1.4,z):Math.min(1,z);z=Math.max(.62,z);if(Math.abs(z-1)>.02)w.style.zoom=z.toFixed(3);
+  for(let i=0;i<6&&w.scrollHeight>w.clientHeight+2&&z>.62;i++){z=Math.max(.62,z*Math.min(.97,w.clientHeight/w.scrollHeight));w.style.zoom=z.toFixed(3);}}
+addEventListener('resize',()=>{if(SCR&&SCR.name==='home')fitHome();if(SCR&&SCR.name==='howto')fitPanel('#hpanel');});
 function rHome(s){
   const nx=nextLevel(),today=todayStr(),dd=P.daily.done[today];
   const muted=!P.set.sound&&!P.set.music;
@@ -2122,6 +2160,7 @@ function rHome(s){
   $('#hcity',s).onclick=()=>{sfx('click');ac();go('city');};$('#hbot',s).onclick=()=>{sfx('click');const an=affordNudge();go('robot',an?{slot:an.slot}:{});};
   setTimeout(()=>{if(SCR.name!=='home')return;const an=affordNudge();if(an)botSay('wow',t('botAfford',t('it_'+an.it.id)),4200);else botSay('hello',false,2600);},500);
   $('#hsnd',s).onclick=()=>{const on=!(P.set.sound||P.set.music);P.set.sound=on?1:0;P.set.music=on?1:0;saveP();applySettings();ac();setMusic(P.set.music);if(on)sfx('click');go('home');};
+  requestAnimationFrame(fitHome);setTimeout(fitHome,300);
 }
 function hudHTML(){const wDone=WORLDS.filter((_,w)=>worldSolved(w)===10).length;
   const sw=imES('starsworlds');return`<div class="hud">${sw?`<img src="${ASX.starsworlds}" alt=""><svg class="imlbl" viewBox="0 0 459 126" aria-hidden="true"><text x="160" y="94" font-size="21" text-anchor="middle" textLength="${Math.min(112,t('img_stars').length*14)}" lengthAdjust="spacingAndGlyphs">${t('img_stars')}</text><text x="374" y="94" font-size="21" text-anchor="middle">${t('img_worlds')}</text></svg>`:`<img src="${AS('starsworlds')}" alt="">`}<div class="hs"><b>${totalStars()}</b><i>/${WORLDS.length*30}</i></div><div class="hw"><b>${wDone}</b><i>/${WORLDS.length}</i></div></div>`;}
@@ -2196,7 +2235,7 @@ function drawLvWires(w){
 }
 function rRandom(s){
   const today=todayStr(),dd=P.daily.done[today];
-  s.innerHTML=topbar(t('challT'),'home',coinBox())+`<div class="scroll"><div class="wrap"><button class="hdaily" id="daily" style="margin:0 auto 14px">${HI.cal||IC.cal}<div class="t"><b>${t('daily').toUpperCase()}</b><span>${t('dailySub',P.daily.last===today||isYesterday(P.daily.last)?P.daily.streak:0).toUpperCase()} · ${t('nCoins',60+10*Math.min(P.daily.streak+1,7)).toUpperCase()} · 🧊${E().freeze}</span></div><div class="hclaim ${dd?'done':''}">${dd?t('dailyDone'):t('dailyGo')}</div></button>${misHTML()}${rModes()}<p class="small" style="text-align:center">${t('randomPick')} · ${t('randCoins')}</p>
+  s.innerHTML=topbar(t('challT'),'home',coinBox())+`<div class="scroll"><div class="wrap rwrap"><button class="hdaily" id="daily" style="margin:0 auto 14px">${HI.cal||IC.cal}<div class="t"><b>${t('daily').toUpperCase()}</b><span>${t('dailySub',P.daily.last===today||isYesterday(P.daily.last)?P.daily.streak:0).toUpperCase()} · ${t('nCoins',60+10*Math.min(P.daily.streak+1,7)).toUpperCase()} · 🧊${E().freeze}</span></div><div class="hclaim ${dd?'done':''}">${dd?t('dailyDone'):t('dailyGo')}</div></button>${misHTML()}${rModes()}<p class="small" style="text-align:center">${t('randomPick')} · ${t('randCoins')}</p>
    <div class="worlds">${['easy','medium','hard','expert'].map((k,i)=>{const T=TIERS[k];const col=['#46d96b','#38e1ff','#ffb13b','#ff5aa0'][i];
     return`<button class="world" style="--wc:${col};min-height:110px" data-k="${k}">${badge(['b_basic','b_circuits','b_adv','b_exp'][i],t('diff_'+k).toUpperCase(),'randimg')}<h3>${t('diff_'+k)}</h3>
       <p>${T.inputs} ${P.set.lang==='en'?'inputs':'entradas'} · ${T.sockets} ${P.set.lang==='en'?'slots':'huecos'} · ${T.outputs} ${T.outputs>1?(P.set.lang==='en'?'beacons':'faros'):(P.set.lang==='en'?'beacon':'faro')}</p></button>`;}).join('')}</div></div></div>`;
@@ -2277,6 +2316,7 @@ function rHowto(s){
       $('#labbox',s).innerHTML=`<div class="lab"><div style="display:flex;flex-direction:column;gap:8px"><button class="bitbtn ${a?'b1':''}" id="ba">${a}</button>${n===2?`<button class="bitbtn ${b?'b1':''}" id="bb">${b}</button>`:''}</div>${gateIcon(labT,120,78)}<div class="labout ${o?'b1':''}">${o}</div></div><p style="text-align:center;margin:0;font-weight:600;color:${GC[labT]}">${labT} · <span style="color:var(--txt);font-weight:500">${t('gate_'+labT)}</span></p>${truthTable(labT,n===1?[a]:[a,b])}`;
       $('#ba',s).onclick=()=>{a=1-a;sfx('click');draw();};const bb=$('#bb',s);if(bb)bb.onclick=()=>{b=1-b;sfx('click');draw();};};
     $$('#hg button',s).forEach(x=>x.onclick=()=>{labT=x.dataset.g;sfx('click');draw();});draw();}
+  requestAnimationFrame(()=>fitPanel('#hpanel'));setTimeout(()=>fitPanel('#hpanel'),250);
 }
 function rAch(s){
   const st=P.stats;const hrs=st.time/3600;
@@ -2292,7 +2332,7 @@ function rAch(s){
 }
 function rSettings(s){
   const sw=(k,lab,d)=>`<div class="row"><div class="t"><b>${t(lab)}</b>${d?`<span>${t(d)}</span>`:''}</div><button class="sw ${P.set[k]?'on':''}" data-k="${k}" role="switch" aria-checked="${!!P.set[k]}"></button></div>`;
-  s.innerHTML=topbar(t('settings'),'home')+`<div class="scroll"><div class="wrap">
+  s.innerHTML=topbar(t('settings'),'home')+`<div class="scroll"><div class="wrap swrap">
    <div class="card">${sw('sound','sound')}${sw('music','music')}${sw('vib','vib')}${sw('stats','stats','statsD')}${IS_APP&&!KID()?sw('notif','notif','notifD'):''}</div>
    <div class="card">${sw('values','showVals','showValsD')}${sw('hc','hc','hcD')}${sw('motion','motion')}${sw('relax','relax','relaxD')}${P.dev?sw('preview','previewL','previewD'):''}
      <div class="row"><div class="t"><b>${t('lang')}</b></div><div class="seg"><button data-l="es" class="${P.set.lang==='es'?'on':''}">ES</button><button data-l="en" class="${P.set.lang==='en'?'on':''}">EN</button></div></div></div>
@@ -2709,7 +2749,11 @@ function renderBoard(){
     });
   });
   if(G.hintSock>=0){setTimeout(()=>{if(G)G.hintSock=-1;},2600);}
+  unflatWires(svg);
 }
+/* WebKit/Safari does not paint a filtered SVG element whose bounding box has zero height or width:
+   perfectly straight lit wires vanished (only the dots showed). Give straight wires a 1px invisible bend. */
+function unflatWires(root){try{for(const pth of root.querySelectorAll('svg path')){const c=pth.getAttribute('class')||'';if(!/(^|\s)(w|wu|flow|aw)(\s|$)/.test(c))continue;const bb=pth.getBBox();if(bb.width>=1&&bb.height>=1)continue;const L=pth.getTotalLength();if(!L)continue;const a=pth.getPointAtLength(0),b=pth.getPointAtLength(L);if(bb.height<1){const m=(a.x+b.x)/2;pth.setAttribute('d',`M${a.x},${a.y} L${m},${a.y+1} L${b.x},${b.y}`);}else{const m=(a.y+b.y)/2;pth.setAttribute('d',`M${a.x},${a.y} L${a.x+1},${m} L${b.x},${b.y}`);}}}catch(e){}}
 
 const ZHALO='<circle r="36" cy="-4" fill="#ff4fb8" opacity=".5" filter="url(#glowB)"/>';
 const ZRING='<circle r="30" cy="-4" fill="#ff4fb8" opacity=".16"/><circle r="30" cy="-4" fill="none" stroke="#ff7ccb" stroke-width="3.5"/>';
@@ -3146,6 +3190,8 @@ function claimPass(i,prem){const p=passState();const r=passReward(i,prem);const 
 /* ---- skins ---- */
 const SKINS=[{id:'classic',v1:'#3fb8ff',v0:'#ff4fb8',price:0},{id:'neon',v1:'#7dff6a',v0:'#ff9a2f',price:600},{id:'ice',v1:'#bff4ff',v0:'#7a8cff',price:900},{id:'gold',v1:'#ffd447',v0:'#c9d4cf',price:1200},
   {id:'plasma',v1:'#ff5a5a',v0:'#b07bff',price:-1},{id:'aurora',v1:'#5dffd2',v0:'#ff7ad9',price:-1},{id:'circuit',v1:'#e9ff70',v0:'#38e1ff',price:-1}];
+/* CrazyGames has no Circuit Pass purchase: pass-only cable styles are sold for coins there */
+if(window.__CG){const pr={plasma:1800,aurora:2200,circuit:2600};for(const k of SKINS)if(k.price<0&&pr[k.id])k.price=pr[k.id];}
 function applySkin(){const sk=SKINS.find(x=>x.id===E().skins.cur)||SKINS[0];let st=$('#skinstyle');if(!st){st=document.createElement('style');st.id='skinstyle';document.head.appendChild(st);}
   st.textContent=`.boardwrap .w.v1{stroke:${sk.v1}!important}.boardwrap .w.v0{stroke:${sk.v0}!important}`;}
 /* ---- starter pack timing ---- */
@@ -3200,13 +3246,13 @@ function rShop(s){track('shop_open');const e=E();const sl=starterLive();
 function rPass(s){const p=passState(),tier=passTier();const daysLeft=(()=>{const d=new Date(todayStr()+'T12:00:00');const end=new Date(d.getFullYear(),d.getMonth()+1,1);return Math.ceil((end-d)/864e5);})();
   const rows=Array.from({length:PASS_T},(_,i)=>{const fr=passReward(i,false),pr=passReward(i,true),un=tier>i;
     const cell=(r,prem)=>{const got=prem?p.prem[i]:p.free[i];const can=un&&!got&&(!prem||p.premium);return`<button class="pc ${prem?'prem':''} ${got?'got':''} ${can?'can':''} ${prem&&!p.premium?'lock':''}" data-i="${i}" data-p="${prem?1:0}">${rewardTxt(r)}${got?'<i>✓</i>':''}</button>`;};
-    return`<div class="prow ${un?'un':''}"><div class="pn">${i+1}</div>${cell(fr,false)}${cell(pr,true)}</div>`;}).join('');
+    return`<div class="prow ${un?'un':''}"><div class="pn">${i+1}</div>${cell(fr,false)}${window.__CG?'':cell(pr,true)}</div>`;}).join('');
   s.innerHTML=`<div class="shop"><div class="lstop">${coinBox()}<h1 class="hwtitle"><span>CIRCUIT PASS</span></h1><div class="lsr"><button class="ibtn img" data-nav="home" aria-label="back">${imgL('back')}</button></div></div>
    <div class="phead"><div><b>${t('season')} ${p.season}</b><span>${t('daysLeft',daysLeft)}</span></div><div class="pxp"><div class="bar"><i style="width:${tier>=PASS_T?100:(p.xp%PASS_XP)}%;background:#c58bff"></i></div><span>${t('tierN',tier,PASS_T)} · ${p.xp%PASS_XP}/${PASS_XP} XP</span></div>
-   ${p.premium?`<div class="pprem on">★ PREMIUM</div>`:`<button class="pprem" data-iap="pass">${t('unlockPrem')} · ${IAP.pass.price}${t('perMonth')}</button>`}</div><p class="subnote">${p.premium&&IS_APP?`<a href="#" id="submanage">${t('subManage')}</a> · `:''}${t('subNote')}</p>
-   <div class="pbenef"><b>★ ${t('premTrack')}</b><span>${t('passBen1')}</span><span>${t('passBen2')}</span><span>${t('passBen3')}</span><span>${t('passBen4')}</span></div>
+   ${window.__CG?'':p.premium?`<div class="pprem on">★ PREMIUM</div>`:`<button class="pprem" data-iap="pass">${t('unlockPrem')} · ${IAP.pass.price}${t('perMonth')}</button>`}</div>${window.__CG?'':`<p class="subnote">${p.premium&&IS_APP?`<a href="#" id="submanage">${t('subManage')}</a> · `:''}${t('subNote')}</p>
+   <div class="pbenef"><b>★ ${t('premTrack')}</b><span>${t('passBen1')}</span><span>${t('passBen2')}</span><span>${t('passBen3')}</span><span>${t('passBen4')}</span></div>`}
    <div class="simsg">${t('passHow')}</div>
-   <div class="pcols"><span></span><span>${t('freeTrack')}</span><span>★ ${t('premTrack')}</span></div><div class="plist">${rows}</div></div>`;
+   <div class="pcols ${window.__CG?'cg':''}"><span></span><span>${t('freeTrack')}</span>${window.__CG?'':`<span>★ ${t('premTrack')}</span>`}</div><div class="plist ${window.__CG?'cg':''}">${rows}</div></div>`;
   $$('[data-iap]',s).forEach(b=>b.onclick=()=>buyIAP('pass'));
   {const sm=$('#submanage',s);if(sm)sm.onclick=e=>{e.preventDefault();try{NAT.store&&NAT.store.manageSubscriptions();}catch(x){}};}
   $$('.pc',s).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,pr=b.dataset.p==='1';if(pr&&!p.premium){buyIAP('pass');return;}if(passTier()<=i){toast(t('passNeed'));return;}claimPass(i,pr);go('pass');});
@@ -3907,7 +3953,7 @@ function rLesson(s){
   }
   if(step==='done'){
     const all=learnedN()===LESSONS.length;const nx=LESSONS[idx+1];
-    s.innerHTML=head+`<div class="scroll"><div class="wrap lesson" style="text-align:center">
+    s.innerHTML=head+`<div class="scroll"><div class="wrap lesson ldone" style="text-align:center">
       <div class="bot m-cheer big" id="hbot" style="margin:24px auto 0"><div class="bub"></div><div class="bsv">${botSVG('cheer')}</div></div>
       <h2 style="color:var(--ok)">🎓 ${t('lessonDone',g)}</h2><p>${t('lessonDoneS')}</p>
       ${SCR.reward?`<div class="coinwin"><span>${COIN}<b>${t('coinsWon',SCR.reward)}</b></span></div>`:''}
