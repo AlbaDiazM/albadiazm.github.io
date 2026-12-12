@@ -1057,6 +1057,10 @@ body.boom::after{content:'';position:fixed;inset:0;background:radial-gradient(ci
 @media (orientation:landscape) and (min-width:700px){.wrap.lesson.ldone{display:block}}
 @media (orientation:landscape) and (max-height:620px){.wrap.lesson.ldone .bot.big{transform:scale(.7);margin:0 auto -20px!important}.wrap.lesson.ldone h2{margin:4px 0}}
 .shop .lstop>.lsr{order:-1}.shop .lstop>.lsr .ibtn[data-nav]{order:-1}
+@media (orientation:landscape) and (min-width:900px){.screen[data-scr="worlds"] .wrap{max-width:1100px}.screen[data-scr="worlds"] .worlds{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
+.coinwin b{white-space:nowrap}.coinwin span{flex-wrap:nowrap;min-width:0}.coinwin span i{white-space:nowrap}
+.coinwin{flex-wrap:wrap;row-gap:8px}.coinwin .btn.x2{margin-left:auto;white-space:nowrap}
+@media (max-width:440px){.coinwin .btn.x2{padding:8px 10px;font-size:12px}.coinwin b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -2097,8 +2101,12 @@ function go(name,params={}){if(name!=='game'&&typeof cgEv==='function')cgEv('gam
   SCR={name,...params};clearInterval(timerInt);closeModal();musicTrack(name==='game'?'game':'menu');
   const app=$('#app');
   const R={home:rHome,worlds:rWorlds,levels:rLevels,game:rGame,howto:rHowto,ach:rAch,settings:rSettings,random:rRandom,rank:rRank,duels:rDuels,academy:rAcademy,lesson:rLesson,shop:rShop,pass:rPass,create:rCreate,editor:rEditor,robot:rRobot,city:rCity}[name];
-  app.innerHTML='';const s=document.createElement('div');s.className='screen';app.appendChild(s);R(s);
+  app.innerHTML='';const s=document.createElement('div');s.className='screen';s.dataset.scr=name;app.appendChild(s);R(s);uiScale(s);
 }
+/* landscape on big screens: grow menus with the screen height so text is comfortable to read (game and home size themselves) */
+function uiScale(s){s=s||$('#app>.screen');if(!s)return;const n=s.dataset.scr;s.style.zoom='';if(['game','home','howto'].includes(n))return;
+  if(!(innerWidth>innerHeight&&innerWidth>=900))return;const z=Math.min(1.5,innerHeight/600,innerWidth/820);if(z>1.04)s.style.zoom=z.toFixed(3);}
+addEventListener('resize',()=>uiScale());
 function topbar(title,backTo,extra=''){
   return`<div class="topbar"><button class="ibtn img" data-nav="${backTo}" aria-label="back">${imgL('back')}</button><h1>${title}</h1>${extra||`<div class="pill" style="color:var(--gold)">${IC.star} ${totalStars()}</div>`}</div>`;
 }
@@ -2121,7 +2129,7 @@ const HI={
  mute:'<svg viewBox="0 0 64 64"><path d="M10 24h10l14-12v40L20 40H10z" fill="#8a9893" stroke="#06183a" stroke-width="3" stroke-linejoin="round"/><path d="M42 24l14 16M56 24L42 40" stroke="#ff7a8a" stroke-width="4.5" stroke-linecap="round"/></svg>',
 };
 const PULSE='<svg viewBox="0 0 120 30" class="pulse"><path d="M0 15H40l6-10 8 22 6-18 4 6H120" fill="none" stroke="#7dff6a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>';
-function fitPanel(sel){const w=$(sel);if(!w)return;const inner=w.firstElementChild;if(!inner)return;inner.style.zoom='';let z=1;for(let i=0;i<6&&w.scrollHeight>w.clientHeight+2&&z>.55;i++){z=Math.max(.55,z*Math.min(.97,w.clientHeight/w.scrollHeight));inner.style.zoom=z.toFixed(3);}}
+function fitPanel(sel){const w=$(sel);if(!w)return;const inner=w.firstElementChild;if(!inner)return;inner.style.zoom='';if(innerHeight>innerWidth)return;let z=1;for(let i=0;i<6&&w.scrollHeight>w.clientHeight+2&&z>.55;i++){z=Math.max(.55,z*Math.min(.97,w.clientHeight/w.scrollHeight));inner.style.zoom=z.toFixed(3);}}
 function fitHome(){const w=$('.hwrap');if(!w)return;w.style.zoom='';const land=innerWidth>innerHeight&&innerWidth>=700;
   // measure the content's natural height (grid rows) rather than the stretched box
   const kids=[...w.children].filter(e=>!e.classList.contains('hdeco'));const top=w.getBoundingClientRect().top;let bot=0;for(const k of kids)bot=Math.max(bot,k.getBoundingClientRect().bottom);const need=Math.max(w.scrollHeight>w.clientHeight+2?w.scrollHeight:0,bot-top+10),have=w.clientHeight;
