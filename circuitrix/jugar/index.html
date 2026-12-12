@@ -1227,7 +1227,7 @@ es:{
 },
 en:{
  tagline:'Route the signal. Light the beacons.',play:'PLAY',continueAt:'World {0} · Level {1}',allDone:'All done! Replay to improve',
- worlds:'Worlds',howto:'How to play',achievements:'Achievements',img_title:'LEVEL SELECTION',img_back:'BACK',img_hints:'HINTS',img_ach:'ACHIEVEMENTS',img_rank:'RANKING',img_swipe:'Swipe horizontally to explore more levels',img_lv_cur:'CURRENT LEVEL',img_bw0:'BASIC',img_bw1:'GATES',img_bw2:'CIRCUITS',img_bw3:'ADVANCED',img_bw4:'OVERDRIVE',img_bw5:'EXPERT',img_bw6:'UNIVERSAL',img_bw7:'CIRCUITS',img_bw8:'ADVANCED',img_bw9:'EXPERT',img_stars:'STARS',img_worlds:'WORLDS',settings:'Settings',random:'Random',stats:'Stats',
+ worlds:'Worlds',howto:'How to play',achievements:'Achievements',img_title:'LEVEL SELECTION',img_back:'BACK',img_hints:'HINTS',img_ach:'ACHIEVEMENTS',img_rank:'RANKING',img_swipe:'Swipe horizontally to explore more levels',img_lv_cur:'CURRENT LEVEL',img_bw0:'BASIC',img_bw1:'GATES',img_bw2:'CIRCUITS',img_bw3:'ADVANCED',img_bw4:'OVERDRIVE',img_bw5:'EXPERT',img_bw6:'UNIVERSAL',img_bw7:'REAL',img_bw8:'REPAIRS',img_bw9:'BOSSES',img_stars:'STARS',img_worlds:'WORLDS',settings:'Settings',random:'Random',stats:'Stats',
  worldsSub:'70 levels',howtoSub:'Rules & gates',achSub:'{0}/{1}',setSub:'Sound, language…',randSub:'Endless',statsSub:'Your progress',
  daily:'Daily challenge',dailySub:'A new circuit every day · streak {0}',dailyGo:'PLAY',dailyDone:'DONE',
  world:'World {0}',level:'Level {0}',levels:'Levels',
@@ -1770,7 +1770,7 @@ const imES=n=>P.set.lang==='es'&&!!ASX[n];
 function imTxt(n){const[w,h,y,fs,mw,col]=IMLBL[n],s=t('img_'+n),fit=s.length*fs*.66>mw?` textLength="${mw}" lengthAdjust="spacingAndGlyphs"`:'';return`<text x="${w/2}" y="${y}" font-size="${fs}" text-anchor="middle"${col?` style="fill:${col}"`:''}${fit}>${s}</text>`;}
 function imgL(n,cls){if(!imES(n))return`<img${cls?` class="${cls}"`:''} src="${AS(n)}" alt="">`;const[w,h]=IMLBL[n];return`<span class="imw${cls?' '+cls:''}"><img src="${ASX[n]}" alt=""><svg class="imlbl" viewBox="0 0 ${w} ${h}" aria-hidden="true">${imTxt(n)}</svg></span>`;}
 const BXL={"b_adv":[254,76,153,50,27.1,146,"#d58be0"],"b_basic":[220,80,146,50,35.7,100,"#a9d673"],"b_circuits":[305,78,188,52,28.6,167,"#7fe0dc"],"b_exp":[230,74,148,49,27.1,115,"#f0a24a"],"b_gates":[290,79,184,52,30.0,149,"#62a8ee"],"b_over":[508,152,317,94,54.3,294,"#7ee2fb"],"b_univ":[460,148,288,91,48.6,267,"#f58fd0"]};
-function badge(n,s,cls){const L=BXL[n];if(P.set.lang!=='es'||!L||!ASX[n+'_x'])return`<img${cls?` class="${cls}"`:''} src="${AS(n)}" alt="">`;const[w,h,cx,y,f0,mw,col]=L,fs=Math.min(f0,mw/(s.length*.64)),yy=(y-(f0-fs)*.36).toFixed(1),fit=s.length*fs*.66>mw?` textLength="${mw}" lengthAdjust="spacingAndGlyphs"`:'';return`<span class="imw${cls?' '+cls:''}"><img src="${ASX[n+'_x']}" alt=""><svg class="imlbl" viewBox="0 0 ${w} ${h}" aria-hidden="true"><text x="${cx}" y="${yy}" font-size="${fs.toFixed(1)}" text-anchor="middle" style="fill:${col}"${fit}>${s}</text></svg></span>`;}
+function badge(n,s,cls){const L=BXL[n];if(!L||!ASX[n+'_x'])return`<img${cls?` class="${cls}"`:''} src="${AS(n)}" alt="">`;const[w,h,cx,y,f0,mw,col]=L,fs=Math.min(f0,mw/(s.length*.64)),yy=(y-(f0-fs)*.36).toFixed(1),fit=s.length*fs*.66>mw?` textLength="${mw}" lengthAdjust="spacingAndGlyphs"`:'';return`<span class="imw${cls?' '+cls:''}"><img src="${ASX[n+'_x']}" alt=""><svg class="imlbl" viewBox="0 0 ${w} ${h}" aria-hidden="true"><text x="${cx}" y="${yy}" font-size="${fs.toFixed(1)}" text-anchor="middle" style="fill:${col}"${fit}>${s}</text></svg></span>`;}
 const GM={"AND": {"L": [0.228, 0.759], "R": [0.49], "w": 320, "h": 191}, "OR": {"L": [0.224, 0.773], "R": [0.498], "w": 320, "h": 214}, "NAND": {"L": [0.197, 0.763], "R": [0.492], "w": 320, "h": 190}, "NOR": {"L": [0.224, 0.761], "R": [0.494], "w": 320, "h": 176}, "XOR": {"L": [0.27, 0.735], "R": [0.489], "w": 320, "h": 187}, "XNOR": {"L": [0.267, 0.727], "R": [0.5], "w": 320, "h": 187}, "NOT": {"L": [0.472], "R": [0.472], "w": 320, "h": 198}, "BUF": {"L": [0.478], "R": [0.478], "w": 320, "h": 225}};
 const GW=92;
 function gH(ty){return GW*GM[ty].h/GM[ty].w;}
@@ -4442,7 +4442,13 @@ ecoBoot();
 go('home');
 if(CG){P.ageBand=P.ageBand||'adult';saveP();}
 ageGate(()=>{nativeInit();netInit();});
-if(CG){(async()=>{try{if(CGS()){await CGS().init();const D=CGS().data;if(D&&D.getItem){window.__CGD=D;const r=D.getItem(STORE);if(r){const np=merge(defP(),JSON.parse(r));if(np&&np.set){P=np;localStorage.setItem(STORE,r);applySettings();if(SCR&&SCR.name!=='game')go(SCR.name==='home'?'home':'home');}}else saveP();}}}catch(e){}cgEv('loadingStop');if(!Object.keys(P.lv||{}).length&&!location.hash)setTimeout(()=>{try{startLevel('0-0','world');}catch(e){}},300);})();}openHashLevel();addEventListener('hashchange',openHashLevel);openHashDuel();addEventListener('hashchange',openHashDuel);
+if(CG){(async()=>{try{if(CGS()){let ready=false;
+  const cgRestore=()=>{try{const D=CGS().data;if(D&&D.getItem){window.__CGD=D;const r=D.getItem(STORE);if(r){const np=merge(defP(),JSON.parse(r));if(np&&np.set){P=np;localStorage.setItem(STORE,r);applySettings();if(SCR&&SCR.name!=='game')go('home');}}else saveP();}}catch(e){}};
+  const ip=CGS().init().then(()=>{ready=true;});
+  /* CrazyGames measures load time until loadingStop: never wait more than 3 s for the SDK */
+  await Promise.race([ip,new Promise(r=>setTimeout(r,3000))]);
+  if(ready)cgRestore();else ip.then(()=>{cgRestore();cgEv('loadingStop');}).catch(()=>{});
+ }}catch(e){}cgEv('loadingStop');if(!Object.keys(P.lv||{}).length&&!location.hash)setTimeout(()=>{try{startLevel('0-0','world');}catch(e){}},300);})();}openHashLevel();addEventListener('hashchange',openHashLevel);openHashDuel();addEventListener('hashchange',openHashDuel);
 setTimeout(()=>{if(SCR.name!=='home')return;const lg=()=>{if(!loginState().claimedToday&&E().sessions>1)loginModal();};if(E().backGift)backModal(lg);else lg();},700);
 window.CHISPA={RC,nickModal,myNick,KID,doHint,zoomAt,ZM,COACH,gateSheet,learnLevel,nickBad,playerMenu,openAnyCode,NET,netInit,openDuelCode,duels,newDuel,duelCode,botSay,BOT,rCity,getLevel,solve,evalCase,outputsOk,G:()=>G,P:()=>P,startLevel,doPlace,go,TABLE,levelCfg,startRun,R:()=>RUSH,evInfo,startEvent,wConnect,evNext};
 </script>
