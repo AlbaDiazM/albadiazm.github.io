@@ -1751,7 +1751,7 @@ const I18N = (() => {
     'The Ember Toad': 'El Sapo de Brasas', 'The Portal Keeper': 'El Guardián de los Portales', 'The Night Golem': 'El Gólem Nocturno',
     'The Fork Serpent': 'La Serpiente Bífida', 'The Frost Crust': 'La Costra Helada', 'The Cave Wyrm': 'El Gusano de las Cuevas',
     'The Stone Wheel': 'La Rueda de Piedra', 'The Magma Queen': 'La Reina del Magma',
-    'BOSS': 'JEFE', 'Fight!': '¡A luchar!', 'Beat it the first time:': 'Si lo vences la primera vez:', '+150 coins': '+150 monedas',
+    'BOSS': 'JEFE', 'BOSS\u2060': 'JEFA', 'Fight!': '¡A luchar!', 'Beat it the first time:': 'Si lo vences la primera vez:', '+150 coins': '+150 monedas',
     '1 of every booster': '1 de cada potenciador', 'The guardian of': 'El guardián de', 'The guardian of⁠': 'La guardiana de', 'Beat it the first time:⁠': 'Si la vences la primera vez:',
     'blocks the way with a bigger board, more gaps and more traps.': 'te corta el paso con un tablero más grande, más huecos y más trampas.',
     // partida
@@ -1911,7 +1911,7 @@ const I18N = (() => {
     [/^Level (\d+)\/10( · Premium)?$/, (m, n, p) => `Nivel ${n}/10${p || ''}`],
     [/^Level (\d+)$/, (m, n) => `Nivel ${n}`],
     [/^(.+) · (\d+)–(\d+)$/, (m, w, a, b) => `${tr(w)} · ${a}–${b}`],
-    [/^BOSS · (.+)$/, (m, b) => `JEFE · ${tr(b)}`],
+    [/^BOSS(\u2060?) · (.+)$/, (m, f, b) => `${f?'JEFA':'JEFE'} · ${tr(b)}`],
     [/^Moves (\d+) · best (\d+)$/, (m, a, b) => `Movimientos ${a} · mejor ${b}`],
     [/^(\d+) moves? · best (\d+)( · do it in (\d+) for 3 stars)?$/, (m, a, b, c, d) => `${a} ${pl(a, 'movimiento', 'movimientos')} · mejor ${b}${c ? ` · hazlo en ${d} para 3 estrellas` : ''}`],
     [/^(.+) ×(\d+)$/, (m, a, n) => `${tr(a)} ×${n}`],
@@ -3418,14 +3418,14 @@ function startLevel(kind,idx){ pplReset();
 const BOSSFEM=[3,4,6,7]; /* jefas: Serpiente Bífida, Costra Helada, Rueda de Piedra y Reina del Magma */
 const BOSSHOW=Array(8).fill('You have 3 hearts. Every useless move costs you one. Win with 3 for the gold cup, 2 for silver, 1 for bronze.');
 function bossIntro(){ const first=!S.stars[G.idx];
-  modal(`<div class="bossintro">${BOSSART[L.world]?`<img class="bossimg" src="${BOSSART[L.world].idle}" alt="">`:''}<div class="bosscrest">BOSS</div><h3>${L.bossName}</h3><p>The guardian of${BOSSFEM.includes(L.world)?'⁠':''} <b>${WORLDS[L.world].name}</b> blocks the way with a bigger board, more gaps and more traps.</p><p class="bossquirk">${BOSSHOW[L.world]||''}</p>
+  modal(`<div class="bossintro">${BOSSART[L.world]?`<img class="bossimg" src="${BOSSART[L.world].idle}" alt="">`:''}<div class="bosscrest">BOSS${BOSSFEM.includes(L.world)?'\u2060':''}</div><h3>${L.bossName}</h3><p>The guardian of${BOSSFEM.includes(L.world)?'⁠':''} <b>${WORLDS[L.world].name}</b> blocks the way with a bigger board, more gaps and more traps.</p><p class="bossquirk">${BOSSHOW[L.world]||''}</p>
     ${first?`<p class="bossrw">Beat it the first time:${BOSSFEM.includes(L.world)?'\u2060':''} <b>+150 coins</b> and <b>1 of every booster</b>.</p>`:''}</div>`,[{label:'Fight!',cls:'gold',fn:()=>{ sfxFight(); vibe([20,30,40]); }}]);
   track('boss_start',{level:G.idx+1,world:L.world+1}); }
 function renderPack(){
   const lc0=L.canal?['B']:[...new Set(cells.filter(c=>c.source).map(c=>c.source))], lc=cells.some(c=>c.heli)?lc0.filter(k=>PEOPLE[k]):lc0; /* en el nivel del helicóptero el letrero enseña solo los colores de la gente */
   $('gPack').style.display='';
   $('gPack').innerHTML=`<div class="gl-drops${lc.length>2?' many':''}">${lc.map(c=>`<i class="drop" title="${COLNAME[c]} lava" style="background:radial-gradient(circle at 35% 35%,#fff6c8,${COL[c]} 55%);color:${COL[c]}"></i>`).join('')}</div>
-    <div class="gl-txt">${L.boss?`<em class="gboss">BOSS · ${L.bossName}</em>`:''}<b>${L.canal?'Fill every lava fountain without spilling any lava':L.cells.some(c=>c.pool)?'Fill the pool with balls of all three colours':goalText(L,lc)}</b><small id="gMoves2"></small></div>`;
+    <div class="gl-txt">${L.boss?`<em class="gboss">BOSS${BOSSFEM.includes(L.world)?'\u2060':''} · ${L.bossName}</em>`:''}<b>${L.canal?'Fill every lava fountain without spilling any lava':L.cells.some(c=>c.pool)?'Fill the pool with balls of all three colours':goalText(L,lc)}</b><small id="gMoves2"></small></div>`;
   { /* el texto del letrero nunca se corta con puntos suspensivos: si no cabe en sus dos líneas, se encoge la letra (se repite porque la traducción llega un instante después) */
     const fit=()=>{ const b=$('gPack').querySelector('.gl-txt b'); if(!b) return; b.style.fontSize=''; let f=parseFloat(getComputedStyle(b).fontSize); while(b.scrollHeight>b.clientHeight+1&&f>10){ f-=.5; b.style.fontSize=f+'px'; }
       const g=$('gPack').querySelector('.gl-txt .gboss'); if(g){ g.style.fontSize=''; let f2=parseFloat(getComputedStyle(g).fontSize); while(g.scrollWidth>g.clientWidth+1&&f2>8){ f2-=.5; g.style.fontSize=f2+'px'; } } /* el nombre del jefe tampoco se corta */ };
@@ -4301,7 +4301,7 @@ function rMap(){
   for(let k=0;k<n;k++){ const i=first+k, [x,y,sw]=m.stones[k], s=S.stars[i]||0, lock=!S.dev&&i>u, cur=i===u, boss=i%20===19, hard=!boss&&i%20%5===4; st+=s;
     nodes+=`<button class="stone${lock?' lock':''}${cur?' cur':''}${boss?' boss':''}" data-i="${i}" style="left:${px(x)};top:${py(y)};width:${px(sw)};--w:${sw/IW*100}cqw">
       ${lock?`<img class="sov" src="${KIT.stone_lock}" alt="">`:cur?`<img class="sov glow" src="${KIT.stone_glow}" alt="">`:''}${lock?'':`<b>${i+1}</b><span class="ss">${[0,1,2].map(q=>`<i class="${q<s?'on':''}">★</i>`).join('')}</span>`}
-      ${hard&&!lock?'<em>hard</em>':''}${boss?'<em class="bossb">BOSS</em>':''}${boss&&mapCup(i)?`<span class="mcup">${cupSvg(mapCup(i))}</span>`:''}</button>`; }
+      ${hard&&!lock?'<em>hard</em>':''}${boss?`<em class="bossb">BOSS${BOSSFEM.includes(Math.floor(i/20))?'\u2060':''}</em>`:''}${boss&&mapCup(i)?`<span class="mcup">${cupSvg(mapCup(i))}</span>`:''}</button>`; }
   const dots=[...Array(PAGES).keys()].map(i=>`<i class="${i===mapPage?'on':''}" data-p="${i}"></i>`).join('');
   $('scr-map').innerHTML=`<div class="mapw"><i data-bg="mapblur"></i>
    <div class="mapbox"><i data-bg="mapimg"></i>
@@ -5187,5 +5187,15 @@ function bossDefeat(){ if(!BS) return; clearTimeout(BS.pend); bossPose('dead'); 
   let wasLand=null; addEventListener('resize',()=>{ const l=document.body.classList.contains('land'); if(l!==wasLand){ wasLand=l; if(current==='map') rMap(); } });
 })();
 </script>
-</body>
+<script>/* ===== Web: sin compras con dinero real (revisión 12-dic) ===== */
+(()=>{ if(window.LavaNative||window.PORTAL) return;
+  window.buy=function(){}; window.offers=function(){}; window.offerNoAds=function(){};
+  const _shop=rShop; window.rShop=function(){ _shop(); const r=$('scr-shop'); if(!r) return;
+    r.querySelectorAll('[data-p]').forEach(b=>{ const it=b.closest('.item'); if(it) it.remove(); });
+    r.querySelectorAll('.card').forEach(c=>{ if(!c.querySelector('.item')) c.remove(); });
+    r.querySelectorAll('.sub').forEach(e=>{ if(/simulad|simulated/i.test(e.textContent)) e.remove(); }); };
+  const _pass=rPass; window.rPass=function(){ _pass(); const b=$('buyPass'); if(b) b.remove(); };
+})();
+</script>
+<style>/* apaisado bajo (móvil girado) */@media (max-height:460px){body.land .phead{width:min(34%,250px)!important;margin:0 auto 2px!important}body.land .bossimg{display:none!important}body.land .bosscrest{font-size:20px!important;margin-bottom:.2em}body.land .bossintro p{font-size:.78em!important;line-height:1.18!important;margin:3px 0!important}}</style></body>
 </html>
