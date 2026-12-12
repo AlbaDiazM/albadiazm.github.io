@@ -539,6 +539,8 @@ body::before{content:'';position:fixed;inset:-40px;background:radial-gradient(ci
 .bossintro{text-align:center}
 .bossquirk{color:#ffcf4a;font-weight:600}
 .bossimg{display:block;width:58%;max-height:30vh;object-fit:contain;margin:-6px auto 2px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));animation:bossBreath 2.4s ease-in-out infinite}
+@media (max-height:720px){.bossimg{max-height:19vh;margin:-10px auto 0}.bossintro h3{margin:4px 0}.bossintro p{margin:5px 0;font-size:.93em;line-height:1.3}.bossintro .bossrw{padding:6px 8px}#modal #mcard:has(.bossintro){padding-top:12px;padding-bottom:12px}}
+@media (max-height:600px){.bossimg{max-height:12vh}.bossintro p{font-size:.84em;line-height:1.22;margin:4px 0}}
 @keyframes bossBreath{50%{transform:scale(1.03) translateY(-3px)}}
 .bosscrest{display:inline-block;font-family:'Lilita One','Fredoka',sans-serif;font-size:min(7cqw,34px);color:#fff;padding:.3em 1em;border-radius:14px;background:linear-gradient(#ff7a3a,#c8201a);box-shadow:0 4px 0 #6a0e0a,0 0 24px rgba(255,90,30,.7);animation:vpop .5s backwards;margin-bottom:.4em}
 .bossrw{background:rgba(255,200,80,.15);border-radius:10px;padding:.5em}
@@ -1750,7 +1752,7 @@ const I18N = (() => {
     'The Fork Serpent': 'La Serpiente Bífida', 'The Frost Crust': 'La Costra Helada', 'The Cave Wyrm': 'El Gusano de las Cuevas',
     'The Stone Wheel': 'La Rueda de Piedra', 'The Magma Queen': 'La Reina del Magma',
     'BOSS': 'JEFE', 'Fight!': '¡A luchar!', 'Beat it the first time:': 'Si lo vences la primera vez:', '+150 coins': '+150 monedas',
-    '1 of every booster': '1 de cada potenciador', 'The guardian of': 'El guardián de',
+    '1 of every booster': '1 de cada potenciador', 'The guardian of': 'El guardián de', 'The guardian of⁠': 'La guardiana de', 'Beat it the first time:⁠': 'Si la vences la primera vez:',
     'blocks the way with a bigger board, more gaps and more traps.': 'te corta el paso con un tablero más grande, más huecos y más trampas.',
     // partida
     'Daily Puzzle': 'Puzle diario', 'Guide the lava from the volcano to its exit': 'Lleva la lava del volcán hasta su salida',
@@ -3397,7 +3399,7 @@ function startLevel(kind,idx){ pplReset();
   history=[];moves=0;helpN=0;handUntil=0;idleT=now();selected=-1;
   if(kind==='main'&&S.cur&&S.cur.idx===idx&&S.cur.n===cells.length&&!L.boss){ /* los jefes no se reanudan a medias: siempre empiezan de cero y con los 3 corazones */ try{ cells=JSON.parse(JSON.stringify(S.cur.cells)); history=S.cur.history||[]; moves=S.cur.moves||0; }catch(e){ cells=L.cells.map(c=>({...c})); history=[]; moves=0; } }drag=null;hover=-1;wonAt=0;winDone=false;particles=[];smoke=[];rotDrag=null;hint=null;flowUntil=0;checkUntil=0;mode=null;
   times=new Map(); GH.clear(); rumble(true); maxH=Math.max(...cells.map(c=>c.h),4); theta=thetaTarget=0;
-  PAL=PAL_DAY; document.body.classList.remove('night'); // la Noche Volcánica conserva el nombre pero ya no oscurece la pantalla track('level_start',lvParams());
+  PAL=PAL_DAY; document.body.classList.remove('night'); /* la Noche Volcánica conserva el nombre pero ya no oscurece la pantalla */ track('level_start',lvParams());
   $('gSub').textContent = kind==='daily' ? 'Daily Puzzle' : `Level ${idx+1} · ${WORLDS[L.world].name}`;
   wpUpdate();
   const lc=[...new Set(cells.filter(c=>c.source).map(c=>c.source))];
@@ -3413,10 +3415,11 @@ function startLevel(kind,idx){ pplReset();
   else if(L.tip) setTimeout(()=>{ if(G&&G.L===L) bubble(L.tip,9); },500);
   else if(L.hard) setTimeout(()=>{ if(G&&G.L===L) bubble('Hard level: extra coins if you win.',4); },500);
 }
+const BOSSFEM=[3,4,6,7]; /* jefas: Serpiente Bífida, Costra Helada, Rueda de Piedra y Reina del Magma */
 const BOSSHOW=Array(8).fill('You have 3 hearts. Every useless move costs you one. Win with 3 for the gold cup, 2 for silver, 1 for bronze.');
 function bossIntro(){ const first=!S.stars[G.idx];
-  modal(`<div class="bossintro">${BOSSART[L.world]?`<img class="bossimg" src="${BOSSART[L.world].idle}" alt="">`:''}<div class="bosscrest">BOSS</div><h3>${L.bossName}</h3><p>The guardian of <b>${WORLDS[L.world].name}</b> blocks the way with a bigger board, more gaps and more traps.</p><p class="bossquirk">${BOSSHOW[L.world]||''}</p>
-    ${first?`<p class="bossrw">Beat it the first time: <b>+150 coins</b> and <b>1 of every booster</b>.</p>`:''}</div>`,[{label:'Fight!',cls:'gold',fn:()=>{ sfxFight(); vibe([20,30,40]); }}]);
+  modal(`<div class="bossintro">${BOSSART[L.world]?`<img class="bossimg" src="${BOSSART[L.world].idle}" alt="">`:''}<div class="bosscrest">BOSS</div><h3>${L.bossName}</h3><p>The guardian of${BOSSFEM.includes(L.world)?'⁠':''} <b>${WORLDS[L.world].name}</b> blocks the way with a bigger board, more gaps and more traps.</p><p class="bossquirk">${BOSSHOW[L.world]||''}</p>
+    ${first?`<p class="bossrw">Beat it the first time:${BOSSFEM.includes(L.world)?'\u2060':''} <b>+150 coins</b> and <b>1 of every booster</b>.</p>`:''}</div>`,[{label:'Fight!',cls:'gold',fn:()=>{ sfxFight(); vibe([20,30,40]); }}]);
   track('boss_start',{level:G.idx+1,world:L.world+1}); }
 function renderPack(){
   const lc0=L.canal?['B']:[...new Set(cells.filter(c=>c.source).map(c=>c.source))], lc=cells.some(c=>c.heli)?lc0.filter(k=>PEOPLE[k]):lc0; /* en el nivel del helicóptero el letrero enseña solo los colores de la gente */
@@ -4185,7 +4188,7 @@ function drawGarden(t){
       const bob=id==='linterna'?Math.sin(t*2)*h*.015:0; c.drawImage(im,x,y+bob,w,h); }
     else { c.save(); c.globalAlpha=.28; c.filter='grayscale(1) brightness(.35)'; c.drawImage(im,x,y,w,h); c.restore(); }
   }
-  if(!DECOS.some(d=>owned(d.id))){ c.fillStyle='rgba(255,240,225,.9)'; c.font='500 15px Fredoka, sans-serif'; c.textAlign='center'; c.fillText(tr('The village is in ruins: build the first campfire'),gw/2,gh*.08); }
+  if(!DECOS.some(d=>owned(d.id))){ c.fillStyle='rgba(255,240,225,.9)'; c.font='500 15px Fredoka, sans-serif'; c.textAlign='center'; { const tx0=tr('The village is in ruins: build the first campfire'); if(c.measureText(tx0).width<=gw*.92) c.fillText(tx0,gw/2,gh*.08); else { const k=tx0.indexOf(':'), a=k>0?tx0.slice(0,k+1):tx0, b=k>0?tx0.slice(k+1).trim():''; c.fillText(a,gw/2,gh*.08-9); c.fillText(b.charAt(0).toUpperCase()+b.slice(1),gw/2,gh*.08+11); } } }
 }
 function drawGardenOld(t){
   if(!gctx) return; const c=gctx; c.clearRect(0,0,gw,gh);
