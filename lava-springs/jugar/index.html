@@ -1918,6 +1918,7 @@ const I18N = (() => {
     [/^(.+) \+(\d+)$/, (m, a, n) => `${tr(a)} +${n}`],
     [/^(.+): −(\d+) coins$/, (m, a, n) => `${tr(a)}: −${n} monedas`],
     [/^(.+) costs (\d+) coins and you have ([\d.,]+)\.$/, (m, a, n, h) => `${tr(a)} cuesta ${n} monedas y tienes ${h}.`],
+    [/^(.+ defeated! \+150 coins and 1 of every booster\.) (🔥.+)$/, (m, a, r) => `${tr(a)} ${tr(r)}`],
     [/^(.+) defeated! \+150 coins and 1 of every booster\.$/, (m, b) => `¡Has vencido ${tr(b).replace(/^El /,'al ').replace(/^La /,'a la ')}! +150 monedas y 1 de cada potenciador.`],
     [/^Streak: (\d+) days?\.$/, (m, n) => `Racha: ${n} ${pl(n, 'día', 'días')}.`],
     [/^Done · streak (\d+) days?$/, (m, n) => `Hecho · racha de ${n} ${pl(n, 'día', 'días')}`],
@@ -5197,5 +5198,5 @@ function bossDefeat(){ if(!BS) return; clearTimeout(BS.pend); bossPose('dead'); 
   const _pass=rPass; window.rPass=function(){ _pass(); const b=$('buyPass'); if(b) b.remove(); };
 })();
 </script>
-<style>/* apaisado bajo (móvil girado) */@media (max-height:460px){body.land .phead{width:min(34%,250px)!important;margin:0 auto 2px!important}body.land .bossimg{display:none!important}body.land .bosscrest{font-size:20px!important;margin-bottom:.2em}body.land .bossintro p{font-size:.78em!important;line-height:1.18!important;margin:3px 0!important}}</style></body>
+<style>/* apaisado bajo (móvil girado) */@media (max-height:460px){body.land .phead{width:min(34%,250px)!important;margin:0 auto 2px!important}body.land .bossimg{display:none!important}body.land .bosscrest{font-size:20px!important;margin-bottom:.2em}body.land .bossintro p{font-size:.78em!important;line-height:1.18!important;margin:3px 0!important}}</style><style>/* victoria en apaisado bajo */@media (max-height:460px){body.land .vmascot{display:none!important}body.land .vcup .cupsvg{width:auto!important;height:13vh!important}body.land .vcup{margin-top:0!important}body.land .vstars{zoom:.62}body.land .vbossdead{max-height:14vh!important}body.land .vtitle{zoom:.8}body.land .vbtns{zoom:.85}}</style></body>
 </html>
