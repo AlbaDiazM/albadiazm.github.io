@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuitrix: Logic Gate Puzzle · TrendMob Games</title>
+<meta name="description" content="Logic puzzle game: drag logic gates (AND, OR, NOT, XOR, NAND…) and light the beacons. 100 levels in 10 worlds, a daily puzzle, a logic academy and endless modes. Free on Android and in your browser.">
+<meta property="og:title" content="Circuitrix: Logic Gate Puzzle">
+<meta property="og:description" content="100 logic gate puzzles, a daily challenge and a 1-minute academy for every gate. Free on Android and in your browser.">
+<meta property="og:image" content="https://albadiazmartin.com/circuitrix/img/hero.webp">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://albadiazmartin.com/circuitrix/">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Circuitrix","description":"Logic gate puzzle game with 100 levels in 10 worlds, a daily challenge and a logic academy.","genre":["Puzzle","Educational"],"gamePlatform":["Android","Web browser"],"publisher":{"@type":"Organization","name":"TrendMob Games"},"url":"https://albadiazmartin.com/circuitrix/","image":"https://albadiazmartin.com/circuitrix/img/hero.webp","inLanguage":["en","es","pt","fr","de","it","tr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<style>
+  :root{--bg:#04120d;--card:#0b2219;--line:#1b4a39;--ink:#eafff6;--muted:#9fc7b8;--g:#8cff5a;--c:#38e1ff;--p:#ff5ad1}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--c)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:5;background:rgba(4,18,13,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+  header img{width:36px;height:36px;border-radius:9px}
+  header b{font-size:1.05rem}
+  header nav{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;padding:6px 0}
+  header nav button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:3px 9px;font:inherit;font-size:.8rem;cursor:pointer}
+  header nav button.on{background:var(--g);border-color:var(--g);color:#06210f;font-weight:700}
+  .hero{padding:44px 0 28px;background:radial-gradient(ellipse at 70% 0%,#0f5a44 0,transparent 60%),radial-gradient(ellipse at 10% 100%,#2a0f3a 0,transparent 55%)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+  .hero h1{margin:0 0 10px;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.08;color:#d6ffc0}
+  .lead{font-size:1.12rem;margin:0 0 22px;max-width:30em}
+  .art{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(56,225,255,.18)}
+  .art img{width:100%;height:auto;display:block}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 18px;font-size:1rem}
+  .btn.web{background:linear-gradient(180deg,#b6ff8c,var(--g));color:#06210f}
+  .btn.play{border:1px solid var(--c);color:var(--c)}
+  .btn svg{width:20px;height:20px}
+  .soon{font-size:.85rem;color:var(--muted);width:100%}
+  section{padding:46px 0}
+  section h2{font-size:1.6rem;margin:0 0 18px;color:#bfffa0}
+  .video{aspect-ratio:16/9;width:100%;border:0;border-radius:16px;background:#000;display:block}
+  .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+  .shots img{flex:none;width:min(62vw,240px);height:auto;border-radius:16px;border:1px solid var(--line);scroll-snap-align:start;background:var(--card)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .card .ic{font-size:1.6rem;line-height:1}
+  .card h3{margin:8px 0 6px;font-size:1.05rem;color:var(--c)}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .how ol{margin:0;padding-left:1.2em}
+  .how li{margin:6px 0}
+  .gates{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .gates span{border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-weight:700;font-size:.85rem;color:var(--g);background:var(--card)}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+  footer a{color:var(--muted)}
+  @media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="img/icon.png" alt=""><b>Circuitrix</b><nav id="langs"></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1 data-t="h1">Drag the gates.<br>Light the beacons.</h1>
+    <p class="lead" data-t="lead">A logic puzzle game with AND, OR, NOT, XOR, NAND and more. Drop the right gate into each slot so every beacon gets the value it needs. 100 levels in 10 worlds.</p>
+    <div class="cta">
+      <a class="btn web" href="/circuitrix/jugar/"><span data-t="web">Play free in your browser</span></a>
+      <a class="btn play" href="https://play.google.com/store/apps/details?id=com.trendmobgames.circuitrix" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19l10.2-9.5zm11.6 8.2 2.8-2.6L6.3 1.4zm0 2.6L6.3 22.6l12.1-6.7zm4.4-2.4-2.4-1.3-3 2.4 3 2.4 2.4-1.3c.9-.5.9-1.7 0-2.2z"/></svg>Google Play</a>
+      <span class="soon" data-t="soon">Coming soon to Google Play.</span>
+    </div>
+  </div>
+  <div class="art"><img src="img/hero.webp" width="1024" height="500" alt="Circuitrix: logic gates lighting a bulb"></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2 data-t="watch">Watch it</h2>
+  <iframe class="video" id="vid" title="Circuitrix" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2 data-t="shots">Screenshots</h2>
+  <div class="shots" id="shots"></div>
+</div></section>
+
+<section class="how" style="padding-top:0"><div class="wrap">
+  <h2 data-t="how">How to play</h2>
+  <ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol>
+  <div class="gates"><span>AND</span><span>OR</span><span>NOT</span><span>BUF</span><span>NAND</span><span>NOR</span><span>XOR</span><span>XNOR</span></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2 data-t="inside">What's inside</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">⚡</div><h3 data-t="c1t"></h3><p data-t="c1"></p></div>
+    <div class="card"><div class="ic">🔥</div><h3 data-t="c2t"></h3><p data-t="c2"></p></div>
+    <div class="card"><div class="ic">🎓</div><h3 data-t="c3t"></h3><p data-t="c3"></p></div>
+    <div class="card"><div class="ic">♾️</div><h3 data-t="c4t"></h3><p data-t="c4"></p></div>
+    <div class="card"><div class="ic">👑</div><h3 data-t="c5t"></h3><p data-t="c5"></p></div>
+    <div class="card"><div class="ic">🤖</div><h3 data-t="c6t"></h3><p data-t="c6"></p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 TrendMob Games</span>
+  <a href="mailto:trendmobgames@gmail.com">trendmobgames@gmail.com</a>
+  <a href="/circuitrix/privacy/" data-t="priv">Privacy policy</a>
+</div></footer>
+
+<script>
+const VIDEO={es:'ilIsbaVwhLs',en:'I1rbS_JsxEY'};
+const NAMES={en:'EN',es:'ES',pt:'PT',fr:'FR',de:'DE',it:'IT',tr:'TR'};
+const T={
+en:{h1:'Drag the gates.<br>Light the beacons.',lead:'A logic puzzle game with AND, OR, NOT, XOR, NAND and more. Drop the right gate into each slot so every beacon gets the value it needs. 100 levels in 10 worlds.',web:'Play free in your browser',soon:'Coming soon to Google Play.',watch:'Watch it',shots:'Screenshots',how:'How to play',
+ s1:'Each beacon shows the value it needs: 1 (on) or 0 (off).',s2:'Drag a logic gate from the tray into each empty slot and follow the signal.',s3:'When every beacon matches its goal, the circuit is solved. Use few moves and no hints for 3 stars.',
+ inside:"What's inside",c1t:'100 levels in 10 worlds',c1:'One new idea at a time: inverters, XOR, several beacons, huge circuits, NAND-only wiring, real devices and broken circuits to repair.',
+ c2t:'A new puzzle every day',c2:'Daily challenge with streaks and a worldwide ranking, plus three daily missions.',c3t:'Logic Academy',c3:'Learn each gate in one minute: an interactive truth table, a quick quiz and easy practice circuits.',
+ c4t:'Endless modes',c4:'Lab floors, Time Attack, Bomb Squad, weekend events, duels with friends and a level editor.',c5t:'Bosses with special rules',c5:'Hidden signals, limited moves and no hints in the final world.',c6t:'Bolt and Voltara',c6:'Dress your robot buddy and bring the light back to every district of the city. Free, in 7 languages.',priv:'Privacy policy'},
+es:{h1:'Arrastra las puertas.<br>Enciende los faros.',lead:'Un juego de puzles de lógica con AND, OR, NOT, XOR, NAND y más. Coloca la puerta correcta en cada hueco para que cada faro reciba el valor que necesita. 100 niveles en 10 mundos.',web:'Jugar gratis en el navegador',soon:'Muy pronto en Google Play.',watch:'Míralo',shots:'Capturas',how:'Cómo se juega',
+ s1:'Cada faro muestra el valor que necesita: 1 (encendido) o 0 (apagado).',s2:'Arrastra una puerta lógica de la bandeja a cada hueco vacío y sigue la señal.',s3:'Cuando todos los faros coinciden con su objetivo, el circuito está resuelto. Con pocos movimientos y sin pistas consigues 3 estrellas.',
+ inside:'Qué tiene',c1t:'100 niveles en 10 mundos',c1:'Una idea nueva cada vez: inversores, XOR, varios faros, circuitos enormes, cableado solo con NAND, aparatos de verdad y circuitos averiados que reparar.',
+ c2t:'Un puzle nuevo cada día',c2:'Reto diario con racha y ranking mundial, y tres misiones cada día.',c3t:'Academia de lógica',c3:'Aprende cada puerta en un minuto: tabla de verdad interactiva, un test rápido y circuitos de práctica muy fáciles.',
+ c4t:'Modos infinitos',c4:'Plantas del Laboratorio, Contrarreloj, Antibombas, eventos de fin de semana, duelos con amigos y un editor de niveles.',c5t:'Jefes con reglas especiales',c5:'Señales ocultas, movimientos contados y sin pistas en el mundo final.',c6t:'Bolt y Voltara',c6:'Viste a tu robot y devuelve la luz a cada barrio de la ciudad. Gratis y en 7 idiomas.',priv:'Política de privacidad'},
+pt:{h1:'Arraste as portas.<br>Acenda os faróis.',lead:'Um jogo de puzzle de lógica com AND, OR, NOT, XOR, NAND e mais. Coloque a porta certa em cada espaço para que cada farol receba o valor de que precisa. 100 níveis em 10 mundos.',web:'Jogar grátis no navegador',soon:'Em breve no Google Play.',watch:'Assista',shots:'Imagens',how:'Como jogar',
+ s1:'Cada farol mostra o valor de que precisa: 1 (aceso) ou 0 (apagado).',s2:'Arraste uma porta lógica da bandeja para cada espaço vazio e siga o sinal.',s3:'Quando todos os faróis batem com o objetivo, o circuito está resolvido. Com poucos movimentos e sem dicas você ganha 3 estrelas.',
+ inside:'O que tem',c1t:'100 níveis em 10 mundos',c1:'Uma ideia nova de cada vez: inversores, XOR, vários faróis, circuitos enormes, ligações só com NAND, aparelhos de verdade e circuitos quebrados para consertar.',
+ c2t:'Um puzzle novo todo dia',c2:'Desafio diário com sequência e ranking mundial, e três missões por dia.',c3t:'Academia de lógica',c3:'Aprenda cada porta em um minuto: tabela verdade interativa, um teste rápido e circuitos de prática bem fáceis.',
+ c4t:'Modos sem fim',c4:'Andares do Laboratório, Contra o relógio, Antibombas, eventos de fim de semana, duelos com amigos e um editor de níveis.',c5t:'Chefões com regras especiais',c5:'Sinais ocultos, movimentos contados e sem dicas no mundo final.',c6t:'Bolt e Voltara',c6:'Vista seu robô e devolva a luz a cada bairro da cidade. Grátis e em 7 idiomas.',priv:'Política de privacidade'},
+fr:{h1:'Place les portes.<br>Allume les phares.',lead:'Un jeu de puzzle logique avec AND, OR, NOT, XOR, NAND et plus. Mets la bonne porte dans chaque emplacement pour que chaque phare reçoive la valeur voulue. 100 niveaux dans 10 mondes.',web:'Jouer gratuitement dans le navigateur',soon:'Bientôt sur Google Play.',watch:'La vidéo',shots:'Captures',how:'Comment jouer',
+ s1:'Chaque phare affiche la valeur voulue : 1 (allumé) ou 0 (éteint).',s2:'Fais glisser une porte logique dans chaque emplacement vide et suis le signal.',s3:'Quand chaque phare atteint son objectif, le circuit est résolu. Peu de coups et aucun indice : 3 étoiles.',
+ inside:'Au programme',c1t:'100 niveaux dans 10 mondes',c1:'Une idée nouvelle à chaque fois : inverseurs, XOR, plusieurs phares, circuits géants, câblage en NAND, vrais appareils et circuits en panne à réparer.',
+ c2t:'Un nouveau puzzle chaque jour',c2:'Défi du jour avec séries et classement mondial, plus trois missions par jour.',c3t:'Académie de logique',c3:"Apprends chaque porte en une minute : table de vérité interactive, quiz rapide et circuits d'entraînement très simples.",
+ c4t:'Modes sans fin',c4:'Étages du Labo, Contre la montre, Démineur, événements du week-end, duels entre amis et éditeur de niveaux.',c5t:'Des boss aux règles spéciales',c5:'Signaux cachés, coups comptés et aucun indice dans le monde final.',c6t:'Bolt et Voltara',c6:'Habille ton robot et rallume chaque quartier de la ville. Gratuit, en 7 langues.',priv:'Politique de confidentialité'},
+de:{h1:'Gatter ziehen.<br>Leuchten einschalten.',lead:'Ein Logik-Rätselspiel mit AND, OR, NOT, XOR, NAND und mehr. Setze das richtige Gatter auf jeden Platz, damit jede Leuchte ihren Zielwert bekommt. 100 Level in 10 Welten.',web:'Kostenlos im Browser spielen',soon:'Bald bei Google Play.',watch:'Video',shots:'Screenshots',how:'So wird gespielt',
+ s1:'Jede Leuchte zeigt den Wert, den sie braucht: 1 (an) oder 0 (aus).',s2:'Ziehe ein Logikgatter aus der Ablage auf jeden leeren Platz und verfolge das Signal.',s3:'Wenn jede Leuchte ihr Ziel erreicht, ist die Schaltung gelöst. Wenige Züge und keine Tipps bringen 3 Sterne.',
+ inside:'Was drin ist',c1t:'100 Level in 10 Welten',c1:'Immer eine neue Idee: Inverter, XOR, mehrere Leuchten, riesige Schaltungen, nur NAND, echte Geräte und defekte Schaltungen zum Reparieren.',
+ c2t:'Jeden Tag ein neues Rätsel',c2:'Tagesrätsel mit Serien und weltweiter Rangliste, dazu drei Tagesmissionen.',c3t:'Logik-Akademie',c3:'Lerne jedes Gatter in einer Minute: interaktive Wahrheitstabelle, kurzes Quiz und sehr leichte Übungsschaltungen.',
+ c4t:'Endlosmodi',c4:'Labor-Etagen, Zeitrennen, Bombentrupp, Wochenend-Events, Duelle mit Freunden und ein Level-Editor.',c5t:'Bosse mit Sonderregeln',c5:'Versteckte Signale, begrenzte Züge und keine Tipps in der Finalwelt.',c6t:'Bolt und Voltara',c6:'Zieh deinen Roboter an und bring jedem Viertel der Stadt das Licht zurück. Kostenlos, in 7 Sprachen.',priv:'Datenschutzerklärung'},
+it:{h1:'Trascina le porte.<br>Accendi i fari.',lead:'Un puzzle di logica con AND, OR, NOT, XOR, NAND e altro. Metti la porta giusta in ogni spazio perché ogni faro riceva il valore che gli serve. 100 livelli in 10 mondi.',web:'Gioca gratis nel browser',soon:'Presto su Google Play.',watch:'Guarda il video',shots:'Immagini',how:'Come si gioca',
+ s1:'Ogni faro mostra il valore che gli serve: 1 (acceso) o 0 (spento).',s2:'Trascina una porta logica in ogni spazio vuoto e segui il segnale.',s3:'Quando ogni faro raggiunge il suo obiettivo, il circuito è risolto. Poche mosse e niente aiuti: 3 stelle.',
+ inside:'Cosa contiene',c1t:'100 livelli in 10 mondi',c1:'Un\'idea nuova alla volta: invertitori, XOR, più fari, circuiti enormi, solo NAND, apparecchi veri e circuiti guasti da riparare.',
+ c2t:'Un puzzle nuovo ogni giorno',c2:'Sfida del giorno con serie e classifica mondiale, più tre missioni al giorno.',c3t:'Accademia di logica',c3:'Impara ogni porta in un minuto: tabella di verità interattiva, quiz veloce e circuiti di pratica facilissimi.',
+ c4t:'Modalità infinite',c4:'Piani del Laboratorio, Contro il tempo, Artificiere, eventi del weekend, duelli con gli amici e un editor di livelli.',c5t:'Boss con regole speciali',c5:'Segnali nascosti, mosse contate e niente aiuti nel mondo finale.',c6t:'Bolt e Voltara',c6:'Vesti il tuo robot e riporta la luce in ogni quartiere della città. Gratis, in 7 lingue.',priv:'Informativa sulla privacy'},
+tr:{h1:'Kapıları sürükle.<br>Fenerleri yak.',lead:'AND, OR, NOT, XOR, NAND ve daha fazlasıyla bir mantık bulmaca oyunu. Her fener ihtiyaç duyduğu değeri alsın diye her yuvaya doğru kapıyı yerleştir. 10 dünyada 100 bölüm.',web:'Tarayıcıda ücretsiz oyna',soon:'Çok yakında Google Play\'de.',watch:'İzle',shots:'Ekran görüntüleri',how:'Nasıl oynanır',
+ s1:'Her fener ihtiyaç duyduğu değeri gösterir: 1 (yanık) ya da 0 (sönük).',s2:'Tepsiden her boş yuvaya bir mantık kapısı sürükle ve sinyali takip et.',s3:'Her fener hedefine ulaşınca devre çözülür. Az hamle ve ipucusuz 3 yıldız kazandırır.',
+ inside:'İçinde neler var',c1t:'10 dünyada 100 bölüm',c1:'Her seferinde yeni bir fikir: ters çeviriciler, XOR, birkaç fener, dev devreler, sadece NAND, gerçek cihazlar ve onarılacak bozuk devreler.',
+ c2t:'Her gün yeni bir bulmaca',c2:'Seri ve dünya sıralamasıyla günlük görev, artı günde üç görev.',c3t:'Mantık Akademisi',c3:'Her kapıyı bir dakikada öğren: etkileşimli doğruluk tablosu, kısa sınav ve çok kolay alıştırma devreleri.',
+ c4t:'Sonsuz modlar',c4:'Laboratuvar katları, Zamana karşı, Bomba imha, hafta sonu etkinlikleri, arkadaş düelloları ve bölüm editörü.',c5t:'Özel kurallı patronlar',c5:'Son dünyada gizli sinyaller, sayılı hamleler ve ipucu yok.',c6t:'Bolt ve Voltara',c6:'Robotunu giydir ve şehrin her mahallesine ışığı geri getir. Ücretsiz, 7 dilde.',priv:'Gizlilik politikası'}
+};
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[l][e.dataset.t];if(v!=null)e.innerHTML=v;});
+  document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.set===l));
+  document.getElementById('vid').src='https://www.youtube-nocookie.com/embed/'+(VIDEO[l]||VIDEO.en)+'?rel=0';
+  document.getElementById('shots').innerHTML=[1,2,3,4,5,6].map(n=>`<img src="img/${l}_${n}.webp" width="540" height="960" loading="lazy" alt="Circuitrix ${n}">`).join('');
+  try{localStorage.setItem('cx-lang',l);}catch(e){}
+}
+document.getElementById('langs').innerHTML=Object.keys(NAMES).map(l=>`<button data-set="${l}">${NAMES[l]}</button>`).join('');
+document.querySelectorAll('#langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.set));
+let saved=null;try{saved=localStorage.getItem('cx-lang');}catch(e){}
+const nav=(navigator.language||'en').toLowerCase().slice(0,2);
+setLang(saved&&T[saved]?saved:(T[nav]?nav:'en'));
+</script>
+</body>
+</html>
