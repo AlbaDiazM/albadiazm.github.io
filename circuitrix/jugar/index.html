@@ -244,7 +244,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#9ab;transition:all .15s}
 .sw.on{background:#1d8a52}
 .sw.on:after{left:23px;background:#fff}
-.seg{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line2)}.seg.lseg{flex-wrap:wrap;max-width:236px;justify-content:flex-end}.seg.lseg button{min-width:33px;padding-left:6px;padding-right:6px}
+.seg{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line2)}.adblk{position:fixed;inset:0;z-index:9999;background:transparent}.seg.lseg{flex-wrap:wrap;max-width:236px;justify-content:flex-end}.seg.lseg button{min-width:33px;padding-left:6px;padding-right:6px}
 .seg button{padding:7px 12px;font:600 13px var(--disp)}
 .seg button.on{background:var(--acc);color:#04110c}
 .achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
@@ -2383,7 +2383,7 @@ function rSettings(s){
    const cs=$('#csave',s);if(cs)cs.onclick=async()=>{cs.disabled=true;const ok=await cloudSave(true);toast(ok?t('cloudSaved'):t('cloudErr'));go('settings');};
    const cl=$('#cload',s);if(cl)cl.onclick=()=>{const m=modal(`<h2>${t('cloudLoadB')}</h2><p>${t('cloudLoadD')}</p><input id="ccode" class="inp" maxlength="20" autocomplete="off" style="width:100%;text-transform:uppercase;font-family:monospace;font-size:17px;letter-spacing:1px" placeholder="ABCD…"><div class="mbtns"><button class="btn" data-a="no">${t('cancel')}</button><button class="btn pri" data-a="go">${t('cloudLoadGo')}</button></div>`);
      m.addEventListener('click',async ev=>{const a=ev.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='no'){closeModal();return;}a.disabled=true;const r=await cloudLoad($('#ccode').value);if(r==='ok'){toast(t('cloudLoaded'));setTimeout(()=>location.reload(),900);}else{a.disabled=false;toast(t(r==='none'?'cloudNone':r==='bad'?'cloudBad':'cloudErr'));}});};}
-  $$('[data-l]',s).forEach(b=>b.onclick=()=>{P.set.lang=b.dataset.l;saveP();applySettings();go('settings');});
+  $$('[data-l]',s).forEach(b=>b.onclick=()=>{P.set.lang=b.dataset.l;P.set.langUser=1;saveP();applySettings();go('settings');});
   $('#exp',s).onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(P))));const ta=$('#code',s);ta.value=code;ta.select();
     try{await navigator.clipboard.writeText(code);toast(t('copied'));}catch(e){toast(t('copyFail'));}};
   $('#imp',s).onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#code',s).value.trim()))));if(!o||o.v!==1)throw 0;P=merge(defP(),o);saveP();applySettings();toast(t('imported'));go('settings');}catch(e){toast(t('importBad'));sfx('err');}};
@@ -2420,7 +2420,7 @@ function rGame(s){
    <div class="crit" id="crit"></div>
    <div class="status" id="status"><div class="dot"></div><span></span></div>
    <div class="cases" id="cases"></div>
-   ${G.mode==='world'&&REAL[G.key]?`<div class="rleg">${realT(G.key,'l')}</div>`:''}${G.mode==='world'&&L.pre?`<div class="rleg rav">${t('avBanner',L.broken)}${!G.solved&&!P.set.preview?`<button class="avad" id="avAd">▶ ${t('avAd')}</button>`:''}</div>`:''}${G.mode==='world'&&(BOSS[G.key]||TWIST[G.key])?`<div class="rleg rboss" id="bossb">${bossBanner(G.key)}</div>`:''}
+   ${G.mode==='world'&&REAL[G.key]?`<div class="rleg">${realT(G.key,'l')}</div>`:''}${G.mode==='world'&&L.pre?`<div class="rleg rav">${t('avBanner',L.broken)}${!G.solved&&!P.set.preview&&!window.__CG?`<button class="avad" id="avAd">▶ ${t('avAd')}</button>`:''}</div>`:''}${G.mode==='world'&&(BOSS[G.key]||TWIST[G.key])?`<div class="rleg rboss" id="bossb">${bossBanner(G.key)}</div>`:''}
    <div class="boardwrap" id="bw"><svg id="board"></svg></div>
    <div class="gfoot">${botMount('gbot')}
      <div class="tools">
@@ -3073,12 +3073,15 @@ function refreshWallet(){$$('.coinbox b').forEach(b=>b.textContent=fmtN(E().coin
 function coinBox(){return`<button class="coinbox" data-nav="shop" aria-label="Circuit coins">${COIN}<span><b>${fmtN(E().coins)}</b><i>CIRCUIT COINS</i></span><em>+</em></button>`;}
 /* ---- simulated ads ---- */
 function adCap(){const e=E(),d=todayStr();if(e.adDay!==d){e.adDay=d;e.adN=0;e.coinAdN=0;}return e;}
-function rewardedLeft(){return RC.rewarded_daily_cap-adCap().adN;}
+/* CrazyGames: rewarded buttons only exist when ads really work there (Basic Launch, Kids mode and adblock disable them) */
+function adsOK(){return !window.__CG||(window.__CGADS===1&&!window.__ADSOFF);}
+function rewardedLeft(){return adsOK()?RC.rewarded_daily_cap-adCap().adN:0;}
 /* ---- CrazyGames build (window.__CG set by tools/build-crazy.py) ---- */
 const CG=!!window.__CG;const CGS=()=>(window.CrazyGames&&CrazyGames.SDK)||null;
 function cgEv(fn){try{const s=CGS();if(CG&&s&&s.game&&s.game[fn])s.game[fn]();}catch(e){}}
 function cgAd(kind,done){const s=CGS();if(!s){if(kind!=='rewarded')done&&done(true);else toast(t('adNone'));return;}
-  let ok=false;s.ad.requestAd(kind==='rewarded'?'rewarded':'midgame',{adStarted:()=>{setMusicGain(0);},adFinished:()=>{setMusicGain(1);if(kind==='rewarded'){adCap().adN++;saveP();toast('✓');}done&&done(true);},adError:()=>{setMusicGain(1);if(kind==='rewarded')toast(t('adNone'));else done&&done(true);}});}
+  const blk=document.createElement('div');blk.className='adblk';document.body.appendChild(blk);const unb=()=>{try{blk.remove();}catch(e){}};
+  try{s.ad.requestAd(kind==='rewarded'?'rewarded':'midgame',{adStarted:()=>{setMusicGain(0);},adFinished:()=>{unb();setMusicGain(1);if(kind==='rewarded'){adCap().adN++;saveP();toast('✓');}done&&done(true);},adError:(er)=>{unb();setMusicGain(1);const c=er&&(er.code||er.message||'')+'';if(/adsDisabled|adblock/i.test(c)){window.__ADSOFF=1;}if(kind==='rewarded')toast(t('adNone'));else done&&done(true);}});}catch(e){unb();if(kind!=='rewarded')done&&done(true);}}
 function showAd(kind,done){
   const e=adCap();if(kind==='rewarded'&&e.adN>=RC.rewarded_daily_cap){toast(t('adCap'));return;}
   if(CG){cgAd(kind,done);return;}
@@ -3096,6 +3099,7 @@ function showAd(kind,done){
 }
 function setMusicGain(g){try{if(MUS.gain)MUS.gain.gain.setTargetAtTime(.55*g,AC.currentTime,.1);}catch(e){}}
 function maybeInterstitial(then){
+  if(window.__CG){if(P.set.preview||!adsOK()){then();return;}showAd('inter',then);return;} /* CrazyGames paces midgame ads itself */
   const e=E();if(e.noAds||passPrem()||P.set.preview||e.sessions<RC.interstitial_min_sessions){then();return;}
   const done=totalSolved();if(done<RC.interstitial_min_levels){then();return;}
   e.sinceAd++;saveP();if(e.sinceAd<RC.interstitial_every){then();return;}
@@ -3136,7 +3140,7 @@ function stuckPack(){G.packOff=1;const e=E();e.h15o=todayStr();e.h15b=Date.now()
 function hintOffer(){
   const m=modal(`<h2>${t('outHints')}</h2><p>${t('outHintsD')}</p>
    <div class="offer-list">
-    <button class="offer" data-a="ad"><span class="oi">▶</span><span><b>${t('hintAd')}</b><i>${t('free')} · ${rewardedLeft()} ${t('left')}</i></span></button>
+    ${rewardedLeft()>0?`<button class="offer" data-a="ad"><span class="oi">▶</span><span><b>${t('hintAd')}</b><i>${t('free')} · ${rewardedLeft()} ${t('left')}</i></span></button>`:''}
     <button class="offer" data-a="coins"><span class="oi">${COIN}</span><span><b>${t('hintCoins')}</b><i>${t('coinsUnit',RC.hint_cost)}</i></span></button>
     <button class="offer" data-a="shop"><span class="oi">🛒</span><span><b>${t('hintShop')}</b><i>${t('hintShopD')}</i></span></button>
    </div><div class="mbtns"><button class="btn" data-a="no">${t('cancel')}</button></div>`);
@@ -3161,7 +3165,7 @@ function avFlagOffer(){
 function skipOffer(){
   const m=modal(`<h2>${t('skipT')}</h2><p>${t('skipD')}</p><div class="offer-list">
     <button class="offer" data-a="coins"><span class="oi">${COIN}</span><span><b>${t('skipCoins')}</b><i>${t('coinsUnit',RC.skip_cost)}</i></span></button>
-    <button class="offer" data-a="ad"><span class="oi">▶</span><span><b>${t('skipAd')}</b><i>${t('free')}</i></span></button></div>
+    ${rewardedLeft()>0?`<button class="offer" data-a="ad"><span class="oi">▶</span><span><b>${t('skipAd')}</b><i>${t('free')}</i></span></button>`:''}</div>
     <div class="mbtns"><button class="btn" data-a="no">${t('cancel')}</button></div>`);
   m.addEventListener('click',ev=>{const a=ev.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;closeModal();
     const doSkip=()=>{G.skipped=true;if(combo())comboBreak();track('level_skip',{k:G.key});if(isW()){G.prevConn={...G.conn};G.conn={};for(const [s,tt] of G.L.sol)G.conn[tt]=s;afterChangeW();}else{G.prevPlace=G.place.slice();G.L.gates.forEach((g,j)=>{if(g.socket)G.place[j]=g.hid;});afterChange();}};
@@ -3180,7 +3184,7 @@ function claimLogin(double){const e=E(),st=loginState();if(st.claimedToday)retur
 function loginModal(){const st=loginState();
   const cells=LOGIN.map((r,i)=>`<div class="lday ${i<st.day||(st.claimedToday&&i<st.day)?'got':''} ${i===st.day&&!st.claimedToday?'now':''} ${r.chest?'big':''}"><span>${t('dayN',i+1)}</span><div>${r.chest?HI.chest:r.c&&!r.h?COIN:IC.bulb}</div><b>${r.c?'+'+r.c:''}${r.c&&r.h?' · ':''}${r.h?'+'+r.h+'💡':''}</b></div>`).join('');
   const m=modal(`<h2>${t('dailyReward')}</h2><p>${t('dailyRewardD')}</p><div class="lgrid">${cells}</div>
-   <div class="mbtns">${st.claimedToday?`<button class="btn" data-a="no">${t('comeBack')}</button>`:`<button class="btn" data-a="x1">${t('claim')}</button><button class="btn pri" data-a="x2">▶ ${t('claimX2')}</button>`}</div>`);
+   <div class="mbtns">${st.claimedToday?`<button class="btn" data-a="no">${t('comeBack')}</button>`:`<button class="btn" data-a="x1">${t('claim')}</button>${rewardedLeft()>0?`<button class="btn pri" data-a="x2">▶ ${t('claimX2')}</button>`:''}`}</div>`);
   m.addEventListener('click',ev=>{const a=ev.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;closeModal();
     if(k==='x1'){claimLogin(false);go(SCR.name,SCR);}else if(k==='x2')showAd('rewarded',()=>{claimLogin(true);go(SCR.name,SCR);});});}
 /* ---- star chests ---- */
@@ -3251,8 +3255,8 @@ function rShop(s){track('shop_open');const e=E();const sl=starterLive();
    ${IS_APP?`<button class="btn small" id="restorebuys" style="display:block;margin:0 auto 8px">${t('restoreBuys')}</button>`:`<div class="simsg simnote">${t('simNote')}</div>`}
    <button class="sitem robotlink" data-nav="robot"><div class="si rsi">${botSVG('happy')}</div><div class="st"><b>${t('botT')}</b><span>${t('botShop')}</span></div><div class="sp">›</div></button>
    ${sl?`<div class="shsec iaph">${t('offers')}</div>${item('starter','🎁',t('iapStarter'),t('starterShort')+' · '+Math.floor(sl/3600e3)+'h',IAP.starter.price,'hot')}`:''}
-   <div class="shsec">${t('freeStuff')}</div>
-   ${citem('adcoins','▶',t('adCoins'),t('adCoinsD',3-adCap().coinAdN),0,adCap().coinAdN>=3)}
+   ${!adsOK()?'':`<div class="shsec">${t('freeStuff')}</div>`}
+   ${!adsOK()?'':citem('adcoins','▶',t('adCoins'),t('adCoinsD',3-adCap().coinAdN),0,adCap().coinAdN>=3)}
    ${e.noAds?'':`<div class="shsec iaph">${t('noAdsSec')}</div>`+item('noads','🚫',t('iapNoAds'),t('noAdsD'),IAP.noads.price)}
    <div class="shsec iaph">${t('coinsSec')}</div>
    <div class="sgrid">${[['c1',500,IAP.c1.price,'',0],['c2',1400,IAP.c2.price,t('popular'),12],['c3',3200,IAP.c3.price,t('bestValue'),28],['c4',7000,IAP.c4.price,'',40]].map(([id,n,p,tag,x])=>`<button class="spack" data-iap="${id}">${tag?`<em>${tag}</em>`:''}${COIN}<b>${n}</b>${x?`<i class="sbonus">+${x}% ${t('extra')}</i>`:''}<span>${p}</span></button>`).join('')}</div>
@@ -4477,7 +4481,8 @@ if(CG){(async()=>{try{if(CGS()){let ready=false;
   const ip=CGS().init().then(()=>{ready=true;});
   /* CrazyGames measures load time until loadingStop: never wait more than 3 s for the SDK */
   await Promise.race([ip,new Promise(r=>setTimeout(r,3000))]);
-  if(ready)cgRestore();else ip.then(()=>{cgRestore();cgEv('loadingStop');}).catch(()=>{});
+  const cgLocale=()=>{try{const S=CGS();if(S.ad&&S.ad.hasAdblock)Promise.resolve(S.ad.hasAdblock()).then(b=>{if(b)window.__ADSOFF=1;}).catch(()=>{});if(P.set.langUser)return;const loc=((S.user&&S.user.systemInfo&&S.user.systemInfo.locale)||'')+'';const l=loc.toLowerCase().slice(0,2);if(l&&l!==P.set.lang){P.set.lang=LANGS.includes(l)?l:'en';saveP();applySettings();if(SCR&&SCR.name!=='game')go(SCR.name,SCR);}}catch(e){}};
+  if(ready){cgRestore();cgLocale();}else ip.then(()=>{cgRestore();cgLocale();cgEv('loadingStop');}).catch(()=>{});
  }}catch(e){}cgEv('loadingStop');if(!Object.keys(P.lv||{}).length&&!location.hash)setTimeout(()=>{try{startLevel('0-0','world');}catch(e){}},300);})();}openHashLevel();addEventListener('hashchange',openHashLevel);openHashDuel();addEventListener('hashchange',openHashDuel);
 setTimeout(()=>{if(SCR.name!=='home')return;const lg=()=>{if(!loginState().claimedToday&&E().sessions>1)loginModal();};if(E().backGift)backModal(lg);else lg();},700);
 window.CHISPA={RC,nickModal,myNick,KID,doHint,zoomAt,ZM,COACH,gateSheet,learnLevel,nickBad,playerMenu,openAnyCode,NET,netInit,openDuelCode,duels,newDuel,duelCode,botSay,BOT,rCity,getLevel,solve,evalCase,outputsOk,G:()=>G,P:()=>P,startLevel,doPlace,go,TABLE,levelCfg,startRun,R:()=>RUSH,evInfo,startEvent,wConnect,evNext};
