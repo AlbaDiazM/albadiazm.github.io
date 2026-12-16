@@ -19,7 +19,7 @@
   --txt:#e8fff5;--mut:#8db8a6;--dim:#5b8273;
   --on:#ffd447;--onglow:#ffb800;--off:#2f8796;--unk:#2b4a40;
   --ok:#3df08a;--bad:#ff5a76;--acc:#38e1ff;--gold:#ffcf3f;--vio:#a46bff;
-  --r:16px;--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px);
+  --r:16px;--safeT:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--safeB:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));
   --font:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--disp:'Chakra Petch','Inter',system-ui,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -2126,7 +2126,9 @@ function fitBtns(root){try{root=root||document;for(const b of root.querySelector
   let k=1;while(b.scrollWidth>b.clientWidth+1&&k>0.63){k*=0.92;for(const e of leaves){if(!e.dataset.fs)e.dataset.fs=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(e.dataset.fs*k).toFixed(1)+'px';}}}
   for(const e of root.querySelectorAll('.hdaily b,.hslab b,.hwide b,.cti,.lstop h1,.topbar h1')){if(!e.offsetWidth||e.closest(FITSEL)&&e.dataset.fs)continue;if(e.dataset.fs2){e.style.fontSize='';delete e.dataset.fs2;}let k=1;while(e.scrollWidth>e.clientWidth+1&&k>0.6){k*=0.92;if(!e.dataset.fs2)e.dataset.fs2=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(e.dataset.fs2*k).toFixed(1)+'px';}}}catch(e){}}
 function uiScale(s){s=s||$('#app>.screen');if(!s)return;const n=s.dataset.scr;s.style.zoom='';if(['game','home','howto'].includes(n))return;
-  if(!(innerWidth>innerHeight&&innerWidth>=900))return;const z=Math.min(1.5,innerHeight/600,innerWidth/820);if(z>1.04)s.style.zoom=z.toFixed(3);}
+  let z=0;if(innerWidth>innerHeight&&innerWidth>=900)z=Math.min(1.5,innerHeight/600,innerWidth/820);
+  else if(innerWidth<=innerHeight&&innerWidth>=640)z=Math.min(1.45,innerWidth/560,innerHeight/900); /* tablets in portrait: bigger text, less empty space */
+  if(z>1.04)s.style.zoom=z.toFixed(3);}
 addEventListener('resize',()=>{uiScale();requestAnimationFrame(()=>fitBtns($('#app>.screen')));});
 function topbar(title,backTo,extra=''){
   return`<div class="topbar"><button class="ibtn img" data-nav="${backTo}" aria-label="back">${imgL('back')}</button><h1>${title}</h1>${extra||`<div class="pill" style="color:var(--gold)">${IC.star} ${totalStars()}</div>`}</div>`;
