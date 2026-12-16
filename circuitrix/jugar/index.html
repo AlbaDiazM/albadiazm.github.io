@@ -3486,6 +3486,11 @@ function grantTx(tx){
   if(SCR.name==='shop'||SCR.name==='pass')go(SCR.name);
 }
 const KID=()=>!P||P.ageBand!=='adult';
+/* Robots (search crawlers, headless browsers, Google Play pre-launch / Test Lab devices) are kept out of analytics, rankings and duels */
+const BOT_UA=/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|google-inspectiontool|mediapartners|adsbot|facebookexternalhit|preview|phantom|puppeteer|playwright|selenium/i;
+const BOTX={v:!!(navigator.webdriver||BOT_UA.test(navigator.userAgent||'')||/[?&]bot=1/.test(location.search)),p:null};
+function botCheck(){if(BOTX.p)return BOTX.p;BOTX.p=(async()=>{if(!BOTX.v&&IS_APP){try{const E=((window.Capacitor&&Capacitor.Plugins)||{}).CxEnv;if(E){const r=await Promise.race([E.info(),new Promise(z=>setTimeout(()=>z({}),2000))]);if(r&&r.testLab)BOTX.v=true;}}catch(e){}}return BOTX.v;})();return BOTX.p;}
+const IS_BOT=()=>BOTX.v;
 function ageGate(after){
   if(P.ageBand){after&&after();return;}
   const y0=new Date().getFullYear();let opts='<option value="" selected disabled>'+t('agePick')+'</option>';for(let y=y0;y>=y0-100;y--)opts+=`<option value="${y}">${y}</option>`;
@@ -3568,7 +3573,7 @@ function nativeRestore(){if(NAT.store){NAT.store.restorePurchases().then(()=>toa
 /* Firebase Analytics (usage events) + Remote Config (economy values) */
 const FBX={an:null,log:null,queue:[]};
 function fbLog(ev,data){
-  if(KID())return;
+  if(KID()||IS_BOT())return;
   if(P&&P.set&&(P.set.stats===0||P.set.stats===false))return;
   const params={};if(data&&typeof data==='object')for(const k in data){const v=data[k];if(typeof v==='number'||typeof v==='string'||typeof v==='boolean')params[String(k).slice(0,40)]=typeof v==='string'?v.slice(0,100):v;}
   const name=String(ev).replace(/[^a-zA-Z0-9_]/g,'_').slice(0,40);
@@ -3580,7 +3585,7 @@ async function fbExtras(app,B){
     await RCm.fetchAndActivate(rc);
     for(const k of Object.keys(RC)){const v=RCm.getValue(rc,k);if(v&&v.getSource()!=='default'){const n=v.asNumber();if(isFinite(n)&&n>=0)RC[k]=n;}}
   }catch(e){}
-  try{if(KID()||(P&&P.set&&(P.set.stats===0||P.set.stats===false)))return;const AN=await import(B+'firebase-analytics.js');
+  try{if(await botCheck())return;if(KID()||(P&&P.set&&(P.set.stats===0||P.set.stats===false)))return;const AN=await import(B+'firebase-analytics.js');
     if(await AN.isSupported()){FBX.an=AN.getAnalytics(app);FBX.log=AN.logEvent;
       try{AN.setUserProperties(FBX.an,{app_lang:P.set.lang,platform:IS_APP?'android':'web'});}catch(e){}
       FBX.queue.splice(0).forEach(([n,p])=>FBX.log(FBX.an,n,p));}
@@ -3609,7 +3614,7 @@ const NET={db:null,user:null,uid:null,ready:false,canWrite:null,tried:false,me:n
 const withTO=(p,ms=10000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),ms))]);
 function netInit(){
   if(NET.p)return NET.p;
-  NET.p=(async()=>{try{if(FIREBASE_CONFIG){try{const r=await withTO(fbBackend(FIREBASE_CONFIG),15000);NET.db=r.db;NET.uid=r.uid;NET.canWrite=true;NET.ready=true;NET.backend='firebase';return NET;}catch(e){NET.backend='firebase-off';NET.fbErr=String(e&&(e.code||e.message)||e);}}
+  NET.p=(async()=>{try{if(await botCheck()){NET.backend='bot';return NET;}if(FIREBASE_CONFIG){try{const r=await withTO(fbBackend(FIREBASE_CONFIG),15000);NET.db=r.db;NET.uid=r.uid;NET.canWrite=true;NET.ready=true;NET.backend='firebase';return NET;}catch(e){NET.backend='firebase-off';NET.fbErr=String(e&&(e.code||e.message)||e);}}
     if(!window.claude||typeof claude.use!=='function')return NET;
     const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);NET.db=db;NET.user=user;
     if(user){try{NET.uid=await user.id();}catch(e){}try{const c=user.can?await user.can('data.write'):null;NET.canWrite=c;}catch(e){}}
