@@ -993,6 +993,7 @@ body.boom::after{content:'';position:fixed;inset:0;background:radial-gradient(ci
 .qfb{text-align:center;font-weight:700}.qfb .btn{margin-top:8px}
 .tool.tsheet{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:#ffd447}.tool.tsheet b{font:900 22px/1 var(--disp)}.tool.tsheet small{font:800 8.5px/1 var(--disp);letter-spacing:.04em;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #hc.free{width:auto!important;min-width:0!important;padding:0 6px!important;border-radius:9px!important;background:#5fe39a!important;color:#03120b!important;font-size:9px!important;letter-spacing:.03em}
+.pgsbtn{display:block;margin:4px auto 12px;width:min(340px,100%);background:linear-gradient(180deg,#2a7a4b,#155a33)!important;color:#fff}
 .sheetbtn{margin-left:8px;padding:2px 9px;border-radius:9px;border:2px solid #03120b;background:#ffd447;color:#03120b;font:800 10.5px var(--disp);letter-spacing:.5px;cursor:pointer;vertical-align:middle}
 .sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-height:60vh;overflow:auto}
 .shg{padding:8px;border-radius:12px;background:#0c171b;border:2px solid color-mix(in srgb,var(--gc) 45%,#03120b);text-align:center}.shg>span{font-size:11.5px;opacity:.85;display:block}.shg .ltt{font-size:13px}.shg .ltt td,.shg .ltt th{padding:3px 8px}
@@ -2131,14 +2132,14 @@ const ACH=[
  {id:'st7',ic:'📅',ok:()=>P.daily.best>=7},
  {id:'rand',ic:'🎲',ok:()=>P.stats.random>=10},
 ];
-function checkAch(){let d=600;for(const a of ACH){if(!P.ach[a.id]&&a.ok()){P.ach[a.id]=Date.now();if(!P.set.preview)E().coins+=30;saveP();setTimeout(()=>toast(t('achUnlocked',t('a_'+a.id)),'ach'),d+=700);}}}
+function checkAch(){let d=600;for(const a of ACH){if(!P.ach[a.id]&&a.ok()){P.ach[a.id]=Date.now();if(!P.set.preview)E().coins+=30;saveP();setTimeout(()=>toast(t('achUnlocked',t('a_'+a.id)),'ach'),d+=700);}}pgsSync();}
 
 /* ---------- navigation ---------- */
 let SCR={name:'home'},timerInt=null;
 function go(name,params={}){if(name!=='game'&&typeof cgEv==='function')cgEv('gameplayStop');
   if(name!=='game'&&G&&!G.solved&&G.tStart!=null){G.elapsed=now();G.tStart=null;}
   if(name!=='game'){endRunSilently();coachStop();}
-  SCR={name,...params};try{document.body.classList.toggle('xsnow',!!xmasStart()&&name==='home'&&!(P.set&&P.set.motion));}catch(e){}clearInterval(timerInt);closeModal();musicTrack(name==='game'?'game':'menu');
+  SCR={name,...params};if(name==='home'&&PGS.ok)setTimeout(pgsSync,300);try{document.body.classList.toggle('xsnow',!!xmasStart()&&name==='home'&&!(P.set&&P.set.motion));}catch(e){}clearInterval(timerInt);closeModal();musicTrack(name==='game'?'game':'menu');
   const app=$('#app');
   const R={home:rHome,worlds:rWorlds,levels:rLevels,game:rGame,howto:rHowto,ach:rAch,settings:rSettings,random:rRandom,rank:rRank,duels:rDuels,academy:rAcademy,lesson:rLesson,shop:rShop,pass:rPass,create:rCreate,editor:rEditor,robot:rRobot,city:rCity}[name];
   app.innerHTML='';const s=document.createElement('div');s.className='screen';s.dataset.scr=name;app.appendChild(s);R(s);uiScale(s);requestAnimationFrame(()=>fitBtns(s));
@@ -2379,7 +2380,7 @@ function rHowto(s){
 function rAch(s){
   const st=P.stats;const hrs=st.time/3600;
   const fmtT=hrs>=1?hrs.toFixed(1)+' h':Math.round(st.time/60)+' min';
-  s.innerHTML=topbar(t('achievements'),'home')+`<div class="scroll"><div class="wrap">
+  s.innerHTML=topbar(t('achievements'),'home')+`<div class="scroll"><div class="wrap">${pgsCan()?`<button class="btn pgsbtn" id="pgsAch">🎮 Google Play Games</button>`:''}
    <div class="card"><h3>${t('stats')}</h3><div class="stats">
      <div><b>${totalSolved()}/${WORLDS.length*10}</b><span>${t('stSolved')}</span></div><div><b style="color:var(--gold)">${totalStars()}</b><span>${t('stStars')}</span></div><div><b>${st.wins}</b><span>${t('stWins')}</span></div>
      <div><b>${fmtT}</b><span>${t('stTime')}</span></div><div><b>${st.noHint}</b><span>${t('stNoHint')}</span></div><div><b>${st.hintsUsed}</b><span>${t('stHints')}</span></div>
@@ -3528,7 +3529,7 @@ function ageGate(after){
   const y0=new Date().getFullYear();let opts='<option value="" selected disabled>'+t('agePick')+'</option>';for(let y=y0;y>=y0-100;y--)opts+=`<option value="${y}">${y}</option>`;
   const b=document.createElement('div');b.className='mback';b.id='agegate';b.style.zIndex='9999';b.innerHTML=`<div class="modal" role="dialog"><h2>${t('ageT')}</h2><p>${t('ageD')}</p><select id="agesel" style="width:100%;font-size:20px;padding:10px;border-radius:10px;border:2px solid #03120b;background:#0b1714;color:#fff;text-align:center">${opts}</select><div class="mbtns"><button class="btn pri" data-a="ok" disabled>${t('ageOk')}</button></div></div>`;document.body.appendChild(b);const m=b;
   const sel=$('#agesel',m),ok=m.querySelector('[data-a="ok"]');sel.onchange=()=>{ok.disabled=!sel.value;};
-  ok.onclick=()=>{const y=+sel.value;if(!y)return;P.ageBand=(y0-y)>13?'adult':'u13';saveP();b.remove();sfx('click');track('age_set',{band:P.ageBand});after&&after();};
+  ok.onclick=()=>{const y=+sel.value;if(!y)return;P.ageBand=(y0-y)>13?'adult':'u13';saveP();setTimeout(pgsInit,500);b.remove();sfx('click');track('age_set',{band:P.ageBand});after&&after();};
 }
 /* ---- cloud save (Firestore saves/{code}) ---- */
 function cloudCode(){if(!P.cloud||!P.cloud.code){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';const r=new Uint32Array(14);(crypto&&crypto.getRandomValues?crypto.getRandomValues(r):r.forEach((_,i)=>r[i]=Math.random()*4e9));r.forEach(x=>c+=A[x%A.length]);P.cloud={code:c,last:0};saveP();}return P.cloud.code;}
@@ -3555,8 +3556,23 @@ async function schedNotifs(ask){try{
   if(!done&&P.daily.streak>=2&&now.getHours()<21)list.push({id:102,title:t('nStreakT',P.daily.streak),body:t('nStreakB'),schedule:{at:at(0,21),allowWhileIdle:true}});
   await LN.schedule({notifications:list});
 }catch(e){}}
+/* ---------- Google Play Games Services (Android, adults only): achievements + leaderboards ---------- */
+const PGS={ok:false,
+ A:{first:'CgkIhIaz7a0NEAIQCw',ten:'CgkIhIaz7a0NEAIQCg',thirty:'CgkIhIaz7a0NEAIQBw',master:'CgkIhIaz7a0NEAIQEA',nand:'CgkIhIaz7a0NEAIQAw',nohint:'CgkIhIaz7a0NEAIQBA',fast:'CgkIhIaz7a0NEAIQDQ',clean:'CgkIhIaz7a0NEAIQAg',gates:'CgkIhIaz7a0NEAIQDg',perfect:'CgkIhIaz7a0NEAIQDw',s90:'CgkIhIaz7a0NEAIQDA',s180:'CgkIhIaz7a0NEAIQBQ',multi:'CgkIhIaz7a0NEAIQCA',truth:'CgkIhIaz7a0NEAIQAQ',st3:'CgkIhIaz7a0NEAIQCQ',st7:'CgkIhIaz7a0NEAIQBg',rand:'CgkIhIaz7a0NEAIQEQ'},
+ L:{stars:'CgkIhIaz7a0NEAIQEg',lab:'CgkIhIaz7a0NEAIQEw',rush:'CgkIhIaz7a0NEAIQFA',bomb:'CgkIhIaz7a0NEAIQFQ'}};
+const pgsP=()=>((window.Capacitor&&Capacitor.Plugins)||{}).CxGames;
+const pgsCan=()=>IS_APP&&!window.__CG&&!KID()&&!!pgsP();
+async function pgsInit(){if(PGS.ok||!pgsCan())return;try{const r=await pgsP().init();PGS.ok=!!(r&&r.signedIn);if(PGS.ok)pgsSync();}catch(e){}}
+function pgsSync(){if(!PGS.ok)return;const Gm=pgsP();if(!Gm)return;try{P.pgs=P.pgs||{a:{},s:{}};let ch=0;
+  for(const id in (P.ach||{}))if(PGS.A[id]&&!P.pgs.a[id]){Gm.unlock({id:PGS.A[id]});P.pgs.a[id]=1;ch=1;}
+  const sc={stars:totalStars(),lab:(P.lab&&P.lab.best)||0,rush:(P.rec&&P.rec.rush)||0,bomb:(P.rec&&P.rec.bomb)||0};
+  for(const k in sc)if(sc[k]>0&&sc[k]>(P.pgs.s[k]||0)){Gm.submitScore({id:PGS.L[k],score:sc[k]});P.pgs.s[k]=sc[k];ch=1;}
+  if(ch)saveP();}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#pgsAch,#pgsLb');if(b)pgsShow(b.id==='pgsAch'?'ach':'lb');});
+async function pgsShow(what){const Gm=pgsP();if(!Gm)return;sfx('click');try{if(!PGS.ok){const r=await Gm.signIn();PGS.ok=!!(r&&r.signedIn);if(!PGS.ok)return;pgsSync();}
+  if(what==='ach')await Gm.showAchievements();else await Gm.showLeaderboards();}catch(e){}}
 async function nativeInit(){
-  if(!IS_APP)return;const Pl=(window.Capacitor&&Capacitor.Plugins)||{};
+  if(!IS_APP)return;const Pl=(window.Capacitor&&Capacitor.Plugins)||{};setTimeout(pgsInit,1500);
   if(Pl.App){const A=Pl.App;
     /* App Links: a shared duel/level link (…/circuitrix/jugar/#duel-… or #lv-…) opens the app straight into it */
     const deep=u=>{try{const h=String(u||'').split('#')[1]||'';if(!h)return;history.replaceState(null,'','#'+h);track('open_link');if(!openHashDuel())openHashLevel();}catch(e){}};
@@ -3719,6 +3735,7 @@ function rRank(s){
      <button class="btn small" id="rkplay">${P.daily.done[day]?t('dailyDone'):t('dailyGo')}</button></div>
    <div class="rtabs"><button class="rtab ${tab==='all'?'on':''}" data-tab="all">🌍 ${t('rkAll')}</button><button class="rtab ${tab==='fr'?'on':''}" data-tab="fr">👥 ${t('rkFriends')}</button>
      <span style="width:10px"></span><button class="rtab ${by==='time'?'on':''}" data-by="time">⏱ ${t('time')}</button><button class="rtab ${by==='moves'?'on':''}" data-by="moves">↕ ${t('moves')}</button></div>
+   ${pgsCan()?`<button class="btn pgsbtn" id="pgsLb">🎮 Google Play Games</button>`:''}
    <div class="rklist" id="rklist"><div class="rkmsg">${t('rankLoading')}</div></div>
    <div class="rkme"><span>${t('youAre')} <b id="mynick">${esc(myNick())}</b></span><button class="btn small" id="rknick">✎ ${t('nickEdit')}</button></div>
    <div class="rkme"><span>${t('frCode')}: <code id="mycode">${NET.uid?esc(frCode()):'—'}</code></span><button class="btn small" id="rkcopy">${t('copy')}</button></div>
