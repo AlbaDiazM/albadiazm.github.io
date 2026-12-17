@@ -1078,6 +1078,12 @@ body.boom::after{content:'';position:fixed;inset:0;background:radial-gradient(ci
 @media (max-width:400px){.gfoot .tools{gap:4px}.gfoot .tool{min-width:0;padding:0 6px}.tool.tsheet small{font-size:7.5px}}
 @media (orientation:landscape) and (min-width:701px){.gfoot .tools{gap:4px}.gfoot .tool{min-width:0;padding:0 8px}}
 @media (max-width:340px){.gfoot .tool{padding:0 4px}.gfoot .tool svg{width:18px;height:18px}}
+
+/* level selection: compact step by step on short screens so it fits without scrolling */
+.lsel.fit1{gap:4px!important}.lsel.fit1 .lswipe{display:none!important}
+.lsel.fit2 .lstrip{min-height:150px!important;padding-top:32px!important;padding-bottom:4px!important}.lsel.fit2 .chal{padding:6px 8px 8px!important}.lsel.fit2 .chalt{margin-bottom:4px!important;font-size:12px!important}.lsel.fit2 .chalg .chc>img{height:30px!important;width:auto!important}.lsel.fit2 .lbottom{gap:6px!important}
+.lsel.fit3 .lstitle{max-height:34px;width:auto!important;align-self:center}.lsel.fit3 .chalg .chc>img{display:none!important}.lsel.fit3 .ltabs{transform:scale(.9);transform-origin:top center;margin-bottom:-4px}
+.lsel.fit4 .lstrip{min-height:128px!important;padding-top:26px!important}.lsel.fit4 .lbr .imgbtn img,.lsel.fit4 .lback img{max-height:44px;width:auto}.lsel.fit4 .lstop .hud{transform:scale(.9);transform-origin:top center;margin-bottom:-5px}
 </style>
 </head>
 <body>
@@ -2243,6 +2249,8 @@ function chalData(w){let fast=0,nh=0;for(let i=0;i<10;i++){const e=P.lv[wKey(w,i
   return[{id:'stars',ic:'ch_star',col:'#ffc531',lab:t('chStars'),v:worldStars(w),max:30},{id:'fast',ic:'ch_gate',col:'#b14fe0',lab:t('chFast'),v:fast,max:6},{id:'nh',ic:'ch_chip',col:'#7bd630',lab:t('chNoHint'),v:nh,max:6}];}
 function checkChal(w,rewards){P.chal=P.chal||{};for(const c of chalData(w)){const k=w+'-'+c.id;if(!P.chal[k]&&c.v>=c.max){P.chal[k]=1;E().coins+=40;addXP(30);rewards.push(t('chDone',c.lab));}}saveP();}
 function chalHTML(w){const ch=chalData(w);return`<div class="chalt">${t('chalWorld')} · <span style="color:#9fe8ff">${t('w'+w).toUpperCase()}</span></div><div class="chalg">${ch.map(c=>`<div class="chc ${c.v>=c.max?'ok':''}"><img src="${AS(c.ic)}" alt=""><div class="chx"><b>${c.lab}</b><span style="color:${c.col}">${Math.min(c.v,c.max)} / ${c.max}</span><div class="chb"><i style="width:${Math.min(100,c.v/c.max*100)}%;background:${c.col}"></i></div></div></div>`).join('')}</div>`;}
+function fitLevels(s){try{const l=$('.lsel',s||document);if(!l)return;l.classList.remove('fit1','fit2','fit3','fit4');for(const c of ['fit1','fit2','fit3','fit4']){if(l.scrollHeight<=l.clientHeight+1)break;l.classList.add(c);}}catch(e){}}
+addEventListener('resize',()=>{if(SCR&&SCR.name==='levels')fitLevels();});
 function rLevels(s){
   const nx=nextLevel();let w=SCR.w||0;
   const tiles=[];
@@ -2273,7 +2281,7 @@ function rLevels(s){
       o+=`<path d="M${a.r},${a.y}L${b.l},${b.y}" stroke="#03120b" stroke-width="13" stroke-linecap="round"/><path d="M${a.r},${a.y}L${b.l},${b.y}" stroke="url(#cabG)" stroke-width="8"/><path d="M${a.r},${a.y-2}L${b.l},${b.y-2}" stroke="#d9e2de" stroke-width="1.6" opacity=".7"/>`;
       if(done)o+=`<path d="M${a.r},${a.y+1}L${b.l},${b.y+1}" stroke="#7dff6a" stroke-width="2.2" opacity=".85"/>`;}
     svg.innerHTML=`<defs><linearGradient id="cabG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4bf"/><stop offset=".5" stop-color="#6c7a75"/><stop offset="1" stop-color="#2c3633"/></linearGradient></defs>`+o;};
-  requestAnimationFrame(()=>{draw();
+  requestAnimationFrame(()=>{fitLevels(s);draw();setTimeout(()=>{fitLevels(s);draw();},350);
     const target=(nx&&(SCR.w==null||SCR.w===nx[0]))?$('.lt.cur',strip):$(`.lt[data-w="${w}"][data-i="0"]`,strip);
     if(target)centerOn(target,false);const tb=$('.ltab.on',s);if(tb)tb.scrollIntoView({inline:'center',block:'nearest'});});
   $$('.lti img',strip).forEach(im=>im.addEventListener('load',draw));
