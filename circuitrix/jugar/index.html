@@ -2142,7 +2142,7 @@ function fitBtns(root){try{root=root||document;for(const b of root.querySelector
   const leaves=[...b.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.trim()&&!/^(svg|path|img|text)$/i.test(e.tagName));if(!b.children.length&&b.textContent.trim())leaves.push(b);
   if(!leaves.length)continue;leaves.forEach(e=>{if(e.dataset.fs){e.style.fontSize='';delete e.dataset.fs;}});
   let k=1;while(b.scrollWidth>b.clientWidth+1&&k>0.63){k*=0.92;for(const e of leaves){if(!e.dataset.fs)e.dataset.fs=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(e.dataset.fs*k).toFixed(1)+'px';}}}
-  for(const e of root.querySelectorAll('.hdaily b,.hslab b,.hwide b,.cti,.lstop h1,.topbar h1')){if(!e.offsetWidth||e.closest(FITSEL)&&e.dataset.fs)continue;if(e.dataset.fs2){e.style.fontSize='';delete e.dataset.fs2;}let k=1;while(e.scrollWidth>e.clientWidth+1&&k>0.6){k*=0.92;if(!e.dataset.fs2)e.dataset.fs2=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(e.dataset.fs2*k).toFixed(1)+'px';}}}catch(e){}}
+  for(const e of root.querySelectorAll('.hdaily b,.hslab b,.hwide b,.cti,.lstop h1,.topbar h1')){if(!e.offsetWidth||e.closest(FITSEL)&&e.dataset.fs)continue;if(e.dataset.fs2){e.style.fontSize='';delete e.dataset.fs2;}let k=1;while(e.scrollWidth>e.clientWidth&&k>0.6){k*=0.92;if(!e.dataset.fs2)e.dataset.fs2=parseFloat(getComputedStyle(e).fontSize);e.style.setProperty('font-size',(e.dataset.fs2*k).toFixed(1)+'px','important');}}}catch(e){}}
 function uiScale(s){s=s||$('#app>.screen');if(!s)return;const n=s.dataset.scr;s.style.zoom='';if(['game','home','howto'].includes(n))return;
   let z=0;if(innerWidth>innerHeight&&innerWidth>=900)z=Math.min(1.5,innerHeight/600,innerWidth/820);
   else if(innerWidth<=innerHeight&&innerWidth>=640)z=Math.min(1.45,innerWidth/560,innerHeight/900); /* tablets in portrait: bigger text, less empty space */
@@ -3980,7 +3980,8 @@ function rAcademy(s){
   $$('.lcard',s).forEach(b=>b.onclick=()=>{if(b.classList.contains('lk')){sfx('err');toast(t('lessonLocked'));return;}sfx('click');ac();go('lesson',{g:b.dataset.g,step:'explore'});});
   setTimeout(()=>botSay('hello',n<LESSONS.length?t('acadHi'):t('acadAll'),2600),300);
 }
-function rLesson(s){
+function rLesson(s){rLesson0(s);requestAnimationFrame(()=>fitBtns(s));}
+function rLesson0(s){
   const g=SCR.g,step=SCR.step||'explore';const idx=LESSONS.indexOf(g);
   const steps=['explore','quiz','p0','p1'];const si=steps.indexOf(step);
   const head=topbar(`${t('lessonT')} · ${g}`,'academy',coinBox())+`<div class="lsteps">${[t('stExplore'),t('stQuiz'),t('stPractice')+' 1',t('stPractice')+' 2'].map((x,i)=>`<span class="${i<si?'ok':i===si?'cur':''}">${i<si?'✓':i+1}. ${x}</span>`).join('')}</div>`;
