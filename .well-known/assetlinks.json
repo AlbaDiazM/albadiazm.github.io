@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.trendmobgames.circuitrix",
+      "sha256_cert_fingerprints": [
+        "C4:E0:AA:B8:17:CB:6C:71:AC:2B:55:A7:2B:B3:65:02:01:4F:F6:A9:C9:12:0A:89:2B:40:2E:00:01:49:BE:A4",
+        "EA:7E:0D:1A:19:62:2A:7B:1C:8A:FB:6A:BD:E9:2D:1F:8B:80:60:89:1E:19:46:11:92:1C:A3:FD:11:98:0E:E5"
+      ]
+    }
+  }
+]
