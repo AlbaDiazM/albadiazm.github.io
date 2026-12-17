@@ -2264,9 +2264,10 @@ function rLevels(s){
    <div class="lbottom">
      <button class="ibtn img lback" data-nav="home" aria-label="back">${imgL('back')}</button>
      <div class="chal" id="chal">${chalHTML(w)}</div>
-     <div class="lbr"><button class="imgbtn" data-nav="ach" aria-label="${t('achievements')}">${imgL('ach')}</button><button class="imgbtn" data-nav="ach" aria-label="${t('stats')}">${imgL('rank')}</button></div>
+     <div class="lbr"><button class="imgbtn" id="lAch" aria-label="${t('achievements')}">${imgL('ach')}</button><button class="imgbtn" id="lRank" aria-label="${t('stats')}">${imgL('rank')}</button></div>
    </div></div>`;
   const strip=$('#lstrip',s);
+  [['#lAch'],['#lRank']].forEach(([id])=>{const b=$(id,s);if(b)b.onclick=()=>{sfx('click');go('ach',{from:'levels',fw:SCR.w||0});};});
   $('#chestb',s).onclick=()=>{if(chestState().ready)openChest();else toast(t('chestS')+': '+chestState().prog+'/'+CHEST_EVERY+' ★');};
   $$('.lt',s).forEach(b=>b.onclick=()=>{const wi=+b.dataset.w,i=+b.dataset.i;if(!levelUnlocked(wi,i)){sfx('err');toast(worldUnlocked(wi)?t('lockedL'):t('lockedW'));return;}sfx('click');ac();SCR.w=wi;startLevel(wKey(wi,i),'world');});
   const setW=wi=>{if(wi===w)return;w=wi;SCR.w=wi;$$('.ltab',s).forEach(x=>x.classList.toggle('on',+x.dataset.w===wi));$('#chal',s).innerHTML=chalHTML(wi);const tb=$('.ltab.on',s);if(tb)tb.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});};
@@ -2388,7 +2389,7 @@ function rHowto(s){
 function rAch(s){
   const st=P.stats;const hrs=st.time/3600;
   const fmtT=hrs>=1?hrs.toFixed(1)+' h':Math.round(st.time/60)+' min';
-  s.innerHTML=topbar(t('achievements'),'home')+`<div class="scroll"><div class="wrap">${pgsCan()?`<button class="btn pgsbtn" id="pgsAch">🎮 Google Play Games</button>`:''}
+  s.innerHTML=topbar(t('achievements'),SCR.from==='levels'?'levels:'+(SCR.fw||0):'home')+`<div class="scroll"><div class="wrap">${pgsCan()?`<button class="btn pgsbtn" id="pgsAch">🎮 Google Play Games</button>`:''}
    <div class="card"><h3>${t('stats')}</h3><div class="stats">
      <div><b>${totalSolved()}/${WORLDS.length*10}</b><span>${t('stSolved')}</span></div><div><b style="color:var(--gold)">${totalStars()}</b><span>${t('stStars')}</span></div><div><b>${st.wins}</b><span>${t('stWins')}</span></div>
      <div><b>${fmtT}</b><span>${t('stTime')}</span></div><div><b>${st.noHint}</b><span>${t('stNoHint')}</span></div><div><b>${st.hintsUsed}</b><span>${t('stHints')}</span></div>
@@ -4085,7 +4086,7 @@ function learnLevel(key){
   const known=LESSONS.slice(0,Math.max(1,LESSONS.indexOf(g))).filter(x=>x!==g);
   const others=(known.length?known:['BUF','NOT','AND','OR'].filter(x=>x!==g)).filter(x=>GATES[x].n===n||pi===1);
   const types=[g,...others.slice(-3)];if(!types.some(x=>GATES[x].n===2))types.push('AND');if(!types.some(x=>GATES[x].n===1&&x!==g)&&n===1)types.push(g==='NOT'?'BUF':'NOT');
-  const cfg={inputs:n===1?1:2,sockets:pi?2:1,fixed:0,decoys:1,outputs:1,cases:1,maxSols:1,types,must:[g],p1:n===1?1:0.15};
+  const cfg={inputs:n===1?(pi?2:1):2,sockets:pi?2:1,fixed:0,decoys:1,outputs:n===1&&pi?2:1,cases:1,maxSols:1,types,must:[g],p1:n===1?1:0.15};
   const vary=L=>{if(Object.keys(L.tray).length>=2)return L;const alts=[...types,...ALL].filter(x=>x!==g&&GATES[x].n===n);for(const alt of alts){L.tray[alt]=(L.tray[alt]||0)+1;if(solve(L,2).length===1)return L;delete L.tray[alt];}return L;};
   for(let k=0;k<40;k++){const L=generate(cfg,seed+k*7919,key);if(L.gates.some(x=>x.hid===g)){L.tier='learn';return vary(L);}}
   const L=generate({...cfg,cases:1},seed,key);L.tier='learn';return L;
