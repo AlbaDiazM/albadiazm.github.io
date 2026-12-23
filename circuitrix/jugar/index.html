@@ -2720,7 +2720,11 @@ function orthoRoute(specs,GE,abs){
     const r=roundPath(out,16);sp.d=r.d;sp.pts=r.pts;}
   return specs;
 }
-function geoFor(abs,sp){const el=$('#bw');const r=el?el.getBoundingClientRect():{width:0,height:0};const key=Math.round(r.width)+'x'+Math.round(r.height);
+/* The layout is chosen once per level and screen size. It is NOT re-chosen when the board area changes height
+   during play (e.g. the hint bar going from two lines to one), so the circuit never jumps between shapes mid-level. */
+function geoFor(abs,sp){const el=$('#bw');const r=el?el.getBoundingClientRect():{width:0,height:0};
+  if(!r.width||!r.height)return G.geo||chooseGeo(abs,sp);
+  const key=innerWidth+'x'+innerHeight;
   if(!G.geo||G.geoKey!==key){G.geo=chooseGeo(abs,sp);G.geoKey=key;}return G.geo;}
 
 function boardVertical(){const bw=$('#bw');if(!bw||!G||!G.lay)return false;const r=bw.getBoundingClientRect();const {pos,outCol}=G.lay;let a=1e9,b=-1e9;for(const k in pos){a=Math.min(a,pos[k].v);b=Math.max(b,pos[k].v);}const su=outCol*CW+130,sv=b-a+150;const h=Math.min(r.width/su,r.height/sv),v=Math.min(r.width/sv,r.height/su);return v>h*1.05;}
