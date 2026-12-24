@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sambi: colorear, puzzles y juegos para niños · TrendMob Games</title>
+<meta name="description" content="Sambi es una app para niños de 3 a 5 años: dibujos para colorear, puzzles y juegos para aprender. Sin anuncios, sin suscripción y sin internet.">
+<meta property="og:title" content="Sambi: colorear, puzzles y juegos para niños">
+<meta property="og:description" content="Sin anuncios, sin suscripción y sin internet. Para niños de 3 a 5 años.">
+<meta property="og:image" content="https://albadiazmartin.com/sambi/img/hero.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link href="fonts/fredoka.css" rel="stylesheet">
+<style>
+:root{--bg:#fdf1d8;--card:#fffaf0;--ink:#3a2a5c;--muted:#7a5a8a;--line:#ecdcb6;--pink:#ff6fa5;--purple:#8a4dff;--blue:#3fa7f5;--green:#4cc35a;--orange:#ff8a00}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Fredoka,system-ui,sans-serif}
+a{color:var(--purple)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(253,241,216,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;height:62px}
+header img{width:40px;height:40px;border-radius:11px}
+header b{font-size:1.3rem;font-weight:700}
+header nav{margin-left:auto;display:flex;gap:6px}
+header nav button{background:none;border:2px solid var(--line);color:var(--muted);border-radius:99px;padding:5px 13px;font:inherit;font-size:.9rem;cursor:pointer;min-height:40px}
+header nav button.on{background:var(--purple);border-color:var(--purple);color:#fff;font-weight:700}
+.hero{padding:40px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:center}
+h1{margin:0 0 12px;font-size:clamp(2rem,4.8vw,3.3rem);line-height:1.08;font-weight:700}
+h1 span:nth-child(1){color:#e8504a}h1 span:nth-child(2){color:#f08a2a}h1 span:nth-child(3){color:#e8b422}h1 span:nth-child(4){color:#4cae4f}h1 span:nth-child(5){color:#3f8fd6}
+.lead{font-size:1.2rem;margin:0 0 20px;max-width:28em}
+.soon{display:inline-block;background:var(--ink);color:#fff;border-radius:16px;padding:12px 22px;font-weight:700;font-size:1.05rem}
+.art{border-radius:24px;overflow:hidden;border:5px solid #fff;box-shadow:0 10px 0 rgba(90,50,20,.12)}
+.art img{display:block;width:100%;height:auto}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px 0 40px}
+.three div{border-radius:22px;padding:20px;color:#fff;font-weight:700;font-size:1.25rem;line-height:1.2;box-shadow:0 7px 0 rgba(0,0,0,.14)}
+.three small{display:block;font-weight:500;font-size:.98rem;margin-top:6px;opacity:.95}
+.three div:nth-child(1){background:var(--pink)}.three div:nth-child(2){background:var(--purple)}.three div:nth-child(3){background:var(--blue)}
+h2{font-size:1.8rem;margin:0 0 16px;font-weight:700}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:44px}
+.shots figure{margin:0;background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption{padding:10px 14px;font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:44px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px 24px}
+.box ul{margin:0;padding-left:20px}.box li{margin:6px 0}
+footer{border-top:2px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.95rem}
+footer a{margin-right:16px}
+html[lang=es] [data-l=en],html[lang=en] [data-l=es]{display:none!important}
+.three div>span{display:block}
+@media (max-width:760px){.hero .wrap,.cols{grid-template-columns:1fr}.three,.shots{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="img/icon.png" alt=""><b>Sambi</b>
+<nav><button id="bes" class="on">ES</button><button id="ben">EN</button></nav></div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1><span>S</span><span>a</span><span>m</span><span>b</span><span>i</span></h1>
+    <p class="lead" data-l="es">Dibujos para colorear, puzzles y juegos para aprender, pensados para niños de 3 a 5 años.</p>
+    <p class="lead" data-l="en">Coloring pictures, puzzles and learning games made for children aged 3 to 5.</p>
+    <span class="soon" data-l="es">Próximamente en Google Play</span>
+    <span class="soon" data-l="en">Coming soon to Google Play</span>
+  </div>
+  <div class="art"><img src="img/hero.webp" alt="Sambi" width="1024" height="500"></div>
+</div></section>
+
+<div class="wrap">
+<div class="three">
+  <div><span data-l="es">Sin anuncios</span><span data-l="en">No ads</span><small data-l="es">Ni anuncios ni enlaces a otras apps.</small><small data-l="en">No ads and no links to other apps.</small></div>
+  <div><span data-l="es">Un solo pago</span><span data-l="en">One payment</span><small data-l="es">Sin suscripción. Todos los juegos son gratis.</small><small data-l="en">No subscription. Every game is free.</small></div>
+  <div><span data-l="es">Sin internet</span><span data-l="en">Works offline</span><small data-l="es">Funciona en el coche, en el avión y en la sala de espera.</small><small data-l="en">Works in the car, on a plane and in the waiting room.</small></div>
+</div>
+
+<h2 data-l="es">Qué hay dentro</h2><h2 data-l="en">What is inside</h2>
+<div class="shots">
+  <figure><img src="img/s1.webp" alt="" width="960" height="540" loading="lazy"><figcaption><span data-l="es">Más de 100 dibujos para colorear</span><span data-l="en">More than 100 coloring pictures</span></figcaption></figure>
+  <figure><img src="img/s2.webp" alt="" width="960" height="540" loading="lazy"><figcaption><span data-l="es">Puzzles de 4, 9 y 16 piezas</span><span data-l="en">Jigsaws with 4, 9 and 16 pieces</span></figcaption></figure>
+  <figure><img src="img/s3.webp" alt="" width="960" height="540" loading="lazy"><figcaption><span data-l="es">Formas, colores y tamaños</span><span data-l="en">Shapes, colours and sizes</span></figcaption></figure>
+  <figure><img src="img/s4.webp" alt="" width="960" height="540" loading="lazy"><figcaption><span data-l="es">10 juegos para elegir</span><span data-l="en">10 games to choose from</span></figcaption></figure>
+  <figure><img src="img/s5.webp" alt="" width="960" height="540" loading="lazy"><figcaption><span data-l="es">Mi bebé</span><span data-l="en">My baby</span></figcaption></figure>
+  <figure><img src="img/s6.webp" alt="" width="960" height="540" loading="lazy"><figcaption><span data-l="es">Música y baile</span><span data-l="en">Music and dance</span></figcaption></figure>
+</div>
+
+<div class="cols">
+  <div class="box">
+    <h2 data-l="es">Para los niños</h2><h2 data-l="en">For children</h2>
+    <ul data-l="es"><li>Rellenar con un toque, ceras, pincel, pegatinas, sellos y letras.</li><li>Goma y botón de deshacer.</li><li>Unir puntos, colorear por números y seguir las líneas.</li><li>Laberintos, tangram, sombras, piano, pizza y camión de bomberos.</li><li>Estrellas y un álbum de pegatinas.</li></ul>
+    <ul data-l="en"><li>Tap to fill, crayons, brush, stickers, stamps and letters.</li><li>Eraser and undo button.</li><li>Dot-to-dot, color by number and line tracing.</li><li>Mazes, tangram, shadows, piano, pizza and fire truck.</li><li>Stars and a sticker album.</li></ul>
+  </div>
+  <div class="box">
+    <h2 data-l="es">Para los padres</h2><h2 data-l="en">For parents</h2>
+    <ul data-l="es"><li>Sin cuenta y sin recoger datos personales.</li><li>Pregunta para adultos antes de comprar, compartir o imprimir.</li><li>Límite de tiempo diario y modo «un solo juego».</li><li>Hasta 3 niños, cada uno con sus dibujos y estrellas.</li><li>Menús en 16 idiomas.</li></ul>
+    <ul data-l="en"><li>No account and no personal data collected.</li><li>A grown-ups question before buying, sharing or printing.</li><li>Daily time limit and a single-game mode.</li><li>Up to 3 children, each with their own pictures and stars.</li><li>Menus in 16 languages.</li></ul>
+  </div>
+</div>
+</div>
+
+<footer><div class="wrap">
+  <a href="privacy.html"><span data-l="es">Política de privacidad</span><span data-l="en">Privacy policy</span></a>
+  <a href="mailto:trendmobgames@gmail.com">trendmobgames@gmail.com</a>
+  <a href="../">albadiazmartin.com</a>
+  <p>© TrendMob Games</p>
+</div></footer>
+<script>
+(function(){var want=(new URLSearchParams(location.search).get('lang')||(navigator.language||'es').slice(0,2));set(want==='es'?'es':'en');
+function set(l){document.documentElement.lang=l;document.getElementById('bes').className=l==='es'?'on':'';document.getElementById('ben').className=l==='en'?'on':'';}
+document.getElementById('bes').onclick=function(){set('es')};document.getElementById('ben').onclick=function(){set('en')};})();
+</script>
+</body>
+</html>
