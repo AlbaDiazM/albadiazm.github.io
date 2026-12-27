@@ -1774,6 +1774,18 @@ function worldUnlocked(w){if(P.set.preview||P.dev)return true;if(P.skipBasics&&w
 const canSkipBasics=()=>!P.skipBasics&&!P.set.preview&&!P.dev&&[1,2,3].some(w=>!worldUnlocked(w));
 function basicsOffer(after){const m=modal(`<h2>🎓 ${t('bsT')}</h2><p>${t('bsS')}</p><div class="mbtns"><button class="btn" data-a="no">${t('cancel')}</button><button class="btn pri" data-a="yes">${t('bsOk')}</button></div>`);
   m.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;closeModal();if(a.dataset.a!=='yes')return;P.skipBasics=Date.now();saveP();track('skip_basics');sfx('star');toast(t('bsDone'));if(after)after();});}
+/* owner panel: 7 taps on the logo → password → every level open + hint refills */
+const devHash=v=>{let x=2166136261;for(const c of 'cx:'+v){x^=c.codePointAt(0);x=Math.imul(x,16777619)>>>0;}return x.toString(36);};
+function devPanel(){const m=modal(`<h2>🔓 Modo creadora</h2><p>Todos los niveles están abiertos.</p><p style="margin:6px 0 0">💡 Pistas: <b id="devhn">${P.hints}</b></p><div class="mbtns"><button class="btn pri" data-a="h100">💡 Añadir 100 pistas</button></div><div class="mbtns"><button class="btn" data-a="off">Cerrar el modo creadora</button><button class="btn" data-a="ok">${t('ok')}</button></div>`);
+  m.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
+    if(k==='h100'){P.hints=(P.hints|0)+100;saveP();sfx('star');$('#devhn').textContent=P.hints;$$('.hintn').forEach(x=>x.textContent=P.set.relax?'∞':P.hints);toast('+100 💡');return;}
+    closeModal();if(k==='off'){P.dev=0;P.set.preview=0;saveP();toast('Modo creadora cerrado');}if(SCR&&SCR.name==='home')go('home');});}
+function devGate(){if(P.dev){devPanel();return;}
+  const m=modal(`<h2>🔒</h2><input id="devpw" class="inp" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;font-size:17px;padding:10px;border-radius:10px;border:1px solid #3a4a66;background:#0d1626;color:#fff;box-sizing:border-box" aria-label="Contraseña" placeholder="Contraseña"><div class="mbtns"><button class="btn" data-a="no">${t('cancel')}</button><button class="btn pri" data-a="go">${t('ok')}</button></div>`);
+  const inp=$('#devpw');setTimeout(()=>inp&&inp.focus(),60);
+  const tryIt=()=>{if(devHash(inp.value.trim())==='9sbucx'){P.dev=1;saveP();sfx('win');closeModal();devPanel();}else{sfx('err');inp.value='';toast('Contraseña incorrecta');}};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')tryIt();});
+  m.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='no'){closeModal();return;}tryIt();});}
 function levelUnlocked(w,i){if(P.set.preview||P.dev)return true;if(!worldUnlocked(w))return false;return i<2||!!P.lv[wKey(w,i-1)]||!!P.lv[wKey(w,i-2)];}
 function nextLevel(){for(let w=0;w<WORLDS.length;w++){if(!worldUnlocked(w))continue;for(let i=0;i<10;i++)if(!P.lv[wKey(w,i)]&&levelUnlocked(w,i))return[w,i];}return null;}
 function todayStr0(d=new Date()){const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());}
@@ -2356,7 +2368,7 @@ function rHome(s){
    </div>
   </div>`;
   $('#play',s).onclick=()=>{sfx('click');ac();if(nx)startLevel(wKey(nx[0],nx[1]),'world');else go('levels',{w:0});};
-  {let n=0,tm=0;$('.hlogo .logo',s).onclick=()=>{clearTimeout(tm);tm=setTimeout(()=>n=0,2500);if(++n>=7){n=0;P.dev=P.dev?0:1;if(!P.dev)P.set.preview=0;saveP();sfx('win');toast(P.dev?'Developer mode ON · see Settings':'Developer mode off','ach');}};}
+  {let n=0,tm=0;$('.hlogo .logo',s).onclick=()=>{clearTimeout(tm);tm=setTimeout(()=>n=0,2500);if(++n>=7){n=0;devGate();}};}
   if(!dd&&$('#hdd',s))$('#hdd',s).classList.add('hot');
   $('#dreward',s).onclick=()=>{sfx('click');ac();loginModal();};
   $('#hcity',s).onclick=()=>{sfx('click');ac();go('city');};$('#hbot',s).onclick=()=>{sfx('click');const an=affordNudge();go('robot',an?{slot:an.slot}:{});};
@@ -2550,7 +2562,7 @@ function rSettings(s){
      <div class="mbtns" style="margin-top:8px"><button class="btn" id="exp">${t('export')}</button><button class="btn" id="imp">${t('import')}</button></div>
      <div class="mbtns"><button class="btn danger" id="wipe">${t('resetAll')}</button></div></div>
    ${P.dev?`<div class="card"><h3>${t('labT')}</h3><p class="small" style="margin:0 0 10px">${t('labD')}</p>
-     <div class="mbtns"><button class="btn" id="labc">${t('labCoins')}</button><button class="btn" id="labd">${t('labDay')}</button><button class="btn danger" id="labr">${t('labReset')}</button></div><div class="mbtns"><button class="btn" id="devoff">Exit developer mode</button></div>
+     <div class="mbtns"><button class="btn" id="labc">${t('labCoins')}</button><button class="btn" id="labh">+100 💡</button><button class="btn" id="labd">${t('labDay')}</button><button class="btn danger" id="labr">${t('labReset')}</button></div><div class="mbtns"><button class="btn" id="devoff">Exit developer mode</button></div>
      <p class="small" style="margin:10px 0 4px"><b>${t('labEvents')}</b> · coins ${E().coins} · sessions ${E().sessions} · day +${E().dayOff}</p>
      <div class="evs">${Object.entries(E().ev).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('')||'—'}</div></div>`:''}
   </div></div>`;
@@ -2564,6 +2576,7 @@ function rSettings(s){
     try{await navigator.clipboard.writeText(code);toast(t('copied'));}catch(e){toast(t('copyFail'));}};
   $('#imp',s).onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#code',s).value.trim()))));if(!o||o.v!==1)throw 0;P=merge(defP(),o);saveP();applySettings();toast(t('imported'));go('settings');}catch(e){toast(t('importBad'));sfx('err');}};
   if(P.dev){$('#labc',s).onclick=()=>{addCoins(500,'lab');go('settings');};
+  $('#labh',s).onclick=()=>{P.hints=(P.hints|0)+100;saveP();toast('+100 💡');go('settings');};
   $('#labd',s).onclick=()=>{E().dayOff++;saveP();applyFreeze();toast('Day → '+todayStr());go('settings');};
   $('#labr',s).onclick=()=>{P.eco=ecoDef();saveP();applySkin();go('settings');};
   $('#devoff',s).onclick=()=>{P.dev=0;P.set.preview=0;saveP();toast('Developer mode off');go('settings');};}
