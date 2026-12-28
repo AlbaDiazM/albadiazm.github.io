@@ -1685,7 +1685,9 @@ const XLV={
  '11-8':{seq:1,nIn:1,inLabels:['C'],cases:[[0],[1],[0],[1],[0],[1]],gates:[S1([0],'TFF'),S1([1],'TFF'),S1([1,2],'AND')],outputs:[{src:3}],tray:{TFF:2,NOT:1,AND:1,OR:1,XOR:1}},
  '11-9':{seq:1,nIn:3,inLabels:['P','S','R'],cases:[[0,0,0],[1,0,0],[0,0,0],[0,1,0],[0,0,0],[0,0,1]],gates:[S1([0],'TFF'),S1([1,2],'SR'),S1([3,4],'PNP')],outputs:[{src:5},{src:4}],tray:{TFF:1,SR:1,PNP:1,NPN:1,DFF:1}},
 };
-WORLDS.push({types:['NPN','PNP','X2','X3','SUM','DIF','CMP'],color:'#ff8552',icon:'NPN'},{types:['SR','DFF','TFF'],color:'#5b9cff',icon:'DFF'});
+/* electronics pack (worlds 11-12 and its academy lessons) is switched off for now: set ELEC_PACK=true to bring it back */
+const ELEC_PACK=false;
+if(ELEC_PACK)WORLDS.push({types:['NPN','PNP','X2','X3','SUM','DIF','CMP'],color:'#ff8552',icon:'NPN'},{types:['SR','DFF','TFF'],color:'#5b9cff',icon:'DFF'});
 const REQW={7:1,8:4,9:6,10:2,11:10};
 const reqWorld=w=>REQW[w]!=null?REQW[w]:w-1;
 const lockMsg=w=>reqWorld(w)===w-1?t('lockedW'):t('lockedWn',reqWorld(w)+1);
@@ -4145,7 +4147,7 @@ function LRN(){P.learn=P.learn||{};return P.learn;}
 const learnedN=()=>LESSONS.filter(g=>LRN()[g]).length;
 const twoP=g=>GATES[g].n>1&&!isExt(g);
 /* ---------- electronics pack: lessons ---------- */
-const ELESSONS=['NPN','PNP','X2','SUM','DIF','CMP','SR','DFF','TFF'];
+const ELESSONS=ELEC_PACK?['NPN','PNP','X2','SUM','DIF','CMP','SR','DFF','TFF']:[];
 const lessonOf=ty=>ty==='X3'?'X2':ty;const hasLesson=ty=>LESSONS.includes(ty)||ELESSONS.includes(lessonOf(ty));
 const elearnedN=()=>ELESSONS.filter(g=>LRN()[g]).length;
 const XLES={
@@ -4213,8 +4215,8 @@ function rAcademy(s){
    <div class="shsec">${t('acadGates')}</div>
    <div class="lgrid">${LESSONS.map((g,i)=>{const done=LRN()[g];const open=true;
      return`<button class="lcard ${done?'done':''} ${open?'':'lk'}" data-g="${g}" style="--gc:${GC[g]}"><div class="lci"><img src="${AS('g_'+g)}" alt=""></div><b>${g}</b><span>${t('gate_'+g)}</span><em>${done?'✓ '+t('learned'):open?t('lesson1m'):'🔒'}</em></button>`;}).join('')}</div>
-   <div class="shsec">${t('acadElec')} <span class="shn">${elearnedN()}/${ELESSONS.length}</span></div>
-   <div class="lgrid">${ELESSONS.map(g=>{const done=LRN()[g];
+   ${ELESSONS.length?`<div class="shsec">${t('acadElec')} <span class="shn">${elearnedN()}/${ELESSONS.length}</span></div>`:''}
+   <div class="lgrid"${ELESSONS.length?'':' hidden'}>${ELESSONS.map(g=>{const done=LRN()[g];
      return`<button class="lcard ${done?'done':''}" data-g="${g}" style="--gc:${GC[g]}"><div class="lci"><img src="${AS('g_'+g)}" alt=""></div><b>${GNM(g)}</b><span>${t('gate_'+g)}</span><em>${done?'✓ '+t('learned'):t('lesson1m')}</em></button>`;}).join('')}</div>
    <p class="small" style="text-align:center">${t('acadNote')}</p>
   </div></div>`;
@@ -4517,6 +4519,7 @@ const CITY=[
  [[2,18,46,'chim'],[22,14,72,'sign'],[38,22,58,'light'],[62,14,84,'spire'],[78,20,50,'chim']],
  [[2,14,60,'clock'],[18,16,48],[36,30,92,'core'],[68,14,66,'sign'],[84,14,44,'light']]
 ];
+CITY.length=Math.min(CITY.length,WORLDS.length);
 const CITY_REWARD=[['hat','hard'],['neck','bow'],['face','mono'],['face','gogg'],['face','shades'],['hat','prop'],['hat','crown'],['paint','gold'],['paint','ruby'],['paint','neon'],['paint','copper'],['paint','chrome']];
 function districtSVG(w,ox,cls=''){
   const sol=P.set.preview?10:worldSolved(w),done=sol===10,un=worldUnlocked(w);const col=WORLDS[w].color;const GY=112;
