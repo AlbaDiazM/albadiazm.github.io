@@ -1795,13 +1795,15 @@ function todayStr(d=new Date()){const x=new Date(d);x.setDate(x.getDate()+((P&&P
 
 /* ---------- audio ---------- */
 let AC=null,musicTimer=null;
-function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC;}
+/* master bus: everything goes through a soft limiter so overlapping sounds never clip (clipping = crackle on phones) */
+let OUTN=null;function OUT(a){if(OUTN&&OUTN.context===a)return OUTN;try{const c=a.createDynamicsCompressor();c.threshold.value=-14;c.knee.value=12;c.ratio.value=6;c.attack.value=.003;c.release.value=.2;const g=a.createGain();g.gain.value=.85;c.connect(g).connect(a.destination);OUTN=c;}catch(e){OUTN=a.destination;}return OUTN;}
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;try{AC=new C({latencyHint:'playback'});}catch(e){try{AC=new C();}catch(e2){}}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC;}
 function tone(f,dur=.12,type='sine',vol=.15,when=0,f2=null){
   const a=ac();if(!a)return;const t0=a.currentTime+when;
   const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);
   if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.008);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
-  o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur+.02);
+  o.connect(g).connect(OUT(a));o.start(t0);o.stop(t0+dur+.02);
 }
 function sfx(k){
   if(!P.set.sound)return;
@@ -1855,19 +1857,20 @@ function makePhrase(kind,idx,shift){
 const WTEMPO=[100,104,108,96,110,104,116],WSHIFT=[0,2,-3,5,-2,3,-5];
 const MUS={track:'menu',step:0,next:0,timer:null,noise:null,gain:null};
 function musNoise(a){if(MUS.noise)return MUS.noise;const b=a.createBuffer(1,a.sampleRate*.5,a.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return MUS.noise=b;}
+function musLP(a){if(MUS.lp&&MUS.lp._g===MUS.gain)return MUS.lp;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=2400;f.Q.value=.6;f.connect(MUS.gain);f._g=MUS.gain;return MUS.lp=f;}
 function musNote(a,f,t,dur,type,vol){if(!f)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.005);g.gain.setValueAtTime(vol*.7,t+dur*.5);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(MUS.gain);o.start(t);o.stop(t+dur+.02);}
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.005);g.gain.setValueAtTime(vol*.7,t+dur*.5);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(type==='square'?musLP(a):MUS.gain);o.start(t);o.stop(t+dur+.02);}
 function musDrum(a,ch,t){
-  if(ch==='k'){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(MUS.gain);o.start(t);o.stop(t+.15);return;}
+  if(ch==='k'){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.6,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(MUS.gain);o.start(t);o.stop(t+.15);return;}
   if(ch==='h'||ch==='s'){const src=a.createBufferSource();src.buffer=musNoise(a);const f=a.createBiquadFilter();f.type=ch==='h'?'highpass':'bandpass';f.frequency.value=ch==='h'?7000:1800;
-    const g=a.createGain();const v=ch==='h'?.18:.4,d=ch==='h'?.04:.11;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);src.connect(f).connect(g).connect(MUS.gain);src.start(t);src.stop(t+d+.02);}
+    const g=a.createGain();const v=ch==='h'?.11:.28,d=ch==='h'?.04:.11;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.003);g.gain.exponentialRampToValueAtTime(.001,t+d);src.connect(f).connect(g).connect(MUS.gain);src.start(t);src.stop(t+d+.02);}
 }
 function musTick(){
   const a=AC;if(!a||!P.set.music)return;
   const kind=MUS.track;const w=(kind==='game'&&G&&/^\d+-/.test(G.key))?(+G.key.split('-')[0])%WTEMPO.length:0;
   const bpm=(kind==='menu'?132:(G&&G.mode!=='world'?106:WTEMPO[w]))+(kind==='game'?Math.min(4,Math.max(0,combo()-1))*4:0);const stepDur=60/bpm/2;
   if(MUS.next<a.currentTime)MUS.next=a.currentTime+.05;
-  while(MUS.next<a.currentTime+.15){
+  while(MUS.next<a.currentTime+.32){
     const i=MUS.step%32;if(i===0||!MUS.ph){MUS.ph=makePhrase(kind,MUS.pi=(MUS.pi||0)+1,kind==='game'?WSHIFT[w]:0);}
     const ph=MUS.ph,t=MUS.next,vol=kind==='game'?.7:1;
     musNote(a,ph.lead[i],t,stepDur*.9,'square',.05*vol);
@@ -1882,7 +1885,7 @@ function setMusic(on){
   clearInterval(MUS.timer);MUS.timer=null;musicTimer=null;
   if(MUS.gain){try{MUS.gain.gain.setTargetAtTime(0,AC.currentTime,.05);}catch(e){}}
   if(!on)return;const a=ac();if(!a)return;
-  MUS.gain=a.createGain();MUS.gain.gain.value=0;MUS.gain.connect(a.destination);MUS.gain.gain.setTargetAtTime(.55,a.currentTime,.3);
+  MUS.gain=a.createGain();MUS.gain.gain.value=0;MUS.gain.connect(OUT(a));MUS.gain.gain.setTargetAtTime(.4,a.currentTime,.3);
   MUS.next=a.currentTime+.08;MUS.timer=setInterval(musTick,25);musicTimer=MUS.timer;
 }
 function musicTrack(name){if(MUS.track===name&&name!=='game')return;MUS.track=name;MUS.step=0;MUS.ph=null;MUS.pi=0;if(P.set.music&&MUS.timer){setMusic(1);}}
@@ -4658,7 +4661,7 @@ function modeTimeout(){
 function boom(){const a=ac();if(!a||!P.set.sound)return;const t0=a.currentTime;const len=a.sampleRate*1.4;const buf=a.createBuffer(1,len,a.sampleRate);const d=buf.getChannelData(0);
   for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4);
   const s=a.createBufferSource();s.buffer=buf;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(900,t0);f.frequency.exponentialRampToValueAtTime(60,t0+1.3);
-  const g=a.createGain();g.gain.setValueAtTime(.55,t0);g.gain.exponentialRampToValueAtTime(.001,t0+1.4);s.connect(f).connect(g).connect(a.destination);s.start(t0);
+  const g=a.createGain();g.gain.setValueAtTime(.55,t0);g.gain.exponentialRampToValueAtTime(.001,t0+1.4);s.connect(f).connect(g).connect(OUT(a));s.start(t0);
   tone(70,.9,'sine',.25,0,30);}
 function explode(){
   boom();vib([250,80,400]);botSay('boom',null,5000);
