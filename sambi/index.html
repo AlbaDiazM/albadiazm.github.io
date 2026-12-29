@@ -38,7 +38,6 @@ p{margin:0}
 
 /* top bar */
 .top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.top a.home{text-decoration:none;color:var(--soft);font-size:16px}
 .lang{display:flex;background:#fff;border-radius:99px;padding:4px;box-shadow:inset 0 0 0 2px #F1E3C8}
 .lang button{all:unset;cursor:pointer;padding:4px 14px;border-radius:99px;font-size:15px;color:var(--soft)}
 .lang button[aria-pressed=true]{background:var(--plum);color:#fff}
@@ -46,12 +45,9 @@ p{margin:0}
 /* hero: the painted name is the one loud thing on the page */
 .hero{position:relative;padding:10px 0 0;overflow:hidden}
 .hero .w{display:grid;grid-template-columns:1.25fr .75fr;align-items:end;gap:10px}
-.name{display:flex;align-items:flex-end;font-size:clamp(110px,19vw,250px);line-height:1;margin:0 0 10px -.04em}
-.name span{display:block;cursor:pointer;transform-origin:50% 100%}
-.name img{height:100%;width:100%}
-.name span.pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{0%{transform:scale(1)}30%{transform:scale(1.12,.86)}60%{transform:scale(.94,1.1) translateY(-8%)}100%{transform:none}}
-.hero h1{font-weight:800;font-size:clamp(26px,3.2vw,38px);line-height:1.12;margin:0 0 12px;max-width:16em}
+.logo{margin:0 0 14px -1%;width:min(100%,620px)}
+.logo img{width:100%;height:auto}
+.hero .sub{font-weight:800;font-size:clamp(26px,3.2vw,38px);line-height:1.12;margin:0 0 12px;max-width:16em}
 .hero .lead{margin-bottom:26px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:46px}
 .play{display:inline-flex;align-items:center;gap:12px;background:var(--plum);color:#fff;text-decoration:none;border-radius:18px;padding:12px 22px 12px 16px;box-shadow:0 6px 0 #22173a}
@@ -112,19 +108,17 @@ html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
   body{font-size:17px}
   .hero .w{grid-template-columns:1fr}
   .girl{width:96px;grid-row:1;justify-self:end;margin:-18px 8px -4px}
-  .name{font-size:28vw}
   .tiles{grid-template-columns:repeat(3,1fr)}
   .price .w{grid-template-columns:1fr;justify-items:start}
   .tag{width:180px}.tag b{font-size:50px}
 }
-@media (prefers-reduced-motion:reduce){.name span.pop{animation:none}.strip{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.strip{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <div class="w top">
-  <a class="home" href="/"><span lang="es">albadiazmartin.com</span><span lang="en">albadiazmartin.com</span></a>
-  <div class="lang" role="group" aria-label="Idioma / Language">
+  <span></span>  <div class="lang" role="group" aria-label="Idioma / Language">
     <button type="button" data-set="es" aria-pressed="true">ES</button>
     <button type="button" data-set="en" aria-pressed="false">EN</button>
   </div>
@@ -133,14 +127,8 @@ html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
 <header class="hero">
   <div class="w">
     <div>
-      <div class="name" role="img" aria-label="Sambi">
-        <span style="width:.6071em;height:.7464em;margin-bottom:-.021em"><img src="img/abc/U_s.webp" alt=""></span>
-        <span style="width:.6964em;height:.6429em;margin-bottom:-.0087em"><img src="img/abc/L_a.webp" alt=""></span>
-        <span style="width:.8179em;height:.5964em;margin-bottom:-.0007em"><img src="img/abc/L_m.webp" alt=""></span>
-        <span style="width:.6071em;height:.8036em;margin-bottom:-.0072em"><img src="img/abc/L_b.webp" alt=""></span>
-        <span style="width:.3071em;height:.8036em;margin-bottom:-.0093em"><img src="img/abc/L_i.webp" alt=""></span>
-      </div>
-      <h1><span lang="es">Colorear, jugar y aprender para niños de 3 a 5 años.</span><span lang="en">Color, play and learn, for kids aged 3 to 5.</span></h1>
+      <h1 class="logo"><img src="img/logo.webp" alt="Sambi" width="1200" height="326"></h1>
+      <h2 class="sub"><span lang="es">Colorear, jugar y aprender para niños de 3 a 5 años.</span><span lang="en">Color, play and learn, for kids aged 3 to 5.</span></h2>
       <p class="lead"><span lang="es">Dibujos pintados a mano, puzzles, música y un bebé al que cuidar. Sin anuncios, sin suscripción y sin internet.</span><span lang="en">Hand-painted pictures, puzzles, music and a baby to look after. No ads, no subscription and no internet needed.</span></p>
       <div class="cta">
         <a class="play" href="#precio">
@@ -239,7 +227,6 @@ html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
   setLang(saved||((navigator.language||'es').slice(0,2)==='es'?'es':'en'));
   document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.set);};});
   document.querySelectorAll('.arrows button').forEach(function(b){b.onclick=function(){strip.scrollBy({left:+b.dataset.dir*strip.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});};});
-  document.querySelectorAll('.name span').forEach(function(s){s.addEventListener('click',function(){s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop');});});
 })();
 </script>
 </body>
