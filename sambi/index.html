@@ -160,7 +160,7 @@ html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
 <section class="film" id="video" aria-labelledby="t-video">
   <div class="w">
     <h2 id="t-video"><span lang="es">Sambi en 30 segundos</span><span lang="en">Sambi in 30 seconds</span></h2>
-    <p class="lead"><span lang="es">Pinta un unicornio, viste a Sambi, da de comer al bebé, prepara una pizza y sal a la carretera.</span><span lang="en">Paint a unicorn, dress Sambi up, feed the baby, make a pizza and hit the road. The voice in the video is in Spanish.</span></p>
+    <p class="lead"><span lang="es">Pinta un unicornio, viste a Sambi, da de comer al bebé, prepara una pizza y sal a la carretera.</span><span lang="en">Paint a unicorn, dress Sambi up, feed the baby, make a pizza and hit the road.</span></p>
     <video controls playsinline preload="none" width="1280" height="720" poster="video/portada-es.webp" src="video/sambi-es.mp4" aria-label="Vídeo de Sambi / Sambi video"></video>
   </div>
 </section>
@@ -265,6 +265,8 @@ html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
   var html=document.documentElement,strip=document.getElementById('strip');
   function setLang(l){
     html.lang=l;
+    var v=document.querySelector('.film video'),src='video/sambi-'+l+'.mp4';
+    if(v.getAttribute('src')!==src){v.poster='video/portada-'+l+'.webp';v.src=src;}
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l);});
     var alts=l==='es'?['¿De qué color será tu unicornio?','Descubre el dibujo pieza a pieza','Los 10 juegos de Sambi','Conducir y recoger estrellas','Mi bebé: lavarse los dientes','Bailando aprendo: los números','Hexágonos','Bichitos']
                       :['What color is your unicorn?','Your art studio, your rules','Make way for the fire truck','Reveal the picture, piece by piece','Connect the dots from 1 to 10','What shall we play today?'];
