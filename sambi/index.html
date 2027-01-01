@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sambi: colorear, puzzles y juegos para niños de 3 a 5 años</title>
-<meta name="description" content="Sambi es una app para niños de 3 a 5 años con dibujos para colorear, puzzles y juegos para aprender. Sin anuncios, sin suscripción y sin internet. Un solo pago de 3,99 €.">
+<title>Sambi: colorear, jugar y aprender para niños de 3 a 5 años</title>
+<meta name="description" content="Sambi es una app para niños de 3 a 5 años: más de 200 dibujos para colorear, 10 juegos, puzles, piano y primeras palabras en español, inglés y francés. Sin anuncios, sin suscripción y sin internet.">
 <meta property="og:title" content="Sambi: colorear, jugar y aprender">
-<meta property="og:description" content="Para niños de 3 a 5 años. Sin anuncios, sin suscripción y sin internet.">
-<meta property="og:image" content="https://albadiazmartin.com/sambi/img/hero.webp">
+<meta property="og:description" content="Más de 200 dibujos, 10 juegos, puzles y piano para niños de 3 a 5 años. Sin anuncios, sin suscripción y sin internet.">
+<meta property="og:image" content="https://albadiazmartin.com/sambi/img/portada.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
@@ -64,10 +64,15 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){.girl{animation:none;background:url(img/wave1.webp) center/contain no-repeat}}
 .ground{height:26px;background:var(--blue);border-radius:50% 50% 0 0/100% 100% 0 0;margin-top:-6px}
 
+/* video */
+.film{background:var(--blue);color:#fff;padding:44px 0 30px;margin-top:-1px}
+.film .lead{color:#fff}
+.film video{display:block;width:min(100%,960px);height:auto;aspect-ratio:16/9;margin:26px auto 0;border-radius:26px;border:8px solid #fff;background:#fff}
+
 /* screenshots */
 .shots{background:var(--blue);padding:34px 0 60px;color:#fff}
 .shots h2{color:#fff}
-.shots .lead{color:#F2FBE9}
+.shots .lead{color:#fff}
 .strip{display:grid;align-items:start;grid-auto-flow:column;grid-auto-columns:min(78%,640px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(20px,(100% - 1120px)/2) 16px;scrollbar-width:thin;scrollbar-color:#fff6 transparent}
 .strip img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;border:6px solid #fff;scroll-snap-align:center;background:#fff}
 .arrows{display:flex;gap:10px;justify-content:flex-end}
@@ -75,9 +80,12 @@ p{margin:0}
 
 /* what's inside: her painted module tiles */
 .inside{padding:70px 0 40px}
-.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:18px 14px;margin-top:30px;list-style:none;padding:0}
-.tiles li{text-align:center;font-size:16px;line-height:1.15}
-.tiles img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;margin-bottom:8px}
+.grp{display:grid;grid-template-columns:270px 1fr;gap:18px 44px;align-items:start;padding-top:38px;margin-top:38px;border-top:3px dotted #E9D9B8}
+.grp h3{font-weight:800;font-size:27px;line-height:1.2;margin:0 0 8px}
+.grp p{color:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:18px 16px;margin:0;list-style:none;padding:0}
+.tiles li{text-align:center;font-weight:700;font-size:16px;line-height:1.2}
+.tiles img{width:100%;height:auto;aspect-ratio:10/9;object-fit:cover;object-position:top;border-radius:22px;margin-bottom:8px}
 
 /* the promise, set as type */
 .promise{background:var(--lilac);color:#fff;padding:70px 0;margin-top:40px}
@@ -107,7 +115,7 @@ footer .by{margin-right:auto;display:flex;gap:12px;align-items:center}
 html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
 
 @media (max-width:900px){
-  .tiles{grid-template-columns:repeat(4,1fr)}
+  .grp{grid-template-columns:1fr}
   .promise .w{grid-template-columns:1fr}
 }
 @media (max-width:680px){
@@ -135,13 +143,13 @@ html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
     <div>
       <h1 class="logo"><img src="img/logo.webp" alt="Sambi" width="1200" height="326"></h1>
       <h2 class="sub"><span lang="es">Colorear, jugar y aprender para niños de 3 a 5 años.</span><span lang="en">Color, play and learn, for kids aged 3 to 5.</span></h2>
-      <p class="lead"><span lang="es">Dibujos pintados a mano, puzzles, música y un bebé al que cuidar. Sin anuncios, sin suscripción y sin internet.</span><span lang="en">Hand-painted pictures, puzzles, music and a baby to look after. No ads, no subscription and no internet needed.</span></p>
+      <p class="lead"><span lang="es">Más de 200 dibujos, 10 juegos, puzles, un piano y un bebé al que cuidar. Sin anuncios, sin suscripción y sin internet.</span><span lang="en">Over 200 pictures, 10 games, puzzles, a piano and a baby to look after. No ads, no subscription and no internet needed.</span></p>
       <div class="cta">
         <a class="play" href="#precio">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3.5v25a1 1 0 0 0 1.5.9l21-12.5a1 1 0 0 0 0-1.8l-21-12.5A1 1 0 0 0 6 3.5z" fill="#F28C38"/><path d="M6 3.5 19 16 6 28.5" fill="#5A9EDA"/><path d="M19 16 6 28.5a1 1 0 0 0 1.5.9L23 20z" fill="#E9578C"/></svg>
           <span><small lang="es">Muy pronto en</small><small lang="en">Coming soon to</small><b>Google Play</b></span>
         </a>
-        <a class="ghost" href="#dentro"><span lang="es">Ver qué hay dentro</span><span lang="en">See what’s inside</span></a>
+        <a class="ghost" href="#video"><span lang="es">Ver el vídeo</span><span lang="en">Watch the video</span></a>
       </div>
     </div>
     <div class="girl" role="img" aria-label=""></div>
@@ -149,10 +157,18 @@ html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
   <div class="ground"></div>
 </header>
 
+<section class="film" id="video" aria-labelledby="t-video">
+  <div class="w">
+    <h2 id="t-video"><span lang="es">Sambi en 30 segundos</span><span lang="en">Sambi in 30 seconds</span></h2>
+    <p class="lead"><span lang="es">Pinta un unicornio, viste a Sambi, da de comer al bebé, prepara una pizza y sal a la carretera.</span><span lang="en">Paint a unicorn, dress Sambi up, feed the baby, make a pizza and hit the road. The voice in the video is in Spanish.</span></p>
+    <video controls playsinline preload="none" width="1280" height="720" poster="video/portada-es.webp" src="video/sambi-es.mp4" aria-label="Vídeo de Sambi / Sambi video"></video>
+  </div>
+</section>
+
 <section class="shots" aria-labelledby="t-shots">
   <div class="w">
     <h2 id="t-shots"><span lang="es">Así se ve por dentro</span><span lang="en">This is what it looks like</span></h2>
-    <p class="lead"><span lang="es">Capturas reales de la app en un móvil en horizontal.</span><span lang="en">Real screenshots of the app on a phone in landscape.</span></p>
+    <p class="lead"><span lang="es">Pintar, montar puzles, conducir, cuidar del bebé, bailar y mucho más.</span><span lang="en">Painting, connecting dots, puzzles, a fire truck and much more.</span></p>
     <div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior / Previous">‹</button><button type="button" data-dir="1" aria-label="Siguiente / Next">›</button></div>
   </div>
   <div class="strip" id="strip" tabindex="0" aria-label="Capturas / Screenshots"></div>
@@ -160,22 +176,48 @@ html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
 
 <section class="inside" id="dentro" aria-labelledby="t-in">
   <div class="w">
-    <h2 id="t-in"><span lang="es">Doce cosas que hacer</span><span lang="en">Twelve things to do</span></h2>
+    <h2 id="t-in"><span lang="es">Veinte cosas que hacer</span><span lang="en">Twenty things to do</span></h2>
     <p class="lead"><span lang="es">Cada niño elige lo que le apetece. Los botones son grandes y casi todo se entiende con dibujos, porque a esta edad aún no se lee.</span><span lang="en">Each child picks what they feel like. Buttons are big and almost everything works with pictures, because at this age they can’t read yet.</span></p>
-    <ul class="tiles">
-      <li><img src="img/mods/color.webp" alt="" loading="lazy"><span lang="es">Colorear</span><span lang="en">Coloring</span></li>
-      <li><img src="img/mods/nums.webp" alt="" loading="lazy"><span lang="es">Colorear por números</span><span lang="en">Color by number</span></li>
-      <li><img src="img/mods/dots.webp" alt="" loading="lazy"><span lang="es">Unir puntos</span><span lang="en">Dot to dot</span></li>
-      <li><img src="img/mods/trace.webp" alt="" loading="lazy"><span lang="es">Seguir las líneas</span><span lang="en">Follow the line</span></li>
-      <li><img src="img/mods/learn.webp" alt="" loading="lazy"><span lang="es">Formas y colores</span><span lang="en">Shapes and colors</span></li>
-      <li><img src="img/mods/puzzle.webp" alt="" loading="lazy"><span lang="es">Puzzles</span><span lang="en">Puzzles</span></li>
-      <li><img src="img/mods/chars.webp" alt="" loading="lazy"><span lang="es">Mis personajes</span><span lang="en">My characters</span></li>
-      <li><img src="img/mods/dance.webp" alt="" loading="lazy"><span lang="es">Baila y aprende</span><span lang="en">Dance and learn</span></li>
-      <li><img src="img/mods/g_pet.webp" alt="" loading="lazy"><span lang="es">Mi bebé</span><span lang="en">My baby</span></li>
-      <li><img src="img/mods/g_road.webp" alt="" loading="lazy"><span lang="es">Camión de bomberos</span><span lang="en">Fire truck</span></li>
-      <li><img src="img/mods/g_pizza.webp" alt="" loading="lazy"><span lang="es">Pizza</span><span lang="en">Pizza</span></li>
-      <li><img src="img/mods/g_bugs.webp" alt="" loading="lazy"><span lang="es">Bichitos</span><span lang="en">Little bugs</span></li>
-    </ul>
+    <div class="grp">
+      <div><h3><span lang="es">Taller de pintura</span><span lang="en">Painting workshop</span></h3><p><span lang="es">Más de 200 dibujos en 11 temas: granja, unicornios, dinosaurios, mar, espacio, vehículos y más. Se guardan en la galería para verlos en familia.</span><span lang="en">Over 200 pictures in 11 themes: farm, unicorns, dinosaurs, sea, space, vehicles and more. They are kept in a gallery to enjoy together.</span></p></div>
+      <ul class="tiles">
+        <li><img src="img/cards/color.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Colorear</span><span lang="en">Coloring</span></li>
+        <li><img src="img/cards/nums.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Colorear por números</span><span lang="en">Color by number</span></li>
+        <li><img src="img/cards/dots.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Unir puntos</span><span lang="en">Dot to dot</span></li>
+        <li><img src="img/cards/trace.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Seguir las líneas</span><span lang="en">Follow the line</span></li>
+      </ul>
+    </div>
+    <div class="grp">
+      <div><h3><span lang="es">10 juegos</span><span lang="en">10 games</span></h3><p><span lang="es">Lleva el camión hasta el incendio, cuenta los ingredientes de la pizza o sal a bailar. En «Bailando aprendo» se descubren letras, números y palabras en español, inglés y francés.</span><span lang="en">Get the truck to the fire, count the pizza toppings or go dancing. “Dance &amp; learn” teaches letters, numbers and words in English, Spanish and French.</span></p></div>
+      <ul class="tiles">
+        <li><img src="img/cards/road.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Camión de bomberos</span><span lang="en">Fire truck</span></li>
+        <li><img src="img/cards/pizza.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Pizza</span><span lang="en">Pizza</span></li>
+        <li><img src="img/cards/maze.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Laberinto</span><span lang="en">Maze</span></li>
+        <li><img src="img/cards/tangram.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Tangram</span><span lang="en">Tangram</span></li>
+        <li><img src="img/cards/shadow.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Sombras</span><span lang="en">Shadows</span></li>
+        <li><img src="img/cards/hex.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Hexágonos</span><span lang="en">Hexagons</span></li>
+        <li><img src="img/cards/bugs.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Bichitos</span><span lang="en">Little bugs</span></li>
+        <li><img src="img/cards/pet.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Mi bebé</span><span lang="en">My baby</span></li>
+        <li><img src="img/cards/dance.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Bailando aprendo</span><span lang="en">Dance &amp; learn</span></li>
+        <li><img src="img/cards/drive.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Conducir</span><span lang="en">Driving</span></li>
+      </ul>
+    </div>
+    <div class="grp">
+      <div><h3><span lang="es">Aprender</span><span lang="en">Learning</span></h3><p><span lang="es">Formas, colores y tamaños, palabras sencillas con el teclado y puzles de 4, 9 o 16 piezas.</span><span lang="en">Shapes, colors and sizes, simple words on a keyboard, and puzzles with 4, 9 or 16 pieces.</span></p></div>
+      <ul class="tiles">
+        <li><img src="img/cards/learn.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Formas y colores</span><span lang="en">Shapes and colors</span></li>
+        <li><img src="img/cards/typing.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Escribir palabras</span><span lang="en">Typing words</span></li>
+        <li><img src="img/cards/puzzle.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Puzles</span><span lang="en">Puzzles</span></li>
+      </ul>
+    </div>
+    <div class="grp">
+      <div><h3><span lang="es">Música y vestidor</span><span lang="en">Music and dressing up</span></h3><p><span lang="es">Un piano para inventar canciones, melodías de Mozart, Beethoven, Bach o Vivaldi, y un armario lleno de trajes para Sambi.</span><span lang="en">A piano for making up songs, melodies by Mozart, Beethoven, Bach and Vivaldi, and a wardrobe full of outfits for Sambi.</span></p></div>
+      <ul class="tiles">
+        <li><img src="img/cards/piano.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Piano</span><span lang="en">Piano</span></li>
+        <li><img src="img/cards/melo.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Melodías</span><span lang="en">Melodies</span></li>
+        <li><img src="img/cards/chars.webp" alt="" loading="lazy" width="300" height="390"><span lang="es">Mis personajes</span><span lang="en">My characters</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -192,7 +234,7 @@ html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
     </div>
     <ul class="yes">
       <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#E9578C"/><circle cx="16" cy="17" r="5" fill="#fff"/><circle cx="28" cy="17" r="5" fill="#fff"/><path d="M8 33a8 8 0 0 1 16 0zM20 33a8 8 0 0 1 16 0z" fill="#fff"/></svg><span><b lang="es">Hasta 3 niños</b><b lang="en">Up to 3 children</b><span lang="es">Cada uno con sus dibujos, estrellas y pegatinas.</span><span lang="en">Each with their own pictures, stars and stickers.</span></span></li>
-      <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#F28C38"/><circle cx="22" cy="23" r="11" fill="#fff"/><path d="M22 17v6l4 3" stroke="#3A2A5C" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span><b lang="es">Límite de tiempo</b><b lang="en">Time limit</b><span lang="es">Cuando se acaba, la niña se va a dormir y propone un juego sin pantalla.</span><span lang="en">When time is up, the girl goes to sleep and suggests a screen-free game.</span></span></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#F28C38"/><circle cx="22" cy="23" r="11" fill="#fff"/><path d="M22 17v6l4 3" stroke="#3A2A5C" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span><b lang="es">Límite de tiempo</b><b lang="en">Time limit</b><span lang="es">Cuando se acaba, Sambi se va a dormir y propone un juego sin pantalla. También puedes dejar abierta una sola actividad.</span><span lang="en">When time is up, Sambi goes to sleep and suggests a screen-free game. You can also leave just one activity open.</span></span></li>
       <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#5A9EDA"/><rect x="13" y="20" width="18" height="13" rx="3" fill="#fff"/><path d="M16 20v-4a6 6 0 0 1 12 0v4" stroke="#fff" stroke-width="3.5" fill="none"/></svg><span><b lang="es">Pregunta para adultos</b><b lang="en">Grown-up question</b><span lang="es">Comprar, compartir o salir de un juego bloqueado pide resolver una multiplicación.</span><span lang="en">Buying, sharing or leaving a locked game needs a multiplication to be solved.</span></span></li>
       <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#5DBB8A"/><circle cx="22" cy="22" r="11" fill="none" stroke="#fff" stroke-width="3"/><path d="M11 22h22M22 11c-4 4-4 18 0 22M22 11c4 4 4 18 0 22" stroke="#fff" stroke-width="2.5" fill="none"/></svg><span><b lang="es">16 idiomas</b><b lang="en">16 languages</b><span lang="es">Español, inglés, francés, alemán, italiano, portugués, japonés, chino y más.</span><span lang="en">English, Spanish, French, German, Italian, Portuguese, Japanese, Chinese and more.</span></span></li>
     </ul>
@@ -224,9 +266,9 @@ html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
   function setLang(l){
     html.lang=l;
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l);});
-    var alts=l==='es'?['Menú de Sambi sin anuncios','Pintar galletas de jengibre','Puzzles','Formas y colores','Colorear por números sin internet','Apaga el fuego','Cuida a tu bebé','Bichitos']
-                      :['Pay once: coloring gingerbread','Sambi menu with no ads','Puzzles','Shapes and colors','Color by number offline','Put out the fire','Care for your baby','Little bugs'];
-    strip.innerHTML=alts.map(function(a,i){return '<img loading="lazy" width="1200" height="675" src="img/shots/'+l+(i+1)+'.webp" alt="'+a+'">';}).join('');
+    var alts=l==='es'?['¿De qué color será tu unicornio?','Descubre el dibujo pieza a pieza','Los 10 juegos de Sambi','Conducir y recoger estrellas','Mi bebé: lavarse los dientes','Bailando aprendo: los números','Hexágonos','Bichitos']
+                      :['What color is your unicorn?','Your art studio, your rules','Make way for the fire truck','Reveal the picture, piece by piece','Connect the dots from 1 to 10','What shall we play today?'];
+    strip.innerHTML=alts.map(function(a,i){return '<img loading="lazy" width="1280" height="720" src="img/play/'+l+(i+1)+'.webp" alt="'+a+'">';}).join('');
     try{localStorage.setItem('sambi_web_lang',l);}catch(e){}
   }
   var saved=null;try{saved=localStorage.getItem('sambi_web_lang');}catch(e){}
